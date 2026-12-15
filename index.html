@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#171326">
-<title>THE SECRET OF NGỌC</title>
+<title>THE SECRET</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradi
 .topbar{position:fixed;top:0;left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(14px,4vw,42px);pointer-events:none}
 .brand,.sound{pointer-events:auto;color:#f7e9d4;font-size:10px;letter-spacing:.2em;font-weight:800;text-transform:uppercase}
 .brand span{color:var(--gold)}.sound{border:1px solid var(--line);background:#ffffff0c;color:var(--cream);padding:9px 14px;border-radius:30px;letter-spacing:.05em;backdrop-filter:blur(10px)}
-main{width:min(1040px,92vw);margin:auto}.scene{display:none;min-height:100svh;padding:92px 0 52px;align-items:center;justify-content:center}.scene.active{display:flex;animation:enter .7s cubic-bezier(.2,.8,.2,1)}
+main{width:min(1040px,92vw);margin:auto}.scene{display:none;min-height:100svh;padding:92px 0 52px;align-items:center;justify-content:center}.scene.active{display:flex;animation:enter .7s cubic-bezier(.2,.8,.2,1)}.scene.leaving{display:flex;animation:sceneLeave .48s cubic-bezier(.65,0,.35,1) forwards;pointer-events:none}@keyframes sceneLeave{to{opacity:0;transform:translateX(-7vw) scale(.985);filter:blur(3px)}}
 @keyframes enter{from{opacity:0;transform:translateY(22px) scale(.99)}to{opacity:1;transform:none}}
 .center{text-align:center;width:100%}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:10px;letter-spacing:.25em;font-weight:800;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 h1,h2,h3,p{margin-top:0}h1{font:700 clamp(42px,8vw,88px)/1.03 "Playfair Display",serif;letter-spacing:-.04em;margin:22px 0 16px}h1 em{font-family:Pacifico,cursive;font-style:normal;color:var(--gold);font-weight:400;display:block;font-size:1.08em;letter-spacing:0;margin-top:8px}
@@ -40,7 +40,7 @@ h1,h2,h3,p{margin-top:0}h1{font:700 clamp(42px,8vw,88px)/1.03 "Playfair Display"
 .unlock-flash{position:fixed;inset:0;background:#fff3d9;z-index:35;pointer-events:none;animation:flash .9s ease-out forwards}@keyframes flash{0%{opacity:0}25%{opacity:.85}100%{opacity:0}}
 .card{width:100%;border:1px solid #ffffff20;border-radius:30px;background:linear-gradient(145deg,#ffffff12,#ffffff07);box-shadow:0 25px 90px #0004,inset 0 1px #ffffff12;padding:clamp(22px,4vw,42px);backdrop-filter:blur(14px)}
 .card-head{text-align:center;margin-bottom:24px}.tag{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}.card h2{font:700 clamp(29px,5vw,48px)/1.13 "Playfair Display",serif;margin:10px 0;color:#fff4e7}.card-head p{color:#bfb3c8;line-height:1.7;margin:0}
-.gift-wrap{position:relative;width:230px;height:210px;margin:24px auto 8px;cursor:pointer;filter:drop-shadow(0 22px 28px #0005);transition:transform .3s}.gift-wrap:hover{transform:translateY(-8px) rotate(-2deg)}
+.gift-wrap{position:relative;width:230px;height:210px;margin:24px auto 8px;cursor:default;filter:drop-shadow(0 22px 28px #0005);transition:transform .3s}.gift-wrap:hover{transform:none}
 .gift-box{position:absolute;left:25px;right:25px;bottom:12px;height:130px;border-radius:12px 12px 18px 18px;background:linear-gradient(120deg,#e9517c,#a83e78);border:2px solid #ffb2c5}.gift-box:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:27px;transform:translateX(-50%);background:linear-gradient(90deg,#f9d58a,#fff0b7,#e9b45e)}
 .gift-lid{position:absolute;left:15px;right:15px;top:47px;height:35px;border-radius:10px;background:linear-gradient(100deg,#ff8e9e,#f7b17a);border:2px solid #ffd2bf;z-index:2;transform-origin:15% 90%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .gift-bow{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:3;color:#f7d58f;font-size:57px;line-height:1;text-shadow:0 3px 8px #7d315a}
@@ -131,7 +131,7 @@ h1,h2,h3,.lock-title{color:#65434b}h1 em{color:#dc7890}.sub,.card-head p,.lock-s
 .tonearm-base{position:absolute;right:6%;top:0;width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#fdf4e5,#b88c70);border:4px solid #fff8ed;box-shadow:0 3px 8px #714b3b55}
 .tonearm-stick{position:absolute;right:17%;top:25px;width:9px;height:72%;border-radius:9px;background:linear-gradient(90deg,#8f7770,#f7e6d2,#9e8174);transform:rotate(-23deg);transform-origin:top center;box-shadow:1px 2px 4px #4e333344}
 .tonearm-stick i{position:absolute;bottom:-7px;left:-5px;width:19px;height:17px;background:#9e6c6b;border-radius:4px;transform:rotate(22deg)}
-.tonearm.playing{transform:rotate(24deg)}.start-light{position:absolute;right:8%;bottom:10%;width:8px;height:8px;border-radius:50%;background:#b8a18c}
+.tonearm.playing{transform:rotate(24deg)}.tonearm.auto-lowering{animation:armLower 1.65s cubic-bezier(.2,.75,.25,1) forwards}@keyframes armLower{0%{transform:rotate(-28deg)}65%{transform:rotate(27deg)}82%{transform:rotate(20deg)}100%{transform:rotate(24deg)}}.start-light{position:absolute;right:8%;bottom:10%;width:8px;height:8px;border-radius:50%;background:#b8a18c}
 .start-light.on{background:#65b58b;box-shadow:0 0 12px #65b58b}.record-status{text-align:center;margin:12px;color:#b67c64;font-size:10px;letter-spacing:.2em;font-weight:800}
 .record-note{text-align:center;color:#9a7b76;font-size:12px}
 @media(max-width:650px){.album-page{grid-template-columns:1fr;min-height:0}.album-photo-wrap,.album-photo-wrap img{min-height:260px;height:260px}.album-caption{padding:20px 22px}.album-caption h3{margin:8px 0}.turntable{width:min(90vw,360px)}}
@@ -234,17 +234,193 @@ h1,h2,h3,.lock-title{color:#65434b}h1 em{color:#dc7890}.sub,.card-head p,.lock-s
 }
 @keyframes photoFadeIn{from{opacity:.15;filter:blur(5px) drop-shadow(0 8px 22px #140d0b66)}to{opacity:1;filter:drop-shadow(0 8px 22px #140d0b66)}}
 
+
+
+/* VIEWPORT FIT + HIDDEN SCROLLBAR: every chapter stays inside the screen */
+html,body{width:100%;height:100%;overflow:hidden!important;scrollbar-width:none!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+*{scrollbar-width:none!important}
+main{height:100svh;width:min(1120px,94vw);overflow:hidden;position:relative}
+.scene{height:100svh;min-height:100svh;max-height:100svh;padding:68px 0 16px!important;overflow:hidden;overscroll-behavior:none}
+.scene>.center,.scene>.card{max-height:calc(100svh - 84px);min-height:0}
+.scene>.card{overflow:hidden}
+#galleryScene{padding:62px 0 12px!important}
+#galleryScene .album-card{max-height:calc(100svh - 74px);padding:clamp(12px,1.8vw,22px)}
+#galleryScene .album-card .card-head{margin-bottom:8px}
+#galleryScene .album-card .card-head h2{font-size:clamp(24px,3.2vw,36px);margin:4px 0}
+#galleryScene .album-card .card-head p{font-size:12px;line-height:1.45}
+#galleryScene .film-meta{margin:6px 2px 5px}
+#galleryScene .filmstrip{padding:5px 8px}
+#galleryScene .film-perfs{height:5px}
+#galleryScene .film-thumbs{padding:4px 2px}
+#galleryScene .film-thumbs img{height:30px;flex-basis:clamp(30px,4vw,48px);width:clamp(30px,4vw,48px)}
+#galleryScene .album-stage{margin:8px auto 6px}
+#galleryScene .album-page{height:clamp(250px,51svh,520px);max-height:51svh}
+#galleryScene .album-photo-wrap{height:100%;min-height:0}
+#galleryScene .album-photo-wrap img{height:100%!important;min-height:0!important;object-fit:contain!important}
+#galleryScene .album-caption{bottom:clamp(14px,3vh,34px)}
+#galleryScene .album-caption h3{font-size:clamp(22px,3vw,38px)!important}
+#galleryScene .album-caption p{font-size:clamp(11px,1.2vw,14px);line-height:1.45}
+#galleryScene .film-progress{margin-top:7px}
+#letterScene{padding:62px 0 12px!important}
+#letterScene .card{max-height:calc(100svh - 74px);padding:clamp(14px,2.4vw,28px);overflow:hidden}
+#letterScene .card-head{margin-bottom:10px}
+#letterScene .card-head h2{font-size:clamp(25px,3.5vw,38px);margin:5px 0}
+#letterScene .card-head p{font-size:12px;line-height:1.4}
+#letterScene .letter{padding:clamp(16px,2.2vw,28px);font-size:clamp(12px,1.2vw,14px);line-height:1.55}
+#letterScene .letter p{margin-bottom:7px}
+#letterScene .letter .dear{font-size:clamp(20px,2.4vw,27px);margin-bottom:7px}
+#letterScene .letter:after{margin-top:10px;padding-top:8px}
+#vinylScene .card{width:min(760px,94vw);padding:clamp(16px,2.5vw,28px)}
+#vinylScene .card-head{margin-bottom:8px}
+#vinylScene .card-head h2{font-size:clamp(25px,4vw,38px);margin:6px 0}
+#vinylScene .card-head p{font-size:12px;line-height:1.5}
+#vinylScene .turntable-wrap{padding:4px 0}
+#vinylScene .turntable{width:min(68vw,350px)}
+#vinylScene .record-status{margin:7px}
+#vinylScene .record-note{margin:5px 0;font-size:11px}
+#vinylScene .needle-instruction{margin-top:5px}
+#tonearm{pointer-events:none!important;cursor:default!important}
+#lockScene .center{transform:translateY(-5px)}
+#lockScene h1{font-size:clamp(38px,7vw,72px);margin:10px 0}
+#lockScene .sub{font-size:clamp(12px,1.6vw,15px);line-height:1.5}
+#lockScene .lock-shell{margin:14px auto 0;padding:18px 20px}
+#lockScene .pin-dots{margin:14px 0}
+#lockScene .key{height:44px}
+#lockScene .micro{margin-top:8px}
+#giftScene .center{transform:translateY(-4px)}
+#giftScene h1{font-size:clamp(34px,6vw,68px);margin:10px 0}
+#giftScene .gift-wrap{margin-top:12px;margin-bottom:0}
+#giftScene .reveal-photos{margin-top:10px}
+#finalScene .center{transform:scale(.94)}
+#finalScene h1{font-size:clamp(40px,7vw,76px);margin:8px 0}
+#finalScene .candle{font-size:clamp(62px,10vw,105px);margin:0 auto 4px}
+#finalScene .endline{margin:10px auto;font-size:14px}
+#finalScene .final-photos{margin:10px auto;gap:5px}
+#finalScene .final-photos img{width:clamp(34px,5vw,58px);height:clamp(40px,5.7vw,66px)}
+#finalScene .sub{font-size:13px;line-height:1.5}
+
+/* The extra reveal: six moving instant-photo cards around a birthday seal. */
+#memorySurpriseScene{background:radial-gradient(ellipse at 50% 48%,#fff0d6 0,#fff7ec 42%,transparent 75%)}
+.surprise-center{max-width:980px;margin:auto;position:relative;padding:0 12px}
+.surprise-center h1{font-size:clamp(30px,5.5vw,62px);margin:12px 0}
+.surprise-center h1 em{font-size:.78em}
+.surprise-lead{font-size:clamp(12px,1.5vw,15px);max-width:590px}
+.surprise-orbit{height:clamp(150px,28vh,245px);max-width:800px;margin:18px auto 8px;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.7vw,18px);perspective:900px}
+.surprise-photo{width:clamp(78px,12vw,132px);height:clamp(105px,19vh,174px);padding:7px 7px 22px;background:#fffdf8;border:1px solid #ead6c5;box-shadow:0 12px 28px #a56c4b2c;transform:translateY(55px) rotate(var(--rot)) scale(.65);opacity:0;animation:photoGather .9s cubic-bezier(.18,.8,.2,1) forwards;animation-delay:var(--delay);position:relative}
+.surprise-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.surprise-photo:nth-child(even){margin-top:28px}
+@keyframes photoGather{to{opacity:1;transform:translateY(0) rotate(var(--rot)) scale(1)}}
+.surprise-seal{display:flex;align-items:center;justify-content:center;gap:14px;color:#b97653;font-size:11px;letter-spacing:.28em;font-weight:900;margin:8px auto}
+.surprise-seal span{color:#e9a34e;animation:sealGlow 1.7s ease-in-out infinite alternate}
+@keyframes sealGlow{to{transform:scale(1.55);text-shadow:0 0 18px #edb36b}}
+.surprise-reveal{font:700 clamp(17px,2.6vw,25px) 'Playfair Display',serif;color:#9c5962;margin:12px auto 0;opacity:0;transform:translateY(12px);animation:revealWords .9s ease 2.4s forwards}
+@keyframes revealWords{to{opacity:1;transform:none}}
+/* Vinyl title now sits on a clear warm label, so it never disappears into the background. */
+#vinylScene .card-head{position:relative;max-width:650px;margin:0 auto 12px;padding:13px 18px 12px;border-radius:22px;background:linear-gradient(135deg,#fff8ed,#ffe9d7);border:1px solid #f2c9a8;box-shadow:0 10px 28px #8e55401c}
+#vinylScene .card-head .tag{color:#b56b55;text-shadow:none}
+#vinylScene .card-head h2{color:#75434d;text-shadow:0 1px #fff;font-weight:800}
+#vinylScene .card-head p{color:#8d6262}
+.wish-tickets{display:flex;justify-content:center;gap:clamp(7px,1.5vw,16px);max-width:760px;margin:12px auto 5px}
+.wish-ticket{position:relative;flex:1;max-width:225px;min-height:76px;padding:12px 10px 10px;border:1px dashed #d9a77f;border-radius:13px;background:linear-gradient(145deg,#fffdf8,#ffecd9);box-shadow:0 9px 22px #9c62451c;color:#80505a;opacity:0;transform:translateY(22px) rotate(-3deg) scale(.9)}
+.wish-ticket:nth-child(2){transform:translateY(22px) rotate(2deg) scale(.9)}
+.wish-ticket:nth-child(3){transform:translateY(22px) rotate(-1deg) scale(.9)}
+.wish-ticket.show{animation:ticketPop .7s cubic-bezier(.2,.85,.25,1) forwards}
+.wish-ticket .ticket-icon{display:block;font-size:20px;margin-bottom:4px}
+.wish-ticket b{display:block;font:700 clamp(11px,1.3vw,14px) 'Playfair Display',serif}
+.wish-ticket small{display:block;margin-top:3px;font-size:9px;letter-spacing:.06em;color:#a47770}
+/* Centered little envelope: a small letter opens in the middle of the screen, shows its wish, then closes before the next one. */
+.ticket-story{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .38s ease,visibility 0s linear .38s}
+.ticket-story.open{opacity:1;visibility:visible;transition:opacity .38s ease .05s,visibility 0s}
+.mail-backdrop{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(122,72,58,.26),rgba(48,30,40,.5));backdrop-filter:blur(2px);opacity:0;transition:opacity .38s ease}
+.ticket-story.open .mail-backdrop{opacity:1}
+.mail-envelope{position:relative;width:min(360px,86vw);aspect-ratio:1.52/1;perspective:1100px;transform:scale(.72) translateY(20px);opacity:0;transition:transform .5s cubic-bezier(.34,1.45,.64,1),opacity .28s ease}
+.ticket-story.open .mail-envelope{transform:scale(1) translateY(0);opacity:1;transition:transform .55s cubic-bezier(.34,1.45,.64,1) .05s,opacity .3s ease .05s}
+.mail-env-back{position:absolute;inset:0;z-index:1;border-radius:13px;background:linear-gradient(150deg,#fdeed7,#f4d2b2);border:1px solid #dfb78f;box-shadow:0 26px 60px #8a523840}
+.mail-env-front{position:absolute;left:0;right:0;bottom:0;z-index:2;height:64%;border-radius:0 0 13px 13px;background:linear-gradient(160deg,#ffefd8,#f7d8b2);clip-path:polygon(0 24%,50% 86%,100% 24%,100% 100%,0 100%)}
+.mail-env-flap{position:absolute;left:0;right:0;top:0;z-index:4;height:66%;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#f8d9b4,#eec298);transform-origin:top center;transform:rotateX(0deg);transition:transform .48s cubic-bezier(.6,.05,.35,1) .16s}
+.ticket-story.open .mail-env-flap{z-index:1;transform:rotateX(180deg);transition:transform .5s cubic-bezier(.6,.05,.35,1) .14s}
+.mail-seal{position:absolute;left:50%;top:47%;z-index:5;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:16px;color:#fff6ef;background:radial-gradient(circle at 35% 30%,#f291a8,#c85b78);box-shadow:0 5px 13px #8a3c5559,inset 0 0 0 2px #ffffff59;transform:translate(-50%,-50%);opacity:1;transition:opacity .22s ease .12s,transform .22s ease .12s}
+.ticket-story.open .mail-seal{opacity:0;transform:translate(-50%,-50%) scale(.55);transition:opacity .18s ease,transform .18s ease}
+.mail-letter{position:absolute;left:8%;right:8%;top:14%;z-index:3;max-height:58svh;overflow:auto;padding:16px 20px 14px;text-align:center;border-radius:11px;background:linear-gradient(160deg,#fffdf8,#fff6e8);border:1px solid #eed3b3;box-shadow:0 18px 40px #8a523838;transform:translateY(58%) scale(.92);opacity:0;transition:transform .42s cubic-bezier(.3,.85,.35,1),opacity .26s ease}
+.ticket-story.open .mail-letter{transform:translateY(-30%) scale(1.03);opacity:1;transition:transform .5s cubic-bezier(.25,.9,.35,1.04) .34s,opacity .32s ease .3s}
+.mail-letter .ticket-story-icon{display:block;font-size:26px;line-height:1;margin-bottom:3px}
+.mail-letter .ticket-story-kicker{font-size:8px;letter-spacing:.2em;color:#bc8767;font-weight:800;margin:2px 0 5px}
+.mail-letter h3{font:700 clamp(16px,2.6vw,22px) 'Playfair Display',serif;color:#86515a;margin:2px 0 6px}
+.mail-letter p{font-size:clamp(11px,1.5vw,13.5px);line-height:1.55;color:#805f5b;margin:0}
+.ticket-story.changing .ticket-story-inner{animation:ticketStorySwap .48s ease both}
+@keyframes ticketStorySwap{0%{opacity:0}100%{opacity:1}}
+@keyframes ticketPop{to{opacity:1;transform:translateY(0) rotate(var(--ticket-rot,0deg)) scale(1)}}
+@media(max-width:650px){.wish-tickets{gap:5px;margin:8px auto 3px}.wish-ticket{min-height:66px;padding:8px 5px}.wish-ticket .ticket-icon{font-size:16px}.wish-ticket b{font-size:10px}.wish-ticket small{font-size:7px}.surprise-orbit{margin-bottom:2px}.ticket-story .mail-envelope{width:min(310px,88vw)}.ticket-story .mail-letter{padding:11px 14px 10px;max-height:46svh}.ticket-story .mail-letter h3{font-size:16px}.ticket-story .mail-letter p{font-size:11px;line-height:1.45}.ticket-story .mail-seal{width:30px;height:30px;font-size:13px}}
+@media(max-width:650px){
+ main{width:96vw}
+ .scene{padding:60px 0 10px!important}
+ .scene>.center,.scene>.card{max-height:calc(100svh - 70px)}
+ #lockScene h1{font-size:42px;margin:6px 0}
+ #lockScene .lock-shell{padding:13px 15px;margin-top:9px}
+ #lockScene .key{height:39px;border-radius:12px}
+ #lockScene .pin-dots{margin:9px 0;gap:12px}
+ #lockScene .keypad{gap:6px}
+ #lockScene .micro{font-size:9px}
+ #giftScene h1{font-size:35px}
+ #giftScene .sub{font-size:12px;line-height:1.5}
+ #giftScene .gift-wrap{transform:scale(.78);margin-top:-2px;margin-bottom:-14px}
+ #giftScene .reveal-photos img{width:52px;height:58px}
+ #vinylScene .card{padding:14px 12px}
+ #vinylScene .turntable{width:min(78vw,290px)}
+ #vinylScene .record-note{font-size:10px}
+ #galleryScene{padding:57px 0 8px!important}
+ #galleryScene .album-card{width:96vw;padding:9px;max-height:calc(100svh - 64px)}
+ #galleryScene .album-card .card-head h2{font-size:22px}
+ #galleryScene .album-card .card-head p{font-size:10px}
+ #galleryScene .film-meta{font-size:7px;letter-spacing:.1em}
+ #galleryScene .film-thumbs img{height:25px;flex-basis:34px;width:34px}
+ #galleryScene .album-page{height:clamp(220px,47svh,380px);max-height:47svh;border-width:4px}
+ #galleryScene .album-caption{left:12px;right:12px;bottom:12px}
+ #galleryScene .album-caption h3{font-size:20px!important;margin:5px 0}
+ #galleryScene .album-caption p{font-size:10px;line-height:1.35}
+ #galleryScene .frame-stamp{font-size:6px;top:7px;right:7px;padding:5px}
+ #letterScene{padding:56px 0 8px!important}
+ #letterScene .card{width:96vw;padding:12px 10px;max-height:calc(100svh - 64px)}
+ #letterScene .card-head{margin-bottom:7px}
+ #letterScene .card-head h2{font-size:23px}
+ #letterScene .card-head p{font-size:10px}
+ #letterScene .letter{padding:14px 13px;font-size:11px;line-height:1.42}
+ #letterScene .letter p{margin-bottom:5px}
+ #letterScene .letter .dear{font-size:19px}
+ #letterScene .letter:after{display:none}
+ #finalScene .center{transform:scale(.88)}
+ #finalScene .final-photos img{width:32px;height:38px}
+ .surprise-center h1{font-size:30px}
+ .surprise-lead{font-size:11px;line-height:1.5}
+ .surprise-orbit{height:clamp(120px,22vh,175px);gap:4px;margin:12px auto 4px}
+ .surprise-photo{width:clamp(43px,13vw,72px);height:clamp(65px,14vh,100px);padding:4px 4px 13px}
+ .surprise-photo:nth-child(even){margin-top:15px}
+ .surprise-reveal{font-size:17px}
+}
+@media(max-height:690px){
+ #lockScene .lock-shell{padding:10px 14px;margin-top:6px}
+ #lockScene .key{height:34px}
+ #lockScene .pin-dots{margin:7px 0}
+ #galleryScene .album-page{height:43svh;max-height:43svh}
+ #letterScene .letter{font-size:11px;line-height:1.35;padding:12px 14px}
+ #vinylScene .turntable{width:min(54vw,270px)}
+ .surprise-orbit{height:20vh}
+ .ticket-story .mail-envelope{width:min(280px,70vw)}
+ .ticket-story .mail-letter{padding:10px 14px 9px}
+}
+
 </style>
 </head>
 <body>
 <div class="noise"></div><div id="particles"></div><div class="confetti" id="confetti"></div>
-<header class="topbar"><div class="brand">A LITTLE SURPRISE <span>✦</span> ANTS HOUSE</div><button class="sound" id="soundBtn" hidden>♫ TẮT NHẠC</button></header>
+<header class="topbar"><div class="brand">A LITTLE SURPRISE <span>✦</span> ANTS HOUSE</div></header>
 <main>
 <section class="scene active" id="lockScene">
  <div class="center">
   <div class="eyebrow">PRIVATE GIFT · ONLY FOR YOU</div>
-  <h1>THE SECRET<br><em>of Ngọc</em></h1>
-  <p class="sub">Có một món quà bí mật đang chờ chủ nhân của nó. Nhưng trước tiên… hãy chứng minh đây đúng là Ngọc nhé!</p>
+  <h1>THE SECRET</h1>
+  <p class="sub">Có một món quà bí mật đang chờ chủ nhân của nó. Nhưng trước tiên… hãy chứng minh đây đúng là bạn nhé!</p>
   <div class="lock-shell">
    <div class="lock-icon">♙</div><div class="lock-title">Mở khóa món quà</div><div class="lock-sub">Nhập ngày và tháng sinh của bạn</div>
    <div class="pin-dots" id="pinDots"><i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i></div>
@@ -264,28 +440,26 @@ h1,h2,h3,.lock-title{color:#65434b}h1 em{color:#dc7890}.sub,.card-head p,.lock-s
  <div class="center">
   <div class="eyebrow">ACCESS GRANTED · WELCOME, NGỌC</div>
   <h1>Đúng người rồi!<em>Chào nhân vật chính ✨</em></h1>
-  <p class="sub">Một chiếc hộp nhỏ, bên trong là những điều Nhà 1 đã gom góp để dành tặng bạn. Chạm vào hộp quà để mở nhé!</p>
-  <div class="gift-wrap" id="giftBox" role="button" tabindex="0" aria-label="Mở hộp quà">
+  <p class="sub">Một chiếc hộp nhỏ, bên trong là những điều Nhà 1 đã gom góp để dành tặng bạn.</p>
+  <div class="gift-wrap" id="giftBox" aria-hidden="true">
    <div class="gift-bow">♧</div><div class="gift-lid"></div><div class="gift-box"></div>
   </div>
-  <div class="gift-hint" id="giftHint">CHẠM ĐỂ MỞ QUÀ</div>
+  <div class="gift-hint" id="giftHint">A LITTLE GIFT, MADE WITH LOVE</div>
   <div class="reveal-photos" id="giftPhotos"></div>
-  <div class="actions"><button class="btn btn-main" id="startGame" hidden>Khám phá món quà →</button></div>
  </div>
 </section>
 
 <section class="scene" id="vinylScene">
  <div class="card vinyl-card">
-  <div class="card-head"><div class="tag">SIDE A · A SONG FOR NGỌC</div><h2>Trước khi xem những kỷ niệm…</h2><p>Có những điều nghe bằng âm nhạc sẽ dễ cảm nhận hơn một chút. Ngọc thử đặt chiếc kim xuống nhé.</p></div>
+  <div class="card-head"><div class="tag">SIDE A · A SONG FOR NGỌC</div><h2>Một giai điệu dành riêng cho Ngọc</h2><p>Chiếc đĩa sắp quay, và những kỷ niệm của chúng ta cũng sẽ lần lượt hiện về.</p></div>
   <div class="turntable-wrap"><div class="turntable">
    <div class="record" id="vinylRecord"><div class="record-grooves"></div><div class="record-label"><span>HAPPY</span><b>NGỌC</b><small>28 · 12</small></div></div>
    <div class="tonearm" id="tonearm"><div class="tonearm-base"></div><div class="tonearm-stick"><i></i></div></div>
    <div class="start-light" id="startLight"></div>
   </div></div>
   <div class="record-status" id="recordStatus">THE RECORD IS WAITING FOR YOU</div>
-  <p class="record-note" id="needleHint">Dùng chuột hoặc ngón tay kéo cần kim từ bên phải, đặt nhẹ xuống mặt đĩa để bật nhạc.</p>
-  <div class="needle-instruction">↙ KÉO CẦN KIM ĐẶT LÊN ĐĨA</div>
-  <div class="needle-instruction" id="autoTransitionHint">KHI NHẠC BẮT ĐẦU, THƯỚC PHIM SẼ TỰ MỞ</div>
+  <p class="record-note" id="needleHint">Đang chuẩn bị phát bản nhạc dành tặng Ngọc…</p>
+  <div class="needle-instruction" id="autoTransitionHint">A LITTLE SONG · A LITTLE FILM · A LOT OF MEMORIES</div>
  </div>
 </section>
 
@@ -301,13 +475,43 @@ h1,h2,h3,.lock-title{color:#65434b}h1 em{color:#dc7890}.sub,.card-head p,.lock-s
    </div>
   </div></div>
   <div class="film-progress"><i id="albumProgress"></i></div>
-  <div class="actions"><button class="btn btn-ghost" id="albumAuto">Ⅱ Tạm dừng thước phim</button><button class="btn btn-main" id="toLetter">Có một điều cuối cùng…</button></div>
+ </div>
+</section>
+
+<section class="scene" id="memorySurpriseScene">
+ <div class="center surprise-center">
+  <div class="eyebrow">WAIT… THERE IS ONE MORE THING</div>
+  <h1>Một cuộn phim đã khép lại…<em>nhưng câu chuyện thì chưa ✨</em></h1>
+  <p class="sub surprise-lead">Có những người xuất hiện trong một tấm ảnh. Cũng có những người khiến cả hành trình trở nên đáng nhớ.</p>
+  <div class="surprise-orbit" id="surpriseOrbit" aria-label="Những khoảnh khắc đáng nhớ"></div>
+  <div class="surprise-seal"><span>✦</span><b>NHỮNG TẤM VÉ CHO TUỔI MỚI</b><span>✦</span></div>
+  <div class="wish-tickets" id="wishTickets">
+   <div class="wish-ticket" style="--ticket-rot:-2deg"><span class="ticket-icon">☀️</span><b>Vé của niềm vui</b><small>THẬT NHIỀU NGÀY RỰC RỠ</small></div>
+   <div class="wish-ticket" style="--ticket-rot:2deg"><span class="ticket-icon">🧭</span><b>Vé của hành trình mới</b><small>CAN ĐẢM THỬ ĐIỀU MÌNH THÍCH</small></div>
+   <div class="wish-ticket" style="--ticket-rot:-1deg"><span class="ticket-icon">💌</span><b>Vé của yêu thương</b><small>LUÔN CÓ NHÀ 1 Ở BÊN</small></div>
+  </div>
+  <div class="ticket-story" id="ticketStory" aria-live="polite" aria-hidden="true">
+   <div class="mail-backdrop"></div>
+   <div class="mail-envelope">
+    <div class="mail-env-back"></div>
+    <div class="mail-letter ticket-story-inner" id="ticketStoryInner">
+     <span class="ticket-story-icon" id="ticketStoryIcon">☀️</span>
+     <div class="ticket-story-kicker">MỘT ĐIỀU NHỎ GỬI NGỌC</div>
+     <h3 id="ticketStoryTitle">Vé của niềm vui</h3>
+     <p id="ticketStoryText">Mong những ngày phía trước của Ngọc luôn có thật nhiều lý do để mỉm cười.</p>
+    </div>
+    <div class="mail-env-front"></div>
+    <div class="mail-env-flap"></div>
+    <div class="mail-seal">♥</div>
+   </div>
+  </div>
+  <p class="surprise-reveal" id="surpriseReveal">Và Nhà 1 vẫn còn một điều muốn nói với bạn…</p>
  </div>
 </section>
 
 <section class="scene" id="letterScene">
  <div class="card">
-  <div class="card-head"><div class="tag">A LETTER FROM NHÀ 1</div><h2>Mở bức thư cuối cùng</h2><p>Một lời nhắn không cần mật mã để hiểu, chỉ cần đọc bằng một chút yêu thương.</p></div>
+  <div class="card-head"><div class="tag">A LETTER FROM NHÀ 1</div><h2>Một lời nhắn gửi đến Ngọc</h2><p>Một lời nhắn không cần mật mã để hiểu, chỉ cần đọc bằng một chút yêu thương.</p></div>
   <div class="letter" id="letterBody">
    <div class="dear">Ngọc thân mến,</div>
    <p>Chúc mừng sinh nhật Ngọc! 🎂</p>
@@ -318,7 +522,6 @@ h1,h2,h3,.lock-title{color:#65434b}h1 em{color:#dc7890}.sub,.card-head p,.lock-s
    <p>Thương chúc Ngọc một tuổi mới thật rực rỡ. Hôm nay, tất cả những điều đẹp đẽ đều dành cho bạn. 💗</p>
    <div class="sign">Thương mến,<br>NHÀ 1 • ANTS HOUSE</div>
   </div>
-  <div class="actions"><button class="btn btn-gold" id="toFinal">Đến khoảnh khắc cuối cùng ✨</button></div>
  </div>
 </section>
 
@@ -327,11 +530,10 @@ h1,h2,h3,.lock-title{color:#65434b}h1 em{color:#dc7890}.sub,.card-head p,.lock-s
   <div class="eyebrow">MISSION COMPLETE · BIRTHDAY UNLOCKED</div>
   <div class="candle" id="candle">🕯️</div>
   <h1>HAPPY BIRTHDAY<em>Ngọc!</em></h1>
-  <p class="endline">Một điều ước cho tuổi mới nhé. Nhấn và giữ nút bên dưới để thổi tắt ngọn nến. Khi nến tắt, bữa tiệc sẽ thật sự bắt đầu!</p>
-  <button class="btn btn-gold hold" id="blowBtn">NHẤN VÀ GIỮ ĐỂ THỔI NẾN</button>
+  <p class="endline">Một điều ước cho tuổi mới nhé. Mong mọi điều dịu dàng và rực rỡ sẽ đến với Ngọc.</p>
+  <div class="candle-caption" id="candleCaption">MAKE A WISH ✨</div>
   <div class="final-photos" id="finalPhotos"></div>
   <p class="sub" id="finalWish">Chúc Nguyễn Thị Như Ngọc luôn hạnh phúc, được yêu thương và có một năm thật đáng nhớ. Nhà 1 thương bạn! 💖</p>
-  <div class="actions"><button class="btn btn-ghost" id="replay">↻ Xem lại từ đầu</button></div>
  </div>
 </section>
 </main>
@@ -345,8 +547,8 @@ const photos=[
 './anh_Ngoc/9.JPG','./anh_Ngoc/10.JPG','./anh_Ngoc/11.JPG','./anh_Ngoc/12.JPG',
 './anh_Ngoc/13.PNG','./anh_Ngoc/14.PNG','./anh_Ngoc/15.JPG','./anh_Ngoc/16.JPG'
 ];
-const sceneIds=['lockScene','giftScene','vinylScene','galleryScene','letterScene','finalScene'];
-function show(id){sceneIds.forEach(s=>document.getElementById(s).classList.toggle('active',s===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='galleryScene')startAlbumFilm();else if(typeof stopAlbum==='function')stopAlbum();}
+const sceneIds=['lockScene','giftScene','vinylScene','galleryScene','memorySurpriseScene','letterScene','finalScene'];
+function show(id){const current=sceneIds.map(s=>document.getElementById(s)).find(el=>el.classList.contains('active'));if(current&&current.id!==id){current.classList.remove('active');current.classList.add('leaving');setTimeout(()=>current.classList.remove('leaving'),500);}const next=document.getElementById(id);next.classList.remove('leaving');next.classList.add('active');window.scrollTo(0,0);if(id==='galleryScene')startAlbumFilm();else if(typeof stopAlbum==='function')stopAlbum();if(id==='finalScene')prepareFinalScene();if(id==='vinylScene')setTimeout(lowerNeedleAndPlay,850);}
 function burst(n=90){const root=document.getElementById('confetti');for(let i=0;i<n;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=['#f4c979','#ff7899','#c6a8ff','#8fe0c4','#fff0d0'][i%5];p.style.setProperty('--drift',(Math.random()*240-120)+'px');p.style.animationDuration=(2.8+Math.random()*3)+'s';p.style.animationDelay=(Math.random()*.5)+'s';root.appendChild(p);setTimeout(()=>p.remove(),6500);}}
 setInterval(()=>{const root=document.getElementById('particles');if(root.children.length>35)return;const s=document.createElement('i');s.className='spark';s.style.left=Math.random()*100+'%';s.style.top=(60+Math.random()*45)+'%';s.style.setProperty('--x',(Math.random()*100-50)+'px');s.style.animationDuration=(7+Math.random()*7)+'s';root.appendChild(s);setTimeout(()=>s.remove(),15000);},650);
 function flash(){const f=document.createElement('div');f.className='unlock-flash';document.body.appendChild(f);setTimeout(()=>f.remove(),950);}
@@ -356,13 +558,11 @@ let pin='';
 const dots=[...document.querySelectorAll('.pin-dot')];
 function updatePin(){dots.forEach((d,i)=>d.classList.toggle('filled',i<pin.length));}
 function submitPin(){if(pin.length!==4)return;if(BIRTHDAY_PIN==='DDMM'){document.getElementById('pinMessage').textContent='Chủ website cần thay DDMM bằng ngày sinh thật trong code.';pin='';updatePin();return;}
- if(pin===BIRTHDAY_PIN){document.getElementById('pinMessage').textContent='Mật mã chính xác! Đang mở món quà…';document.querySelectorAll('.key').forEach(b=>b.disabled=true);setTimeout(()=>{flash();burst(100);show('giftScene');},550);}
+ if(pin===BIRTHDAY_PIN){document.getElementById('pinMessage').textContent='Mật mã chính xác! Đang mở món quà…';document.querySelectorAll('.key').forEach(b=>b.disabled=true);startMusic(true);setTimeout(()=>{flash();burst(100);show('giftScene');setTimeout(openGift,1050);},500);}
  else{document.getElementById('pinMessage').textContent='Chưa đúng rồi! Thử lại nhé, Ngọc 💗';const shell=document.querySelector('.lock-shell');shell.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(-3px)'},{transform:'none'}],{duration:280});pin='';updatePin();}}
-document.getElementById('keypad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.num!==undefined&&pin.length<4){pin+=b.dataset.num;document.getElementById('pinMessage').textContent='';updatePin();if(pin.length===4)setTimeout(submitPin,180);}else if(b.dataset.action==='clear'){pin='';updatePin();}else if(b.dataset.action==='back'){pin=pin.slice(0,-1);updatePin();}});
-document.addEventListener('keydown',e=>{if(!document.getElementById('lockScene').classList.contains('active'))return;if(/^[0-9]$/.test(e.key)&&pin.length<4){pin+=e.key;updatePin();if(pin.length===4)setTimeout(submitPin,180);}if(e.key==='Backspace'){pin=pin.slice(0,-1);updatePin();}});
-function openGift(){const box=document.getElementById('giftBox');if(box.classList.contains('open'))return;box.classList.add('open');document.getElementById('giftHint').textContent='MÓN QUÀ ĐẦU TIÊN ĐÃ ĐƯỢC MỞ!';const holder=document.getElementById('giftPhotos');[0,3,6,9,12,15].forEach((i,j)=>{const im=document.createElement('img');im.src=photos[i];im.alt='Khoảnh khắc '+(i+1);im.style.animationDelay=(j*.1)+'s';holder.appendChild(im);});burst(65);setTimeout(()=>document.getElementById('startGame').hidden=false,500);}
-document.getElementById('giftBox').onclick=openGift;document.getElementById('giftBox').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift();}};
-document.getElementById('startGame').onclick=()=>show('vinylScene');
+document.getElementById('keypad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.num!==undefined&&pin.length<4){pin+=b.dataset.num;document.getElementById('pinMessage').textContent='';updatePin();if(pin.length===4)submitPin();}else if(b.dataset.action==='clear'){pin='';updatePin();}else if(b.dataset.action==='back'){pin=pin.slice(0,-1);updatePin();}});
+document.addEventListener('keydown',e=>{if(!document.getElementById('lockScene').classList.contains('active'))return;if(/^[0-9]$/.test(e.key)&&pin.length<4){pin+=e.key;updatePin();if(pin.length===4)submitPin();}if(e.key==='Backspace'){pin=pin.slice(0,-1);updatePin();}});
+function openGift(){const box=document.getElementById('giftBox');if(box.classList.contains('open'))return;box.classList.add('open');document.getElementById('giftHint').textContent='A LITTLE GIFT, MADE WITH LOVE';const holder=document.getElementById('giftPhotos');[0,3,6,9,12,15].forEach((i,j)=>{const im=document.createElement('img');im.src=photos[i];im.alt='Khoảnh khắc '+(i+1);im.style.animationDelay=(j*.1)+'s';holder.appendChild(im);});burst(65);setTimeout(()=>show('vinylScene'),2900);}
 
 // One quick choice, then a personal message — no long memory game.
 const albumCaptions=[['Những ngày mình ở cạnh nhau', 'Đôi khi, điều đáng nhớ nhất không phải là một dịp đặc biệt, mà là những phút giây bình thường có mọi người ở bên.'], ['Một khoảnh khắc rất riêng', 'Có thể lúc ấy mình chỉ cười rồi thôi, nhưng sau này nhìn lại, nụ cười đó vẫn làm lòng thấy vui.'], ['Thanh xuân có nhau', 'Rồi mỗi người sẽ có những hành trình riêng, nhưng thật vui vì đã từng có một đoạn đường đi cùng nhau.'], ['Chuyện nhỏ hóa thành kỷ niệm', 'Những điều tưởng chừng vụn vặt lại là thứ khiến một tập thể trở nên thân quen.'], ['Một ngày đáng để nhớ', 'Mong rằng khi nhớ về ngày hôm ấy, Ngọc sẽ nhớ đến cảm giác vui vẻ và những người đã ở cạnh mình.'], ['Ở đây có tiếng cười', 'Có những niềm vui chẳng cần lên kế hoạch. Chỉ cần đúng người, đúng lúc là đủ thành một kỷ niệm.'], ['Cùng nhau tạo nên câu chuyện', 'Mỗi người góp một chút, và thế là chúng ta có một câu chuyện chung chẳng giống bất kỳ ai.'], ['Giữ lại điều dễ thương', 'Thời gian có thể trôi nhanh, nhưng một tấm hình đôi khi giúp mình giữ lại cảm xúc lâu hơn.'], ['Những gương mặt thân quen', 'Điều làm một nơi trở nên đặc biệt đôi khi chính là những người mình gặp ở đó.'], ['Chẳng cần phải hoàn hảo', 'Kỷ niệm đẹp không nhất thiết phải chỉn chu. Chỉ cần thật, và có chúng ta trong đó.'], ['Một chút náo nhiệt', 'Mong Ngọc sẽ còn gặp thật nhiều ngày vui như thế này, với thật nhiều người thương quý.'], ['Cảm ơn vì đã có mặt', 'Sự hiện diện của mỗi người đều làm cho hành trình chung trở nên đầy đặn hơn.'], ['Ngày ấy, mình đã cười', 'Có thể không nhớ hết mọi chuyện đã nói, nhưng mong mình vẫn nhớ cảm giác vui khi ở cạnh nhau.'], ['Một mảnh ghép của Nhà 1', 'Mỗi người là một màu sắc riêng. Có Ngọc, bức tranh của chúng ta có thêm một nét rất đáng quý.'], ['Kỷ niệm vẫn còn ở đây', 'Ảnh có thể cũ đi, nhưng những điều đẹp đẽ mình từng trải qua thì vẫn luôn đáng được nâng niu.'], ['Còn nhiều điều phía trước', 'Mười sáu khung hình là một phần nhỏ thôi. Mong tuổi mới sẽ mang đến cho Ngọc thêm thật nhiều điều để nhớ.']];
@@ -381,59 +581,113 @@ function renderAlbum(nextIndex){
  const sec=albumIndex*5;document.getElementById('filmTime').textContent='00:'+String(sec).padStart(2,'0')+' / 01:20';
  page.classList.add('film-change');
 }
-function stopAlbum(){if(albumTimer){clearInterval(albumTimer);albumTimer=null;}albumPaused=true;const btn=document.getElementById('albumAuto');if(btn)btn.textContent='▶ Tiếp tục thước phim';}
+function stopAlbum(){if(albumTimer){clearInterval(albumTimer);albumTimer=null;}albumPaused=true;}
 function startAlbumFilm(){
  if(albumTimer)return;buildFilmstrip();if(albumIndex>=photos.length-1){albumIndex=0;renderAlbum(0);}albumPaused=false;albumStartedAt=Date.now();
- const btn=document.getElementById('albumAuto');if(btn)btn.textContent='Ⅱ Tạm dừng thước phim';
- albumTimer=setInterval(()=>{if(albumIndex<photos.length-1){renderAlbum(albumIndex+1);}else{stopAlbum();document.getElementById('albumHint').textContent='HẾT MỘT CUỘN PHIM KỶ NIỆM · CÒN MỘT LỜI MUỐN GỬI NGỌC';document.getElementById('filmTime').textContent='01:20 / 01:20';}},FILM_INTERVAL);
+ albumTimer=setInterval(()=>{if(albumIndex<photos.length-1){renderAlbum(albumIndex+1);}else{stopAlbum();document.getElementById('albumHint').textContent='HẾT MỘT CUỘN PHIM KỶ NIỆM · CÒN MỘT LỜI MUỐN GỬI NGỌC';document.getElementById('filmTime').textContent='01:20 / 01:20';setTimeout(()=>show('memorySurpriseScene'),1500);}},FILM_INTERVAL);
 }
-document.getElementById('albumAuto').onclick=()=>{if(albumTimer)stopAlbum();else startAlbumFilm();};
 
-document.getElementById('toLetter').onclick=()=>{stopAlbum();show('letterScene');};document.getElementById('toFinal').onclick=()=>{show('finalScene');document.getElementById('finalPhotos').innerHTML='';photos.forEach(src=>{const im=document.createElement('img');im.src=src;document.getElementById('finalPhotos').appendChild(im);});burst(100);};
-let holdTimer=null,holdStart=0,holdInterval=null;
-const blow=document.getElementById('blowBtn');
-function startHold(e){if(blow.disabled)return;e.preventDefault();holdStart=Date.now();blow.classList.add('holding');blow.textContent='ĐANG THỔI… GIỮ MỘT CHÚT NỮA';holdTimer=setTimeout(()=>{document.getElementById('candle').textContent='💨';blow.textContent='ĐIỀU ƯỚC ĐÃ ĐƯỢC GỬI ĐI! 💖';blow.disabled=true;blow.classList.remove('holding');burst(180);},1500);}
-function cancelHold(){if(holdTimer&&!blow.disabled){clearTimeout(holdTimer);blow.classList.remove('holding');blow.textContent='NHẤN VÀ GIỮ ĐỂ THỔI NẾN';}}
-blow.addEventListener('pointerdown',startHold);blow.addEventListener('pointerup',cancelHold);blow.addEventListener('pointerleave',cancelHold);blow.addEventListener('pointercancel',cancelHold);
-document.getElementById('replay').onclick=()=>{pin='';updatePin();document.getElementById('pinMessage').textContent='';document.querySelectorAll('.key').forEach(b=>b.disabled=false);document.getElementById('giftBox').classList.remove('open');document.getElementById('giftPhotos').innerHTML='';document.getElementById('startGame').hidden=true;document.querySelectorAll('.choice-card').forEach(c=>c.classList.remove('selected'));document.getElementById('choiceReveal').classList.remove('show');document.getElementById('choiceContinue').disabled=true;letterRun++;stopAlbum();albumIndex=0;renderAlbum(0);stopMusic();if(autoGalleryTimer)clearTimeout(autoGalleryTimer);arm.style.transform='rotate(-28deg)';armAngle=-28;document.getElementById('vinylRecord').classList.remove('spinning');document.getElementById('tonearm').classList.remove('playing');document.getElementById('startLight').classList.remove('on');document.getElementById('recordStatus').textContent='THE RECORD IS WAITING FOR YOU';document.getElementById('needleHint').textContent='Kéo đầu cần kim theo vòng cung quanh trục cố định, rồi đặt đầu kim lên mặt đĩa để bật nhạc.';document.getElementById('blowBtn').disabled=false;document.getElementById('blowBtn').textContent='NHẤN VÀ GIỮ ĐỂ THỔI NẾN';document.getElementById('candle').textContent='🕯️';show('lockScene');};
+let finalTimer=null;
+function prepareFinalScene(){
+ const gallery=document.getElementById('finalPhotos');
+ if(!gallery.dataset.ready){photos.forEach((src,i)=>{const im=document.createElement('img');im.src=src;im.alt='Kỷ niệm '+(i+1);gallery.appendChild(im);});gallery.dataset.ready='1';burst(100);}
+ if(finalTimer)clearTimeout(finalTimer);
+ document.getElementById('candle').textContent='🕯️';
+ document.getElementById('candleCaption').textContent='MAKE A WISH ✨';
+ finalTimer=setTimeout(()=>{document.getElementById('candle').textContent='💨';document.getElementById('candleCaption').textContent='MAY YOUR WISHES COME TRUE 💗';burst(150);},6500);
+}
 // Photograph: dùng đoạn 00:16.8 đến 01:32.6 để có phần verse dẫn vào pre-chorus và chorus đầu.
 // Đoạn này dài khoảng 76 giây, vừa với thước phim 16 ảnh (khoảng 77 giây),
 // sau đó tự lặp lại mượt về đầu đoạn và tiếp tục xuyên suốt thư + phần thổi nến.
 const birthdayAudio=document.getElementById('birthdayAudio');
 const MUSIC_SEGMENT_START=16.8;
 const MUSIC_SEGMENT_END=92.6;
-let musicOn=false,autoGalleryTimer=null,musicSegmentReady=false;
+let musicOn=false,autoGalleryTimer=null,musicSegmentReady=false,musicFadeTimer=null;
 birthdayAudio.addEventListener('loadedmetadata',()=>{musicSegmentReady=true;});
-birthdayAudio.addEventListener('timeupdate',()=>{
- if(musicOn && birthdayAudio.currentTime>=MUSIC_SEGMENT_END){birthdayAudio.currentTime=MUSIC_SEGMENT_START;}
-});
-async function startMusic(){
+birthdayAudio.addEventListener('timeupdate',()=>{if(musicOn&&birthdayAudio.currentTime>=MUSIC_SEGMENT_END)birthdayAudio.currentTime=MUSIC_SEGMENT_START;});
+async function startMusic(silentUnlock=false){
  try{
-  birthdayAudio.volume=.78;
-  if(!musicSegmentReady && birthdayAudio.readyState>=1)musicSegmentReady=true;
-  if(!musicOn && (birthdayAudio.currentTime<MUSIC_SEGMENT_START || birthdayAudio.currentTime>=MUSIC_SEGMENT_END)){
-   birthdayAudio.currentTime=MUSIC_SEGMENT_START;
-  }
-  await birthdayAudio.play();musicOn=true;
-  document.getElementById('soundBtn').textContent='♫ TẮT NHẠC';
-  document.getElementById('soundBtn').hidden=false;
- }catch(err){document.getElementById('needleHint').textContent='Không phát được nhạc. Hãy kiểm tra file audio/photograph.mp3 trong repository nhé.';}
+  if(!musicOn){birthdayAudio.currentTime=MUSIC_SEGMENT_START;birthdayAudio.volume=silentUnlock?0:.78;await birthdayAudio.play();musicOn=true;}
+  if(!silentUnlock)fadeMusicIn();
+ }catch(err){document.getElementById('needleHint').textContent='Hãy kiểm tra file audio/photograph.mp3 trong repository nhé.';}
 }
-function stopMusic(){birthdayAudio.pause();musicOn=false;document.getElementById('soundBtn').textContent='♫ BẬT NHẠC';document.getElementById('soundBtn').hidden=false;}
+function fadeMusicIn(){if(musicFadeTimer)clearInterval(musicFadeTimer);let v=birthdayAudio.volume;musicFadeTimer=setInterval(()=>{v=Math.min(.78,v+.035);birthdayAudio.volume=v;if(v>=.78){clearInterval(musicFadeTimer);musicFadeTimer=null;}},110);}
+function stopMusic(){birthdayAudio.pause();musicOn=false;if(musicFadeTimer)clearInterval(musicFadeTimer);}
 
-// Drag the tonearm by hand and drop its needle onto the vinyl to start the music.
-const arm=document.getElementById('tonearm'),record=document.getElementById('vinylRecord'),turntable=document.querySelector('.turntable');
-let armDrag=null,armAngle=-28,armPivot=null;
-function getPivot(){const r=arm.getBoundingClientRect();return{x:r.right-r.width*.06,y:r.top+r.height*.08};}
-function angleToPointer(x,y){const p=getPivot();return Math.atan2(y-p.y,x-p.x)*180/Math.PI+90;}
-arm.addEventListener('pointerdown',e=>{if(musicOn)return;e.preventDefault();armPivot=getPivot();armDrag={pointerId:e.pointerId};arm.classList.add('dragging');arm.setPointerCapture(e.pointerId);record.classList.add('drop-target');});
-arm.addEventListener('pointermove',e=>{if(!armDrag)return;const p=getPivot();let a=Math.atan2(e.clientY-p.y,e.clientX-p.x)*180/Math.PI+90;armAngle=Math.max(-42,Math.min(32,a));arm.style.transform='rotate('+armAngle+'deg)';});
-async function releaseNeedle(e){if(!armDrag)return;const r=record.getBoundingClientRect();const p=getPivot();const nearRecord=(e.clientX>=r.left-12&&e.clientX<=r.right+12&&e.clientY>=r.top-12&&e.clientY<=r.bottom+12);arm.classList.remove('dragging');armDrag=null;if(nearRecord){armAngle=24;arm.style.transform='rotate(24deg)';arm.classList.add('playing');record.classList.remove('drop-target');record.classList.add('spinning');document.getElementById('startLight').classList.add('on');document.getElementById('recordStatus').textContent='NOW PLAYING · SHOW YOUR MOMENTS';document.getElementById('needleHint').textContent='Nhạc đã bắt đầu. Cùng Ngọc xem lại những khoảnh khắc nhé…';await startMusic();if(musicOn){if(autoGalleryTimer)clearTimeout(autoGalleryTimer);autoGalleryTimer=setTimeout(()=>{albumIndex=0;renderAlbum(0);document.getElementById('albumHint').textContent='A LITTLE FILM OF OUR MEMORIES';show('galleryScene');burst(45);},2800);}}else{arm.style.transform='rotate(-28deg)';armAngle=-28;record.classList.remove('drop-target');document.getElementById('needleHint').textContent='Kéo đầu cần kim theo vòng cung, quanh trục cố định, rồi đặt đầu kim lên mặt đĩa nhé.';}}
-arm.addEventListener('pointerup',releaseNeedle);arm.addEventListener('pointercancel',releaseNeedle);
-document.getElementById('soundBtn').onclick=()=>{if(musicOn){birthdayAudio.pause();musicOn=false;document.getElementById('soundBtn').textContent='♫ BẬT NHẠC';}else{startMusic();}};
-
+// After the password, the tonearm lowers itself onto the record. Only then does the vinyl spin.
+const arm=document.getElementById('tonearm'),record=document.getElementById('vinylRecord');
+function lowerNeedleAndPlay(){
+ const hint=document.getElementById('needleHint');
+ document.getElementById('recordStatus').textContent='THE NEEDLE IS FINDING ITS PLACE';
+ arm.classList.add('auto-lowering');
+ setTimeout(()=>{
+  arm.classList.remove('auto-lowering');arm.classList.add('playing');arm.style.transform='rotate(24deg)';
+  record.classList.add('spinning');document.getElementById('startLight').classList.add('on');
+  document.getElementById('recordStatus').textContent='NOW PLAYING · SHOW YOUR MOMENTS';
+  hint.textContent='Một giai điệu, và những khoảnh khắc thân thương…';fadeMusicIn();
+  autoGalleryTimer=setTimeout(()=>{albumIndex=0;renderAlbum(0);document.getElementById('albumHint').textContent='A LITTLE FILM OF OUR MEMORIES';show('galleryScene');burst(45);},2500);
+ },1650);
+}
 // The first tap on the keypad is the visitor's gesture that permits audio playback.
 
+
+// A short, automatic surprise interlude between the film and the letter.
+let surpriseTimer=null;
+let ticketStoryTimers=[];
+function startSurpriseScene(){
+ const orbit=document.getElementById('surpriseOrbit');
+ if(!orbit.dataset.ready){[1,4,7,10,13,15].forEach((index,i)=>{
+  const frame=document.createElement('div');frame.className='surprise-photo';
+  frame.style.setProperty('--rot',(i%2===0?-1:1)*(3+i%3)+'deg');
+  frame.style.setProperty('--delay',(i*.16)+'s');
+  const img=document.createElement('img');img.src=photos[index];img.alt='Một kỷ niệm của Ngọc';frame.appendChild(img);orbit.appendChild(frame);
+ });orbit.dataset.ready='1';}
+ const reveal=document.getElementById('surpriseReveal');
+ reveal.style.animation='none';reveal.style.opacity='0';void reveal.offsetWidth;
+ reveal.style.animation='revealWords .9s ease 18.2s forwards';
+
+ const tickets=[...document.querySelectorAll('.wish-ticket')];
+ tickets.forEach((ticket,i)=>{
+  ticket.classList.remove('show');
+  void ticket.offsetWidth;
+  setTimeout(()=>ticket.classList.add('show'),2800+i*850);
+ });
+
+ const story=document.getElementById('ticketStory');
+ const storyInner=document.getElementById('ticketStoryInner');
+ const icon=document.getElementById('ticketStoryIcon');
+ const title=document.getElementById('ticketStoryTitle');
+ const copy=document.getElementById('ticketStoryText');
+ const stories=[
+  {icon:'☀️',title:'Vé của niềm vui',text:'Mong Ngọc có thật nhiều ngày thức dậy với tâm trạng nhẹ tênh, gặp những điều dễ thương và cười thật tươi vì những chuyện rất đỗi bình thường.'},
+  {icon:'🧭',title:'Vé của hành trình mới',text:'Mong tuổi mới đưa Ngọc đến những trải nghiệm mới. Cứ thử, cứ khám phá và đừng ngại bước về phía điều mà Ngọc luôn muốn làm nhé.'},
+  {icon:'💌',title:'Vé của yêu thương',text:'Và dù hành trình có đưa Ngọc đi đến đâu, mong bạn luôn nhớ rằng vẫn có những người quý mến, tin tưởng và sẵn lòng ở bên bạn — Nhà 1 luôn có một chỗ dành cho Ngọc.'}
+ ];
+ ticketStoryTimers.forEach(clearTimeout);
+ ticketStoryTimers=[];
+ story.classList.remove('open');story.setAttribute('aria-hidden','true');
+ stories.forEach((item,i)=>{
+  const at=5700+i*3650;
+  ticketStoryTimers.push(setTimeout(()=>{
+   if(i>0){
+    story.classList.remove('open');
+    setTimeout(()=>{
+     icon.textContent=item.icon;title.textContent=item.title;copy.textContent=item.text;
+     storyInner.classList.remove('changing');void storyInner.offsetWidth;storyInner.classList.add('changing');
+     story.classList.add('open');story.setAttribute('aria-hidden','false');
+    },520);
+   }else{
+    icon.textContent=item.icon;title.textContent=item.title;copy.textContent=item.text;
+    storyInner.classList.remove('changing');void storyInner.offsetWidth;storyInner.classList.add('changing');
+    story.classList.add('open');story.setAttribute('aria-hidden','false');
+   }
+  },at));
+ });
+ ticketStoryTimers.push(setTimeout(()=>{story.classList.remove('open');story.setAttribute('aria-hidden','true');},16400));
+ burst(55);
+ if(surpriseTimer)clearTimeout(surpriseTimer);
+ surpriseTimer=setTimeout(()=>show('letterScene'),19900);
+}
 
 // Letter appears as if Nhà 1 is writing directly to Ngọc.
 let letterRun=0;
@@ -457,9 +711,10 @@ async function typeLetter(){
   await new Promise(resolve=>setTimeout(resolve,260));
  }
  box.classList.remove('typing');
+ setTimeout(()=>{if(run===letterRun)show('finalScene');},1800);
 }
 const originalShow=show;
-show=function(id){originalShow(id);if(id==='letterScene')typeLetter();};
+show=function(id){originalShow(id);if(id==='memorySurpriseScene')startSurpriseScene();if(id==='letterScene')typeLetter();};
 </script>
 </body>
 </html>
