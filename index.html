@@ -546,7 +546,27 @@ const BIRTHDAY_PIN = "2812";
 const PHOTO_DIRS=['./anh_Ngoc/','./anh_ngoc/'];
 function photoCandidates(i){const n=String(i+1);const exts=(i===12||i===13)?['.PNG','.png','.JPG','.jpg','.JPEG','.jpeg']:['.JPG','.jpg','.JPEG','.jpeg','.PNG','.png'];const out=[];for(const d of PHOTO_DIRS){for(const e of exts){out.push(d+n+e);}}return out;}
 const photos=Array.from({length:16},(_,i)=>photoCandidates(i)[0]);
-function setPhoto(img,i){const c=photoCandidates(i);let k=0;img.onerror=()=>{k++;if(k<c.length){img.src=c[k];}else{img.onerror=null;}};img.src=c[0];}
+const resolvedPhoto=new Array(16).fill(null);
+// Dò một ảnh: thử lần lượt các tên, lưu lại URL chạy được để các cảnh sau dùng ngay.
+function resolvePhoto(i){
+ if(resolvedPhoto[i])return Promise.resolve(resolvedPhoto[i]);
+ return new Promise(resolve=>{
+  const c=photoCandidates(i);let k=0;const probe=new Image();probe.decoding='async';
+  probe.onload=()=>{resolvedPhoto[i]=c[k];resolve(c[k]);};
+  probe.onerror=()=>{k++;if(k<c.length)probe.src=c[k];else{resolvedPhoto[i]=c[0];resolve(c[0]);}};
+  probe.src=c[0];
+ });
+}
+// Gắn ảnh vào thẻ <img>: nếu đã dò xong thì gán thẳng URL, không chờ tải lại.
+function setPhoto(img,i){
+ if(resolvedPhoto[i]){img.onerror=null;img.src=resolvedPhoto[i];return;}
+ const c=photoCandidates(i);let k=0;
+ img.onerror=()=>{k++;if(k<c.length){img.src=c[k];}else{img.onerror=null;if(!resolvedPhoto[i])resolvedPhoto[i]=c[0];}};
+ img.src=c[0];
+ resolvePhoto(i).then(url=>{resolvedPhoto[i]=url;if(img.isConnected){img.onerror=null;img.src=url;}});
+}
+// Tải sẵn toàn bộ ảnh ngay từ màn nhập mã: đến cảnh sau là hiện ngay, không còn chờ.
+for(let i=0;i<16;i++)resolvePhoto(i);
 setPhoto(document.getElementById('albumPhoto'),0);
 const sceneIds=['lockScene','giftScene','vinylScene','galleryScene','memorySurpriseScene','letterScene','finalScene'];
 function show(id){const current=sceneIds.map(s=>document.getElementById(s)).find(el=>el.classList.contains('active'));if(current&&current.id!==id){current.classList.remove('active');current.classList.add('leaving');setTimeout(()=>current.classList.remove('leaving'),500);}const next=document.getElementById(id);next.classList.remove('leaving');next.classList.add('active');window.scrollTo(0,0);if(id==='galleryScene')startAlbumFilm();else if(typeof stopAlbum==='function')stopAlbum();if(id==='finalScene')prepareFinalScene();if(id==='vinylScene')setTimeout(lowerNeedleAndPlay,850);}
