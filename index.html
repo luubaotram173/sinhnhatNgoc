@@ -99,7 +99,7 @@
 .letter-layout{height:calc(100% - 104px);display:grid;grid-template-columns:minmax(0,1fr) minmax(118px,25%);gap:clamp(12px,2vw,22px);}
 .letter-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden}
 .letter-body{white-space:pre-line;color:#596b53;font:clamp(11px,1.08vw,13px)/1.72 'DM Sans',Arial,sans-serif;text-align:left;overflow:hidden;}
-.letter-sign{margin-top:auto;padding-top:8px;align-self:flex-end;color:#9a6e3e;font:clamp(28px,4vw,43px)/1.1 'Great Vibes',cursive;opacity:0;transform:translateY(9px);transition:opacity .9s,transform .9s;white-space:nowrap}
+.letter-sign{margin-top:auto;padding-top:8px;align-self:flex-end;color:#9a6e3e;font:clamp(20px,3vw,30px)/1.3 'Great Vibes',cursive;opacity:0;transform:translateY(9px);transition:opacity .9s,transform .9s;white-space:normal;max-width:100%;overflow-wrap:break-word}
 .letter-sign.show{opacity:1;transform:translateY(0)}
 .letter-keepsakes{display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
 .letter-keepsakes figure{margin:0;padding:5px 5px 14px;background:#fffdf4;border:1px solid #e0d3b3;box-shadow:0 5px 13px #4c5a3c22;transform:rotate(var(--r,-2deg));}
@@ -115,7 +115,7 @@
  .garland-wall{inset:12% 1.5% 6%;grid-template-rows:repeat(4,minmax(0,1fr))}
  .hang-item{width:min(22vw,125px)}.photo-paper{padding:3px 3px 4px}.photo-paper img{height:clamp(43px,7.3vh,65px)}.photo-caption{font-size:7px}
  .focus-card{width:88vw}.focus-image-frame img{width:min(66vw,320px);height:min(37vh,320px)}.focus-caption{font-size:17px;max-width:88vw}
- .letter-sheet{width:94vw;height:67vh;padding:18px 16px 15px}.letter-layout{grid-template-columns:minmax(0,1fr) 25%;gap:9px;height:calc(100% - 95px)}.letter-keepsakes{gap:8px}.letter-keepsakes img{height:7vh}.letter-body{font-size:10px;line-height:1.56}.letter-sign{font-size:31px}.envelope-front,.envelope-back{width:82vw;height:25vh}
+ .letter-sheet{width:94vw;height:67vh;padding:18px 16px 15px}.letter-layout{grid-template-columns:minmax(0,1fr) 25%;gap:9px;height:calc(100% - 95px)}.letter-keepsakes{gap:8px}.letter-keepsakes img{height:7vh}.letter-body{font-size:10px;line-height:1.56}.letter-sign{font-size:23px}.envelope-front,.envelope-back{width:82vw;height:25vh}
 }
 @media(max-height:650px) and (min-width:701px){.garland-wall{inset:14% 2% 5%}.hang-item{width:min(14vw,165px)}.photo-paper img{height:7.3vh}.letter-sheet{height:69vh;padding-top:18px}.letter-body{font-size:11px;line-height:1.5}}
 
@@ -216,7 +216,7 @@
 #finale .letter-keepsakes{gap:12px}
 #finale .letter-keepsakes figure{box-shadow:0 7px 17px #42523a29;transition:transform .5s}
 #finale .letter-keepsakes img{height:clamp(64px,9.2vh,92px);object-fit:contain;background:#eee8da}
-#finale .letter-sign{align-self:center;text-align:center;margin-top:auto;padding:13px 0 2px;color:#9a6b39;font:clamp(43px,5.8vw,68px)/1.08 'Great Vibes',cursive;text-shadow:0 2px 0 #fff,0 0 20px #d5b57955;opacity:0;transform:translateY(16px) scale(.9);}
+#finale .letter-sign{align-self:center;text-align:center;margin-top:auto;padding:13px 0 2px;color:#9a6b39;font:clamp(24px,3.2vw,36px)/1.3 'Great Vibes',cursive;text-shadow:0 2px 0 #fff,0 0 20px #d5b57955;opacity:0;transform:translateY(16px) scale(.9);}
 #finale .letter-sign.show{opacity:1;transform:translateY(0) scale(1);animation:signGlow 2.6s ease-in-out infinite alternate}
 #finale .letter-bottom-mark{bottom:10px;font-size:13px;letter-spacing:.55em}
 #envelopeStage.opened .letter-sheet{opacity:1;transform:translate(-50%,-50%) scale(1);z-index:10}
@@ -242,7 +242,7 @@
  #finale .letter-keepsakes figure{padding:3px 3px 8px}
  #finale .letter-keepsakes img{height:7.3vh}
  #finale .letter-keepsakes figcaption{font-size:7px}
- #finale .letter-sign{font-size:clamp(36px,9vw,47px);padding-top:8px}
+ #finale .letter-sign{font-size:clamp(22px,6.2vw,30px);padding-top:8px}
 }
 @media(max-height:650px) and (min-width:701px){
  #finale .letter-sheet{height:78vh;padding-top:13px}
@@ -282,12 +282,10 @@
 #envelopeStage.opened .envelope-back{opacity:.22;transform:translate(-50%,-50%) scale(1.04)}
 #envelopeStage.letter-emerge .letter-sheet{opacity:1;transform:translate(-50%,-50%) scale(1);z-index:10}
 #finale .letter-body{font-family:'Cormorant Garamond','Playfair Display',serif;font-size:clamp(15px,1.35vw,18px);line-height:1.72;color:#465b48}
-#finale .letter-sign{font-family:'Great Vibes',cursive;font-size:clamp(56px,7.3vw,88px);align-self:center;text-align:center;letter-spacing:.01em;color:#98652f;text-shadow:0 2px #fff,0 0 22px #e4c47c88;white-space:nowrap;opacity:1;visibility:hidden}
+#finale .letter-sign{font-family:'Great Vibes',cursive;font-size:clamp(24px,3.2vw,36px);align-self:center;text-align:center;letter-spacing:.01em;color:#98652f;text-shadow:0 2px #fff,0 0 22px #e4c47c88;white-space:normal;max-width:100%;opacity:1;visibility:hidden}
 #finale .letter-sign.show{visibility:visible;animation:writeSign 2.5s steps(20,end) both,signGlow 2s 2.5s ease-in-out infinite alternate}
 @keyframes writeSign{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 #finale .letter-ornament{font-family:'Great Vibes',cursive;font-size:21px}
-#toBirthday{position:absolute;left:50%;bottom:2.7%;z-index:20;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .7s}
-#toBirthday.show{opacity:1;pointer-events:auto}
 /* Last scene: birthday cake, candles, a breath of wind and a clean cake-cut animation. */
 #birthday{background:radial-gradient(ellipse at 50% 35%,#fff9e8 0,#f4e7c8 46%,#c5d7c1 100%);color:#31533f}
 .bday-glow{position:absolute;width:70vmin;height:70vmin;border-radius:50%;background:#fff1bf;filter:blur(65px);opacity:.7;animation:bdayGlow 5s ease-in-out infinite alternate}
@@ -322,7 +320,7 @@
 .bday-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:9}
 .bday-confetti i{position:absolute;top:-8%;width:8px;height:14px;border-radius:2px;background:#d7b66d;animation:confettiDrop 3.7s linear forwards}
 .bday-confetti i:nth-child(3n){background:#c57c75}.bday-confetti i:nth-child(4n){background:#6d9d7c}.bday-confetti i:nth-child(5n){background:#f8e8bc}
-@media(max-width:650px){.music-horn{right:-5%;top:19%;width:47vw}.bday-title{top:5%}.bday-title h2{font-size:37px}.bday-stage{top:54%;height:45vh}.bday-cake{height:155px}.cake-body{height:100px}.cake-top{height:58px}.cake-icing{top:25px}.candle{top:-59px;height:67px}.bday-message{bottom:16%;font-size:25px}.bday-action{bottom:4%}#finale .letter-sheet{width:94vw;height:76vh;padding:15px}#finale .letter-layout{height:calc(100% - 108px)}#finale .letter-body{font-size:12px;line-height:1.55}#finale .letter-sign{font-size:50px}#finale .letter-layout{grid-template-columns:minmax(0,1fr)}#finale .letter-keepsakes{display:none}#finale .letter-body{font-size:13px;line-height:1.55}}
+@media(max-width:650px){.music-horn{right:-5%;top:19%;width:47vw}.bday-title{top:5%}.bday-title h2{font-size:37px}.bday-stage{top:54%;height:45vh}.bday-cake{height:155px}.cake-body{height:100px}.cake-top{height:58px}.cake-icing{top:25px}.candle{top:-59px;height:67px}.bday-message{bottom:16%;font-size:25px}.bday-action{bottom:4%}#finale .letter-sheet{width:94vw;height:76vh;padding:15px}#finale .letter-layout{height:calc(100% - 108px)}#finale .letter-body{font-size:12px;line-height:1.55}#finale .letter-sign{font-size:26px}#finale .letter-layout{grid-template-columns:minmax(0,1fr)}#finale .letter-keepsakes{display:none}#finale .letter-body{font-size:13px;line-height:1.55}}
 
 
 /* ===== FINAL SMOOTHNESS / CINEMATIC FINISH ===== */
@@ -356,10 +354,9 @@
 #finale .letter-layout{min-height:0;}
 #finale .letter-copy{min-height:0;}
 #finale .letter-body{width:100%;text-align:justify;text-justify:inter-word;overflow:hidden;overflow-wrap:anywhere;hyphens:auto;font-size:clamp(14px,1.28vw,17px);line-height:1.62;}
-#finale .letter-sign{display:block;min-height:1.2em;width:100%;text-align:center;white-space:normal;line-height:1.2;font-size:clamp(55px,7vw,82px);}
+#finale .letter-sign{display:block;min-height:1.2em;width:100%;text-align:center;white-space:normal;line-height:1.3;font-size:clamp(24px,3.2vw,36px);max-width:100%;overflow-wrap:break-word;}
 #finale .letter-sign.show{animation:signGlow 2.5s ease-in-out infinite alternate;}
 #finale .letter-sheet h3{font-family:'Cormorant Garamond','Playfair Display',serif;font-style:italic;}
-#toBirthday{z-index:20;}
 /* Birthday scene: a dimensional layered cake, visible cut wedge, breath stream and candle smoke. */
 #birthday{background:radial-gradient(ellipse at 50% 36%,#fffdf2 0,#f6ead1 47%,#c5d8c6 100%);}
 .bday-stage{top:55%;height:min(470px,58vh);}
@@ -1031,14 +1028,14 @@
   <div class="piano-content">
     <div class="eyebrow">A LITTLE SURPRISE</div>
     <h2>Món quà nhỏ xoay nhẹ đây này</h2>
-    <p class="piano-lead">Cùng chiêm ngưỡng nhé — hộp quà sẽ tự mở, để lại một điều ngọt ngào dành riêng cho....</p>
+    <p class="piano-lead">Cùng chiêm ngưỡng nhé — hộp quà sẽ tự mở, để lại một điều ngọt ngào dành riêng cho Ngọc.</p>
   </div>
   <div class="game-stage" aria-hidden="false"><canvas id="gameCanvas"></canvas></div>
   <div class="birthday-reveal" id="birthdayReveal">
     <div class="reveal-rays" aria-hidden="true"></div>
     <div class="reveal-notes" aria-hidden="true"><span>♪</span><span>♫</span><span>♬</span><span>♪</span><span>♫</span><span>♩</span><span>♬</span><span>♪</span></div>
     <div class="confetti" id="confetti"></div>
-    <div class="birthday-card"><div class="eyebrow">THIS LITTLE MELODY IS FOR YOU</div><h3>Happy Birthday,Chị Ngọc!</h3><p>Mong tuổi mới của chị có thật nhiều niềm vui,<br>những điều dịu dàng và những bất ngờ thật đẹp. ♡</p></div>
+    <div class="birthday-card"><div class="eyebrow">THIS LITTLE MELODY IS FOR YOU</div><h3>Happy Birthday, Ngọc!</h3><p>Mong tuổi mới của chị có thật nhiều niềm vui,<br>những điều dịu dàng và những bất ngờ thật đẹp. ♡</p></div>
   </div>
 </section>
 
@@ -1049,8 +1046,8 @@
   <div class="wish-orb o2" aria-hidden="true"></div>
   <div class="wish-cloud" id="wishCloud"></div>
   <div class="wish-title" id="wishTitle">
-    <div class="eyebrow">HAPPY BIRTHDAY · CHỊ YÊU ƠI</div>
-    <h2>Chúc Mừng Sinh Nhật Chị Ngọc</h2>
+    <div class="eyebrow">HAPPY BIRTHDAY · NGỌC YÊU</div>
+    <h2>Chúc Mừng Sinh Nhật Ngọc</h2>
     <p>Tuổi mới ngập tràn niềm vui, bình an và thật nhiều yêu thương ♡</p>
   </div>
   <button class="gold-button wish-next" id="wishNext">Xem những kỷ niệm của Ngọc ♡</button>
@@ -1087,7 +1084,7 @@
     <article class="letter-sheet" id="letterSheet">
       <div class="letter-topline">A LITTLE LETTER · WRITTEN WITH LOVE</div>
       <div class="letter-ornament" aria-hidden="true">✦ ───────── ♡ ───────── ✦</div>
-      <h3>Gửi Chị Ngọc thương mến,</h3>
+      <h3>Gửi Ngọc thương mến,</h3>
       <div class="letter-layout">
         <div class="letter-copy">
           <div class="letter-body" id="letterBody"></div>
@@ -1107,7 +1104,6 @@
       <div class="envelope-seal" id="envelopeSeal">N</div>
     </div>
   </div>
-  <button class="gold-button" id="toBirthday">TIẾP TỤC ĐẾN ĐIỀU ĐẶC BIỆT ♡</button>
 </section>
 <!-- SCENE 5: final celebration — a three-tier cake carrying all 16 memory photos -->
 <section id="birthday" class="scene" aria-label="Chúc mừng sinh nhật Ngọc">
@@ -1145,7 +1141,7 @@
     <div class="birthday-breath" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="candle-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </div>
-  <div class="bday-message" id="bdayMessage">Ước điều ước thật đẹp nhé, Chị Ngọc! ♡</div>
+  <div class="bday-message" id="bdayMessage">Ước điều ước thật đẹp nhé, Ngọc! ♡</div>
   <div class="bday-confetti" id="bdayConfetti"></div>
   <div class="bday-action"><div class="bday-instruction" id="bdayInstruction">Nhắm mắt, thổi nhẹ và điều ước thật đẹp nhé…</div></div>
   <button class="gold-button final-replay" id="replay">↺ XEM LẠI MÓN QUÀ</button>
@@ -1180,9 +1176,9 @@ function attachPhoto(img,idx){
 }
 const captions=[
 'Đôi khi, điều đáng nhớ nhất không phải là một dịp đặc biệt, mà là những phút giây bình thường có mọi người ở bên.','Có thể lúc ấy mình chỉ cười rồi thôi, nhưng sau này nhìn lại, nụ cười đó vẫn làm lòng thấy vui.','Rồi mỗi người sẽ có những hành trình riêng, nhưng thật vui vì đã từng có một đoạn đường đi cùng nhau.','Những điều tưởng chừng vụn vặt lại là thứ khiến một tập thể trở nên thân quen.',
-'Mong rằng khi nhớ về ngày hôm ấy, chị sẽ nhớ đến cảm giác vui vẻ và những người đã ở cạnh mình.','Có những niềm vui chẳng cần lên kế hoạch. Chỉ cần đúng người, đúng lúc là đủ thành một kỷ niệm.','Mỗi người góp một chút, và thế là chúng ta có một câu chuyện chung chẳng giống bất kỳ ai.','Thời gian có thể trôi nhanh, nhưng một tấm hình đôi khi giúp mình giữ lại cảm xúc lâu hơn.',
+'Mong rằng khi nhớ về ngày hôm ấy, Ngọc sẽ nhớ đến cảm giác vui vẻ và những người đã ở cạnh mình.','Có những niềm vui chẳng cần lên kế hoạch. Chỉ cần đúng người, đúng lúc là đủ thành một kỷ niệm.','Mỗi người góp một chút, và thế là chúng ta có một câu chuyện chung chẳng giống bất kỳ ai.','Thời gian có thể trôi nhanh, nhưng một tấm hình đôi khi giúp mình giữ lại cảm xúc lâu hơn.',
 'Điều làm một nơi trở nên đặc biệt đôi khi chính là những người mình gặp ở đó.','Kỷ niệm đẹp không nhất thiết phải chỉn chu. Chỉ cần thật, và có chúng ta trong đó.','Mong Ngọc sẽ còn gặp thật nhiều ngày vui như thế này, với thật nhiều người thương quý.','Sự hiện diện của mỗi người đều làm cho hành trình chung trở nên đầy đặn hơn.',
-'Có thể không nhớ hết mọi chuyện đã nói, nhưng mong mình vẫn nhớ cảm giác vui khi ở cạnh nhau.','Mỗi người là một màu sắc riêng. Có chị, bức tranh của chúng ta có thêm một nét rất đáng quý.','Ảnh có thể cũ đi, nhưng những điều đẹp đẽ mình từng trải qua thì vẫn luôn đáng được nâng niu.','Mười sáu khung hình chỉ là một phần rất nhỏ của câu chuyện. Chúc Chị Ngọc tuổi mới rực rỡ, và sẽ có thêm thật nhiều khoảnh khắc đáng nhớ.'
+'Có thể không nhớ hết mọi chuyện đã nói, nhưng mong mình vẫn nhớ cảm giác vui khi ở cạnh nhau.','Mỗi người là một màu sắc riêng. Có Ngọc, bức tranh của chúng ta có thêm một nét rất đáng quý.','Ảnh có thể cũ đi, nhưng những điều đẹp đẽ mình từng trải qua thì vẫn luôn đáng được nâng niu.','Mười sáu khung hình chỉ là một phần rất nhỏ của câu chuyện. Chúc Ngọc tuổi mới rực rỡ, và sẽ có thêm thật nhiều khoảnh khắc đáng nhớ.'
 ];
 const fullSong=[
 ['G4',.30],['G4',.30],['A4',.60],['G4',.60],['C5',.60],['B4',.90],
@@ -1327,7 +1323,7 @@ const WISHES=[
   'Chúc em nhận nhiều lời khen và lời yêu','Đường phía trước luôn có ánh sáng dịu dàng','Mong em đủ dũng khí cho những điều mình thích','Chúc em có thật nhiều bữa ngon và giấc ngủ ngon',
   'Những bạn tốt, những trò vui luôn ở gần em','Mong mọi lo toan của em đều nhẹ đi nhiều','Chúc em một năm mới thật nhiều bất ngờ','Em là một điều đẹp đẽ giữa cuộc sống này',
   'Mong em luôn giữ được lòng nhiệt huyết ấy','Chúc những ước thật nhỏ đều được đáp lời','Ngày sinh nhật thật ấm, thật nhiều hoa tươi','Mong em cười nhiều hơn, buồn ít đi thôi',
-  'Chúc em bước nào cũng có người dìu tâm','Những yêu thương sẽ tìm đến em mỗi ngày','Mong em mãi là phiên bản tươi đẹp của chính mình','Chúc Chị Ngọc một tuổi mới thật bình yên và rực rỡ ♡'
+  'Chúc em bước nào cũng có người dìu tâm','Những yêu thương sẽ tìm đến em mỗi ngày','Mong em mãi là phiên bản tươi đẹp của chính mình','Chúc Ngọc một tuổi mới thật bình yên và rực rỡ ♡'
 ];
 const WISH_COLORS=['p','y','m','l','b'];
 function seededRng(seed){let t=seed>>>0;return function(){t+=0x6D2B79F5;let r=Math.imul(t^(t>>>15),1|t);r^=r+Math.imul(r^(r>>>7),61|r);return((r^(r>>>14))>>>0)/4294967296;};}
@@ -1362,7 +1358,7 @@ function enterWishes(){
   showScene('wishes');
   const title=document.getElementById('wishTitle');title.classList.remove('show');
   buildWishes();
-  // 52 note hiện lần lượt trước; sau khi kín màn hình, tiêu đề lớn "Chúc Mừng Sinh Nhật Chị Ngọc" mới nổi lên.
+  // 52 note hiện lần lượt trước; sau khi kín màn hình, tiêu đề lớn "Chúc Mừng Sinh Nhật Ngọc" mới nổi lên.
   wishTitleTimer=later(()=>{title.classList.add('show');heartBurst(title,14);},6600);
   // Xem xong, tự chuyển sang dây ảnh kỷ niệm chạy (không cần bấm nút).
   wishAdvanceTimer=later(()=>{
@@ -1462,7 +1458,7 @@ async function beginGarlandReveal(){
   if(run===garlandRun)startFinale();
 }
 
-const letterText='Chúc mừng sinh nhật Ngọc! 🎂\n\nHôm nay là ngày của chị, nên mong chị cho phép mình vui thật nhiều, cười thật tươi và nhận hết những điều dễ thương mà mọi người dành tặng.\n\nNhà 1 muốn cảm ơn chị vì đã là một phần trong hành trình này. Có thể từng khoảnh khắc trôi qua rất nhanh, có những chuyện nhỏ đến mức lúc đó chẳng ai để ý, nhưng khi nhìn lại, chính chúng lại làm nên những kỷ niệm đáng quý.\n\nTuổi mới, mong Ngọc luôn có đủ dũng khí để thử điều mình thích, đủ kiên nhẫn với những ngày chưa như ý và đủ bình yên để biết rằng mình đang đi trên con đường của riêng mình. Mong quanh chị luôn có những người thật lòng thương quý, cùng chia sẻ niềm vui và ở cạnh khi cần.\n\nVà dù sau này mỗi người có bận rộn với hành trình riêng, hy vọng chúng ta vẫn sẽ có thêm nhiều dịp để gặp nhau, cười cùng nhau và tạo ra những kỷ niệm mới.\n\nThương chúc chị một tuổi mới thật rực rỡ. Hôm nay, tất cả những điều đẹp đẽ đều dành cho chị. 💗';
+const letterText='Chúc mừng sinh nhật Ngọc! 🎂\n\nHôm nay là ngày của chị, nên mong chị cho phép mình vui thật nhiều, cười thật tươi và nhận hết những điều dễ thương mà mọi người dành tặng.\n\nNhà 1 muốn cảm ơn Ngọc vì đã là một phần trong hành trình này. Có thể từng khoảnh khắc trôi qua rất nhanh, có những chuyện nhỏ đến mức lúc đó chẳng ai để ý, nhưng khi nhìn lại, chính chúng lại làm nên những kỷ niệm đáng quý.\n\nTuổi mới, mong Ngọc luôn có đủ dũng khí để thử điều mình thích, đủ kiên nhẫn với những ngày chưa như ý và đủ bình yên để biết rằng mình đang đi trên con đường của riêng mình. Mong quanh chị luôn có những người thật lòng thương quý, cùng chia sẻ niềm vui và ở cạnh khi cần.\n\nVà dù sau này mỗi người có bận rộn với hành trình riêng, hy vọng chúng ta vẫn sẽ có thêm nhiều dịp để gặp nhau, cười cùng nhau và tạo ra những kỷ niệm mới.\n\nThương chúc Ngọc một tuổi mới thật rực rỡ. Hôm nay, tất cả những điều đẹp đẽ đều dành cho chị. 💗';
 let letterTimer=null,letterRun=0;
 function finaleSparkleBurst(){
   const host=document.getElementById('finaleSparkles');host.innerHTML='';
@@ -1481,7 +1477,6 @@ function startFinale(){
   document.getElementById('letterBody').textContent='';
   document.getElementById('letterSign').textContent='';
   document.getElementById('letterSign').classList.remove('show');
-  document.getElementById('toBirthday').classList.remove('show');
   document.getElementById('finaleSparkles').classList.remove('burst');
   // The sealed envelope opens slowly: flap first, seal pops, then the letter flies up out.
   later(()=>{stage.classList.add('opened');finaleSparkleBurst();},1500);
@@ -1492,7 +1487,7 @@ function typeSignature(){
   const sign=document.getElementById('letterSign'),full='Thương mến, NHÀ 1 • ANTS HOUSE ♡';
   sign.textContent='';sign.classList.add('show');let i=0;
   if(letterTimer)clearInterval(letterTimer);
-  letterTimer=setInterval(()=>{sign.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(letterTimer);letterTimer=null;}},245);
+  letterTimer=setInterval(()=>{sign.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(letterTimer);letterTimer=null;}},150);
 }
 async function typeLetter(){
   const run=++letterRun;
@@ -1502,16 +1497,16 @@ async function typeLetter(){
     if(run!==letterRun)return;
     body.textContent=letterText.slice(0,i+2);
     const ch=letterText[i+1]||letterText[i];
-    await wait(ch==='\n'?720:(ch==='.'||ch==='!'?380:26));
+    await wait(ch==='\n'?1300:(ch==='.'||ch==='!'||ch==='?'?780:110));
   }
   if(run!==letterRun)return;
   body.textContent=letterText;
-  later(()=>{if(run===letterRun)typeSignature();},620);
-  later(()=>{if(run===letterRun)document.getElementById('toBirthday').classList.add('show');},5400);
+  later(()=>{if(run===letterRun)typeSignature();},900);
+  // Thư ghi xong: chờ khoảng 10 giây rồi tự chuyển sang trang bánh kem.
+  later(()=>{if(run===letterRun)startBirthdayScene();},10000);
 }
-const envelopeStage=document.getElementById('envelopeStage');
-document.getElementById('toBirthday').addEventListener('click',startBirthdayScene);
 function startBirthdayScene(){
+  if(letterTimer){clearInterval(letterTimer);letterTimer=null;}
   const page=document.getElementById('birthday');
   showScene('birthday');page.classList.remove('blowing','cake-cut','celebrating');
   try{if(!cake3D)initCake3D();}catch(err){console.warn('cake 3D skipped:',err);cake3D=null;}
@@ -1528,7 +1523,7 @@ function startBirthdayScene(){
     document.getElementById('bdayTitle').textContent='Chúc mừng sinh nhật!';
     document.getElementById('bdaySub').textContent='Ngày đặc biệt của Ngọc — tuổi mới thật rực rỡ, thật ngọt ngào.';
     document.getElementById('bdayMessage').textContent='Chúc Nguyễn Thị Như Ngọc luôn hạnh phúc, được yêu thương và có một năm thật đáng nhớ. Nhà 1 thương chị! 💖';
-    document.getElementById('bdayInstruction').textContent='Mười sáu kỷ niệm này, mình muốn giữ mãi cùng  Chị Ngọc ♡';
+    document.getElementById('bdayInstruction').textContent='Mười sáu kỷ niệm này, mình muốn giữ mãi cùng Ngọc ♡';
     document.getElementById('replay').classList.add('show');
   },4800);
 }
@@ -1538,10 +1533,10 @@ function birthdayConfetti(count){
 }
 document.getElementById('replay').addEventListener('click',()=>{
   garlandRun++;letterRun++;if(letterTimer)clearInterval(letterTimer);letterTimer=null;introAdvanced=false;introLaunching=false;if(introAutoTimer)clearTimeout(introAutoTimer);introAutoTimer=null;document.getElementById('intro').classList.remove('intro-launching','arrow-release');
-  document.getElementById('envelopeStage').classList.remove('opened','letter-emerge');document.getElementById('letterBody').textContent='';document.getElementById('letterSign').textContent='';document.getElementById('letterSign').classList.remove('show');document.getElementById('toBirthday').classList.remove('show');document.querySelectorAll('#replay').forEach(b=>b.classList.remove('show'));document.getElementById('birthday').classList.remove('blowing','cake-cut','celebrating');if(cake3D)cake3D.reset();
+  document.getElementById('envelopeStage').classList.remove('opened','letter-emerge');document.getElementById('letterBody').textContent='';document.getElementById('letterSign').textContent='';document.getElementById('letterSign').classList.remove('show');document.querySelectorAll('#replay').forEach(b=>b.classList.remove('show'));document.getElementById('birthday').classList.remove('blowing','cake-cut','celebrating');if(cake3D)cake3D.reset();
   document.getElementById('bdayTitle').textContent='Chúc mừng sinh nhật, Ngọc!';
   document.getElementById('bdaySub').textContent='Mười sáu khoảnh khắc ngọt ngào được gói cả lên chiếc bánh này.';
-  document.getElementById('bdayMessage').textContent='Ước điều ước thật đẹp nhé,  Chị Ngọc! ♡';
+  document.getElementById('bdayMessage').textContent='Ước điều ước thật đẹp nhé, Ngọc! ♡';
   document.getElementById('bdayInstruction').textContent='Nhắm mắt, thổi nhẹ và điều ước thật đẹp nhé…';
   document.querySelectorAll('.hang-item').forEach(x=>x.classList.remove('lit','spotlit'));
   document.querySelectorAll('.hang-item').forEach(x=>x.classList.add('waiting'));
