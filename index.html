@@ -1763,55 +1763,95 @@ function initOpening3D(){
   const elastic=t=>t<=0?0:t>=1?1:Math.pow(2,-10*t)*Math.sin((t*10-.75)*(2*Math.PI/3))+1;
   const lerp=(a,b,t)=>a+(b-a)*t;
 
-  // ===== ĐỒNG HỒ 3D ĐẾM NGƯỢC 5→1, rồi bùng nổ ánh sáng =====
+  // ===== ĐẾM NGƯỢC 3D: lõi năng lượng vàng-ngọc, số nổi khối, vòng tiến trình =====
   const cdGroup=new THREE.Group();cdGroup.position.set(0,.35,0);scene.add(cdGroup);
   const cdFadeMats=[];
   function cdMat(m){cdFadeMats.push(m);return m;}
   function cdMesh(geo,mat){return new THREE.Mesh(geo,cdMat(mat));}
-  const cdFace=cdMesh(new THREE.CircleGeometry(2.02,64),new THREE.MeshStandardMaterial({color:0x0c2a22,metalness:.45,roughness:.5,transparent:true,opacity:.78}));
-  cdFace.position.z=-.06;cdGroup.add(cdFace);
-  const cdRing=cdMesh(new THREE.TorusGeometry(2.07,.075,18,96),new THREE.MeshStandardMaterial({color:0xf0d28e,metalness:.92,roughness:.2,emissive:0x6a4410,emissiveIntensity:.6,transparent:true,opacity:1}));
-  cdGroup.add(cdRing);
-  const cdRing2=cdMesh(new THREE.TorusGeometry(1.82,.022,12,96),new THREE.MeshBasicMaterial({color:0x7df0cf,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));
-  cdRing2.position.z=.02;cdGroup.add(cdRing2);
-  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;
-    const tick=cdMesh(new THREE.BoxGeometry(.05,i%3===0?.24:.14,.03),new THREE.MeshBasicMaterial({color:0xf6e2ac,transparent:true,opacity:.9}));
-    tick.position.set(Math.sin(a)*1.78,Math.cos(a)*1.78,.04);tick.rotation.z=-a;cdGroup.add(tick);}
-  const cdHour=cdMesh(new THREE.BoxGeometry(.09,.95,.05),new THREE.MeshStandardMaterial({color:0xf3d99b,metalness:.85,roughness:.24,emissive:0x5a3a10,emissiveIntensity:.45,transparent:true,opacity:1}));
-  cdHour.geometry.translate(0,.42,0);cdHour.position.z=.09;cdGroup.add(cdHour);
-  const cdMin=cdMesh(new THREE.BoxGeometry(.06,1.38,.04),new THREE.MeshStandardMaterial({color:0xfff0c0,metalness:.9,roughness:.18,emissive:0x6a4410,emissiveIntensity:.55,transparent:true,opacity:1}));
-  cdMin.geometry.translate(0,.62,0);cdMin.position.z=.11;cdGroup.add(cdMin);
-  const cdCap=cdMesh(new THREE.SphereGeometry(.12,20,14),new THREE.MeshStandardMaterial({color:0xffe6a8,metalness:.95,roughness:.18,transparent:true,opacity:1}));
-  cdCap.position.z=.15;cdGroup.add(cdCap);
-  function cdNumTex(n){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
-    x.textAlign='center';x.textBaseline='middle';x.font='700 168px Georgia,serif';
-    x.shadowColor='rgba(255,214,130,.95)';x.shadowBlur=36;x.fillStyle='#fff4d2';x.fillText(String(n),128,140);
+  function cdRadial(stops){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+    const g=x.createRadialGradient(256,236,24,256,256,258);stops.forEach(s=>g.addColorStop(s[0],s[1]));
+    x.fillStyle=g;x.fillRect(0,0,512,512);
+    const h=x.createRadialGradient(178,148,8,178,148,236);h.addColorStop(0,'rgba(255,255,255,.18)');h.addColorStop(1,'rgba(255,255,255,0)');
+    x.fillStyle=h;x.fillRect(0,0,512,512);
     const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
-  const cdNums=[];
-  for(let n=5;n>=1;n--){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:cdNumTex(n),transparent:true,opacity:0,depthWrite:false,fog:false}));
-    sp.scale.set(1.55,1.55,1);sp.position.z=.4;cdGroup.add(sp);cdNums.push(sp);}
+  // hào quang nền
+  const cdHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:cdRadial([[0,'rgba(255,226,156,.55)'],[.45,'rgba(240,200,120,.16)'],[1,'rgba(240,200,120,0)']]),transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+  cdHalo.scale.set(5.6,5.6,1);cdHalo.position.z=-.55;cdGroup.add(cdHalo);
+  // mặt kính xanh ngọc
+  const cdDisc=cdMesh(new THREE.CircleGeometry(1.92,80),new THREE.MeshBasicMaterial({map:cdRadial([[0,'#18503f'],[.68,'#0e3329'],[1,'#071f18']]),transparent:true,opacity:.94}));
+  cdDisc.position.z=-.08;cdGroup.add(cdDisc);
+  // viền vàng kim loại
+  const cdRing=cdMesh(new THREE.TorusGeometry(1.99,.062,20,120),new THREE.MeshStandardMaterial({color:0xf3d792,metalness:.96,roughness:.16,emissive:0x6b4712,emissiveIntensity:.6,transparent:true,opacity:1}));
+  cdGroup.add(cdRing);
+  // vòng track + vòng tiến trình
+  const cdTrack=cdMesh(new THREE.RingGeometry(1.64,1.71,128,1),new THREE.MeshBasicMaterial({color:0x8fd8c2,transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false}));
+  cdTrack.position.z=.02;cdGroup.add(cdTrack);
+  const cdProgGeo=new THREE.RingGeometry(1.64,1.71,128,1,Math.PI/2,Math.PI*2);
+  const cdProg=cdMesh(cdProgGeo,new THREE.MeshBasicMaterial({color:0xffe4a2,transparent:true,opacity:.95,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
+  cdProg.position.z=.03;cdGroup.add(cdProg);
+  // quỹ đạo xoay + 3 hạt vàng
+  const cdOrbit=cdMesh(new THREE.TorusGeometry(2.22,.014,10,140),new THREE.MeshBasicMaterial({color:0x9fe9d2,transparent:true,opacity:.38,blending:THREE.AdditiveBlending,depthWrite:false}));
+  cdOrbit.position.z=-.02;cdGroup.add(cdOrbit);
+  const cdOrbDots=[];
+  for(let i=0;i<3;i++){const d=cdMesh(new THREE.SphereGeometry(.052,18,14),new THREE.MeshBasicMaterial({color:0xffe7ab,transparent:true,opacity:.95}));cdGroup.add(d);cdOrbDots.push(d);}
+  // số nổi khối (giả extrude bằng nhiều lớp vẽ lệch)
+  function cdNumTex(n){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+    x.textAlign='center';x.textBaseline='middle';x.font='700 344px Georgia,"Times New Roman",serif';
+    for(let k=18;k>=1;k--){x.fillStyle='rgba(110,70,16,'+(0.1+0.05*k/18)+')';x.fillText(String(n),256+k*.6,278+k*.6);}
+    x.shadowColor='rgba(255,214,130,1)';x.shadowBlur=52;
+    const g=x.createLinearGradient(0,104,0,410);g.addColorStop(0,'#fffdf2');g.addColorStop(.48,'#f9dd96');g.addColorStop(1,'#cf922f');
+    x.fillStyle=g;x.fillText(String(n),256,278);
+    x.shadowBlur=0;x.lineWidth=4;x.strokeStyle='rgba(255,248,226,.65)';x.strokeText(String(n),256,278);
+    const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
+  const cdNumTexs={};for(let n=1;n<=5;n++)cdNumTexs[n]=cdNumTex(n);
+  const cdNumMat=cdMat(new THREE.MeshBasicMaterial({map:cdNumTexs[5],transparent:true,opacity:0,depthWrite:false}));
+  const cdNum=new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.2),cdNumMat);cdNum.position.z=.14;cdGroup.add(cdNum);
+  // xung kích lan ra mỗi nhịp
+  const cdPulses=[];
+  for(let i=0;i<4;i++){const p=cdMesh(new THREE.TorusGeometry(1.52,.022,10,100),new THREE.MeshBasicMaterial({color:0xffe6a8,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+    p.position.z=.12;p.visible=false;cdGroup.add(p);cdPulses.push({m:p,t:-1});}
+  // hạt nổ cuối
   const cdDot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
     const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,240,200,1)');g.addColorStop(.4,'rgba(255,214,130,.8)');g.addColorStop(1,'rgba(255,214,130,0)');
     x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
-  const cdBN=240,cdBP=new Float32Array(cdBN*3),cdBV=[];
-  for(let i=0;i<cdBN;i++){const a=Math.random()*Math.PI*2,e=(Math.random()-.5)*Math.PI,s=1.8+Math.random()*3.2;
+  const cdBN=260,cdBP=new Float32Array(cdBN*3),cdBV=[];
+  for(let i=0;i<cdBN;i++){const a=Math.random()*Math.PI*2,e=(Math.random()-.5)*Math.PI,s=1.9+Math.random()*3.4;
     cdBV.push([Math.cos(a)*Math.cos(e)*s,Math.sin(e)*s,Math.sin(a)*Math.cos(e)*s]);}
   const cdBGeo=new THREE.BufferGeometry();cdBGeo.setAttribute('position',new THREE.BufferAttribute(cdBP,3));
-  const cdBurst=new THREE.Points(cdBGeo,new THREE.PointsMaterial({color:0xffe3a6,size:.16,map:cdDot,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+  const cdBurst=new THREE.Points(cdBGeo,new THREE.PointsMaterial({color:0xffe3a6,size:.17,map:cdDot,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
   cdBurst.visible=false;cdGroup.add(cdBurst);
   const cdWave=new THREE.Mesh(new THREE.TorusGeometry(2.1,.05,12,96),new THREE.MeshBasicMaterial({color:0xffe6a8,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
   cdWave.position.z=.25;cdGroup.add(cdWave);
   const CD_START=.55,CD_STEP=.82,CD_BURST=CD_START+5*CD_STEP+.05,CD_END=CD_BURST+.55;
-  let cdLastIdx=-1,cdBurstT=-1;
+  let cdLastIdx=-1,cdBurstT=-1,cdNumT=0;
   function updateCountdown(total,dt){
-    cdMin.rotation.z=-total*1.15;cdHour.rotation.z=-total*.2;cdRing2.rotation.z=total*.45;
-    cdGroup.rotation.x=.12+Math.sin(total*.6)*.04;cdGroup.position.y=.35+Math.sin(total*1.2)*.06;
-    for(let i=0;i<5;i++){const local=total-(CD_START+i*CD_STEP),sp=cdNums[i];
-      if(local>=0&&local<CD_STEP){const p=clamp01(local/.26),out=clamp01((local-(CD_STEP-.16))/.16);
-        sp.material.opacity=clamp01(p*1.7)*(1-out);sp.scale.setScalar(1.55*Math.max(.2,elastic(p)));}
-      else sp.material.opacity=0;}
+    const fit=innerWidth/innerHeight<.8?.8:1;
+    if(cdBurstT<0)cdGroup.scale.setScalar(fit);
+    cdGroup.rotation.x=.1+Math.sin(total*.55)*.05;
+    cdGroup.rotation.y=Math.sin(total*.4)*.16;
+    cdGroup.position.y=.35+Math.sin(total*1.1)*.05;
+    cdOrbit.rotation.z=total*.5;
+    cdOrbDots.forEach((d,i)=>{const a=total*.9+i*Math.PI*2/3;d.position.set(Math.cos(a)*2.22,Math.sin(a)*2.22,.08);});
+    // vòng tiến trình cạn dần
+    const prog=clamp01((total-CD_START)/(CD_BURST-CD_START));
+    cdProgGeo.setDrawRange(0,Math.floor((1-prog)*128)*6);
+    // số đếm
     let idx=-1;for(let i=0;i<5;i++){if(total>=CD_START+i*CD_STEP&&total<CD_START+(i+1)*CD_STEP)idx=i;}
-    if(idx!==cdLastIdx&&idx>=0){cdLastIdx=idx;try{pianoTone('G5',0,.2,.14);}catch(e){}}
+    if(idx!==cdLastIdx&&idx>=0){
+      cdLastIdx=idx;cdNumMat.map=cdNumTexs[idx+1];cdNumMat.needsUpdate=true;cdNumT=0;
+      const pulse=cdPulses.find(q=>q.t<0)||cdPulses[0];pulse.t=0;pulse.m.visible=true;
+      try{pianoTone('G5',0,.2,.14);}catch(e){}
+    }
+    if(idx>=0){cdNumT+=dt;const p=clamp01(cdNumT/.36);
+      cdNum.scale.setScalar(.5+.5*elastic(p));
+      cdNumMat.opacity=clamp01(p*1.8);
+      const flip=1-easeOut(p);
+      cdNum.rotation.y=Math.sin(total*1.4)*.12+flip*-1.25;
+      cdNum.rotation.x=flip*.35;}
+    // xung kích
+    cdPulses.forEach(q=>{if(q.t<0)return;q.t+=dt;const k=q.t/.6;
+      if(k>=1){q.t=-1;q.m.visible=false;q.m.material.opacity=0;}
+      else{q.m.scale.setScalar(1+k*.55);q.m.material.opacity=.7*(1-k);}});
     if(total>=CD_BURST&&cdBurstT<0){cdBurstT=0;cdBurst.visible=true;
       const f=document.getElementById('openFlash');if(f){f.classList.add('on');setTimeout(()=>f.classList.remove('on'),650);}
       try{softChord(['C5','E5','G5'],0,1.5);}catch(e){}}
@@ -1821,7 +1861,7 @@ function initOpening3D(){
       cdBGeo.attributes.position.needsUpdate=true;
       cdBurst.material.opacity=Math.max(0,1-bt/1.15);
       const wq=clamp01(bt/.85);cdWave.scale.setScalar(1+wq*1.7);cdWave.material.opacity=.85*(1-wq);
-      const fq=clamp01((bt-.12)/.5);cdGroup.scale.setScalar(1+fq*.45);
+      const fq=clamp01((bt-.12)/.5);cdGroup.scale.setScalar(fit*(1+fq*.45));
       cdFadeMats.forEach(m=>{m.opacity=(m.userData.base==null?m.userData.base=m.opacity:m.userData.base)*(1-fq);});
     }
   }
