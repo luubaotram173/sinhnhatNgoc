@@ -1007,6 +1007,12 @@
  background:linear-gradient(180deg,#f6dd9a,#d9ab4e);color:#3a2a08;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 .photo-fix .pf-close{background:transparent;color:#cdbb8a;font-size:18px;padding:2px 8px}
 .photo-fix input{display:none}
+
+/* Python/Pygbag lily: live WebAssembly app, not a prerecorded video. */
+#pythonLilyApp{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s ease;background:transparent;mix-blend-mode:screen;}
+#shatterLayer.on #pythonLilyApp{opacity:1;}
+#pythonLilyApp body{margin:0;}
+
 </style>
 <link rel="icon" type="image/png" href="https://sf16-sg.tiktokcdn.com/obj/eden-sg/ulogpquha/favicon.png" data-html-page-server-default-icon="true">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head>
@@ -1278,6 +1284,7 @@
   <div class="shatter-layer" id="shatterLayer" aria-hidden="true">
     <div class="shatter-stage" id="shatterStage">
       <canvas id="bouquetCanvas" aria-hidden="true"></canvas>
+      <iframe id="pythonLilyApp" title="Hoa ly được tạo trực tiếp bằng Python" loading="lazy" allow="autoplay; fullscreen" aria-hidden="true"></iframe>
       <div class="shatter-halo" aria-hidden="true"></div>
     </div>
     <div class="shatter-wish">
@@ -3138,7 +3145,12 @@ function flowerLoop(now){
 function startShatter(){
   const layer=document.getElementById('shatterLayer');
   if(layer)layer.classList.add('on');
-  flowerState.running=true;flowerState.t0=performance.now();
+  // Start the actual Python/Pygame program compiled by Pygbag, only at the finale.
+  const app=document.getElementById('pythonLilyApp');
+  if(app && !app.dataset.started){
+    app.dataset.started='1';
+    app.src='./lily_web/build/web/index.html';
+  }
 }
 function initShatter3D(){
   if(shatter3D)return;
