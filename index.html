@@ -947,8 +947,8 @@
 #birthday.shatter-on .bday-title{opacity:0;transition:opacity .8s ease}
 #birthday.shatter-on .bday-message,#birthday.shatter-on .bday-instruction{opacity:0;transition:opacity .5s ease}
 #birthday.shatter-on .bday-glow,#birthday.shatter-on .bunting,#birthday.shatter-on .balloons,#birthday.shatter-on .bday-confetti,#birthday.shatter-on .sparkle-field{opacity:0!important;transition:opacity .6s ease}
-/* ===== KẾT: BÓ HOA chạy trực tiếp code Python (Pyodide) sau khi cắt bánh, nền tối ấm ===== */
-#bouquetCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;image-rendering:pixelated}
+/* ===== KẾT: BÓ HOA 3D dựng bằng Three.js chạy trực tiếp sau điều ước, nền xanh đêm ===== */
+#bouquetCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 #birthday.shatter-on{background:radial-gradient(ellipse at 50% 24%,#4a2b16 0%,#271508 48%,#0b0603 100%)}
 #birthday.shatter-on .shatter-halo{background:radial-gradient(circle,rgba(255,198,150,.30),rgba(238,142,158,.12) 46%,transparent 70%)}
 #birthday.shatter-on .shatter-wish{z-index:3}
@@ -1007,6 +1007,49 @@
  background:linear-gradient(180deg,#f6dd9a,#d9ab4e);color:#3a2a08;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 .photo-fix .pf-close{background:transparent;color:#cdbb8a;font-size:18px;padding:2px 8px}
 .photo-fix input{display:none}
+/* ============================================================
+   ĐỒNG NHẤT NỀN XANH ĐÊM: mọi cảnh cùng một tông xanh-teal ấm,
+   chữ sáng cho dễ đọc; thẻ giấy/ảnh giữ màu giấy sáng
+   ============================================================ */
+body{background:#04160f}
+#opening,#intro,#piano,#wishes,#garland,#memory,#finale,#birthday,.date-reveal{
+  background:radial-gradient(ellipse at 50% 42%,#1d5c4a 0%,#0f3a30 48%,#041a14 100%)!important;
+}
+#birthday.shatter-on{
+  background:radial-gradient(ellipse at 50% 30%,#206651 0%,#113c31 52%,#041812 100%)!important;
+}
+#intro:before{opacity:.5}
+#garland .garland-stars{opacity:.22}
+.piano-glow{background:rgba(190,255,214,.14)!important;opacity:.55}
+#piano .piano-content h2{color:#eef7e2}
+#piano .piano-lead{color:#cfdcc8}
+#piano .piano-help{color:#bfd2b8}
+#piano .piano-content .eyebrow{color:#e3c084}
+#piano .target-pill{background:rgba(22,54,44,.62);border-color:rgba(190,235,180,.38);color:#dcebcf}
+#piano .target-pill strong{color:#f6dd9c}
+#piano .progress-wrap{background:rgba(220,255,225,.14)}
+#wishes .wish-title{background:rgba(22,52,42,.74);border-color:rgba(255,205,228,.28);box-shadow:0 22px 60px rgba(0,0,0,.5)}
+#wishes .wish-title .eyebrow{color:#efb3cc}
+#wishes .wish-title h2{color:#ffe3ee;text-shadow:0 2px 0 rgba(0,0,0,.28)}
+#wishes .wish-title p{color:#ecd3dc}
+#finale .final-heading .eyebrow{color:#e3c084}
+#finale .final-heading h2{color:#eef7e2}
+#finale .envelope-prompt,#finale .env-prompt{color:#cfe0c6}
+#finale .finale-aura{opacity:.5}
+#finale .letter-endline{color:#cfe0c6}
+.bday-title .eyebrow{color:#e3c084}
+#birthday .bday-title h2{color:#eef7e2!important;text-shadow:0 3px 18px rgba(0,0,0,.5)}
+#birthday.celebrating .bday-title h2{color:#ffe29a!important}
+#birthday .bday-title p{color:#cfdcc8}
+#birthday .bday-message{color:#f4e2b4!important;text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 22px rgba(255,220,150,.32)}
+#birthday.celebrating .bday-message{color:#ffe29a!important}
+#birthday .bday-instruction{color:#e2efd8!important;text-shadow:0 1px rgba(0,0,0,.45)}
+.bday-glow{background:radial-gradient(circle,rgba(190,255,210,.18),transparent 70%)!important}
+.date-reveal .dr-sub{color:#cfe2d2}
+#shatterLayer .shatter-halo{background:radial-gradient(circle,rgba(255,224,160,.20),rgba(150,230,190,.08) 46%,transparent 70%)}
+#birthday.webgl-cake .cake-knife,#birthday.webgl-cake .cake-slice,#birthday.webgl-cake .serve-plate,
+#birthday.webgl-cake .cake-gap,#birthday.webgl-cake .cake-crumbs,#birthday.webgl-cake .cake-steam,
+#birthday.webgl-cake .cake-fork{display:none!important}
 </style>
 <link rel="icon" type="image/png" href="https://sf16-sg.tiktokcdn.com/obj/eden-sg/ulogpquha/favicon.png" data-html-page-server-default-icon="true">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head>
@@ -1739,15 +1782,16 @@ function startBirthdayScene(){
   later(()=>{
     if(run!==birthdayRun)return;
     page.classList.add('blowing');if(cake3D)cake3D.blowOut();
-    document.getElementById('bdayInstruction').textContent='Điều ước đã bay lên thật xa, đã được lắng nghe… ✧';
+    document.getElementById('bdayInstruction').textContent='Nhắm mắt lại, thổi nhẹ… điều ước đang bay lên sao trời ✧';
   },12200);
+  // Khoảnh khắc điều ước: không cắt bánh nữa, sao vàng bay lên, tim 3D sáng rực
   later(()=>{
     if(run!==birthdayRun)return;
-    page.classList.add('cake-cut','celebrating');if(cake3D)cake3D.cut();birthdayConfetti(130);
+    page.classList.add('celebrating');if(cake3D)cake3D.wish();birthdayConfetti(130);
     document.getElementById('bdayTitle').textContent='Chúc mừng sinh nhật!';
-    document.getElementById('bdaySub').textContent='Ngày đặc biệt của Ngọc — tuổi mới thật rực rỡ, thật ngọt ngào.';
+    document.getElementById('bdaySub').textContent='Nguyện mọi điều Ngọc ước đều ngọt ngào và thành hiện thực trong năm mới.';
     document.getElementById('bdayMessage').textContent='Chúc Nguyễn Thị Như Ngọc luôn hạnh phúc, được yêu thương và có một năm thật đáng nhớ. Nhà 1 thương chị! 💖';
-    document.getElementById('bdayInstruction').textContent='Mười sáu kỷ niệm này, mình muốn giữ mãi cùng Ngọc ♡';
+    document.getElementById('bdayInstruction').textContent='Ước nguyện của Ngọc đã được lắng nghe — ngắm sao vàng bay lên nhé ✧';
     document.getElementById('replay').classList.add('show');
   },14400);
   // Sau khi cắt bánh xong: các mảnh vỡ tung ra rồi ghép thành trái tim đang đập.
@@ -1935,11 +1979,13 @@ function initOpening3D(){
   const keyHole=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,.06,20),new THREE.MeshBasicMaterial({color:0x160e06}));keyHole.rotation.x=Math.PI/2;keyHole.position.set(0,-.06,.64);lock.add(keyHole);
   const keySlot=new THREE.Mesh(new THREE.BoxGeometry(.06,.2,.04),new THREE.MeshBasicMaterial({color:0x160e06}));keySlot.position.set(0,-.24,.64);lock.add(keySlot);
   for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;const r=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),goldLight);r.position.set(Math.cos(a)*.86,Math.sin(a)*.86,.5);lock.add(r);}
-  const hinge=new THREE.Group();hinge.position.set(.62,1.0,0);lock.add(hinge);
+  // Vòng khóa chữ U thẳng hàng: cung tròn tiếp khớp hai chân trụ, cắm gọn vào đỉnh thân khóa
+  const SH_R=.46,SH_T=.115;
+  const hinge=new THREE.Group();hinge.position.set(.56,.52,0);lock.add(hinge);
   const shackle=new THREE.Group();hinge.add(shackle);
-  const arc=new THREE.Mesh(new THREE.TorusGeometry(.55,.13,18,48,Math.PI),goldLight);arc.position.set(-.62,.22,0);shackle.add(arc);
-  const legL=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.56,14),goldLight);legL.position.set(-1.17,-.28,0);shackle.add(legL);
-  const legR=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.56,14),goldLight);legR.position.set(0,-.28,0);shackle.add(legR);
+  const arc=new THREE.Mesh(new THREE.TorusGeometry(SH_R,SH_T,18,56,Math.PI),goldLight);arc.position.set(-SH_R,0,0);shackle.add(arc);
+  const legL=new THREE.Mesh(new THREE.CylinderGeometry(SH_T,SH_T,.62,16),goldLight);legL.position.set(-SH_R,-.31,0);shackle.add(legL);
+  const legR=new THREE.Mesh(new THREE.CylinderGeometry(SH_T,SH_T,.62,16),goldLight);legR.position.set(0,-.31,0);shackle.add(legR);
   const haloCanvas=document.createElement('canvas');haloCanvas.width=haloCanvas.height=128;const hc=haloCanvas.getContext('2d');
   const hg=hc.createRadialGradient(64,64,4,64,64,64);hg.addColorStop(0,'rgba(255,224,150,.85)');hg.addColorStop(.4,'rgba(240,190,100,.26)');hg.addColorStop(1,'rgba(240,190,100,0)');
   hc.fillStyle=hg;hc.fillRect(0,0,128,128);
@@ -2479,14 +2525,6 @@ function initCake3D(){
   function reg(o,start,dur,kind){o.userData.b={start,dur,kind:kind||'s'};
     if(kind==='y')o.scale.set(1,.001,1);else o.scale.setScalar(.001);build.push(o);}
 
-  // miếng bánh cắt ra (tầng dưới)
-  const THETA_START=-.62,THETA_LEN=.60;
-  const wedge=new THREE.Group();wedge.position.y=.16;cake.add(wedge);
-  const wGeo=new THREE.CylinderGeometry(1.5*.99,1.5*1.01,.62,24,1,false,THETA_START,THETA_LEN);wGeo.translate(0,.31,0);
-  const wMesh=new THREE.Mesh(wGeo,creamMat);wedge.add(wMesh);reg(wMesh,.35,1.0,'y');
-  const wTop=new THREE.Mesh(new THREE.CylinderGeometry(1.48,1.48,.07,24,1,false,THETA_START,THETA_LEN),chocMat);wTop.position.y=.63;wedge.add(wTop);reg(wTop,1.15,.5,'s');
-  const wStraw=makeStrawberry();wStraw.position.set(Math.sin(THETA_START+THETA_LEN/2)*1.18,.72,Math.cos(THETA_START+THETA_LEN/2)*1.18);wedge.add(wStraw);reg(wStraw,1.8,.45,'s');
-
   const tiers=[
     {r:1.5,h:.62,base:.16,drips:20,ros:24,straw:8},
     {r:1.04,h:.5,base:.78,drips:15,ros:18,straw:6}
@@ -2495,10 +2533,7 @@ function initCake3D(){
   tiers.forEach((tr,ti)=>{
     const g=new THREE.Group();g.position.y=tr.base;cake.add(g);tierGroups.push(g);
     const topR=tr.r*.99,botR=tr.r*1.01;
-    const gap=ti===0;
-    const bodyGeo=gap
-      ? new THREE.CylinderGeometry(topR,botR,tr.h,64,1,false,THETA_START+THETA_LEN+.05,Math.PI*2-THETA_LEN-.05)
-      : new THREE.CylinderGeometry(topR,botR,tr.h,64,1,false);
+    const bodyGeo=new THREE.CylinderGeometry(topR,botR,tr.h,64,1,false);
     bodyGeo.translate(0,tr.h/2,0);
     const body=new THREE.Mesh(bodyGeo,creamMat);g.add(body);reg(body,.35+ti*1.7,1.0,'y');
 
@@ -2507,7 +2542,6 @@ function initCake3D(){
 
     for(let i=0;i<tr.drips;i++){
       const th=i/tr.drips*Math.PI*2;
-      if(gap&&th>THETA_START-.14&&th<THETA_START+THETA_LEN+.14)continue;
       const len=.1+((i*37)%10)/10*.17;
       const d=new THREE.Mesh(new THREE.SphereGeometry(.052,10,8),chocMat);
       d.scale.y=len/.052;
@@ -2516,7 +2550,6 @@ function initCake3D(){
     }
     for(let i=0;i<tr.ros;i++){
       const th=i/tr.ros*Math.PI*2;
-      if(gap&&th>THETA_START-.12&&th<THETA_START+THETA_LEN+.12)continue;
       const r=new THREE.Group();
       const b1=new THREE.Mesh(new THREE.SphereGeometry(.075,12,10),creamMat);b1.scale.y=.7;r.add(b1);
       const b2=new THREE.Mesh(new THREE.SphereGeometry(.04,10,8),creamMat);b2.position.y=.052;r.add(b2);
@@ -2531,20 +2564,42 @@ function initCake3D(){
     }
   });
 
-  // ---- 5 ngọn nến ----
+  // ---- 5 ngọn nến với ngọn lửa 3D nhiều lớp (vỏ cam, lõi vàng, quầng sáng) ----
   const flameItems=[];
   const candleColors=[0xf28bb1,0xf7d27a,0x8fd0c2,0xb9a5f0,0xf6a28c];
-  const candleLight=new THREE.PointLight(0xffb257,0,6,2);candleLight.position.set(0,1.95,0);scene.add(candleLight);
+  const candleLight=new THREE.PointLight(0xffb257,0,7,2);candleLight.position.set(0,2.05,0);scene.add(candleLight);
+  function flameGlowTexture(){
+    const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
+    const g=x.createRadialGradient(32,32,2,32,32,32);
+    g.addColorStop(0,'rgba(255,232,160,.95)');g.addColorStop(.35,'rgba(255,178,88,.45)');g.addColorStop(1,'rgba(255,150,60,0)');
+    x.fillStyle=g;x.fillRect(0,0,64,64);
+    return new THREE.CanvasTexture(c);
+  }
+  const flameGlowTex=flameGlowTexture();
+  function makeFlame(){
+    const g=new THREE.Group();
+    const outerMat=new THREE.MeshBasicMaterial({color:0xff8f33,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+    const outer=new THREE.Mesh(new THREE.SphereGeometry(.05,14,12),outerMat);
+    outer.scale.set(.85,1.95,.55);outer.position.y=.05;g.add(outer);
+    const tip=new THREE.Mesh(new THREE.ConeGeometry(.036,.14,12),outerMat);
+    tip.position.y=.16;g.add(tip);
+    const coreMat=new THREE.MeshBasicMaterial({color:0xfff6bf,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+    const core=new THREE.Mesh(new THREE.SphereGeometry(.026,12,10),coreMat);
+    core.scale.set(.8,1.55,.6);core.position.y=.045;g.add(core);
+    const haloMat=new THREE.SpriteMaterial({map:flameGlowTex,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+    const halo=new THREE.Sprite(haloMat);halo.scale.set(.36,.36,1);halo.position.y=.09;g.add(halo);
+    g.userData={outerMat,coreMat,haloMat};
+    return g;
+  }
   const topTier=tierGroups[1];
   for(let i=0;i<5;i++){
     const a=i/5*Math.PI*2+.4,R=.3,cg=new THREE.Group();
     const body=new THREE.Mesh(new THREE.CylinderGeometry(.038,.042,.42,12),new THREE.MeshStandardMaterial({map:candleTexMap,color:candleColors[i],roughness:.45}));
     body.position.y=.21;cg.add(body);
-    const fm=new THREE.MeshBasicMaterial({color:0xffb347,transparent:true,opacity:0});
-    const flame=new THREE.Mesh(new THREE.ConeGeometry(.05,.17,10),fm);flame.position.y=.5;flame.visible=false;cg.add(flame);
+    const flame=makeFlame();flame.position.y=.44;flame.visible=false;cg.add(flame);
     cg.position.set(Math.sin(a)*R,.5,Math.cos(a)*R);topTier.add(cg);
     reg(cg,4.0+i*.08,.4,'s');
-    flameItems.push({mesh:flame,mat:fm});
+    flameItems.push({g:flame,_p:1,...flame.userData});
   }
 
   // ---- khói sau khi thổi ----
@@ -2553,58 +2608,102 @@ function initCake3D(){
     const mat=new THREE.MeshBasicMaterial({color:0xd6d9dd,transparent:true,opacity:0});
     const m=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),mat);m.visible=false;scene.add(m);smokes.push({m,mat,ph:i/7});
   }
-  // ---- dao cắt ----
-  const knife=new THREE.Group();
-  knife.add(new THREE.Mesh(new THREE.BoxGeometry(.055,.56,.018),new THREE.MeshStandardMaterial({color:0xdfe6e2,metalness:.85,roughness:.18})));
-  const handle=new THREE.Mesh(new THREE.BoxGeometry(.06,.3,.06),new THREE.MeshStandardMaterial({color:0x8a5a3c,roughness:.5}));handle.position.y=-.32;knife.add(handle);
-  const knifeHome={x:2.05,y:1.66,z:1.28,rz:-.5};
-  knife.position.set(knifeHome.x,knifeHome.y,knifeHome.z);knife.rotation.z=knifeHome.rz;knife.visible=false;scene.add(knife);
+  // ---- Khoảnh khắc điều ước: bụi sao vàng bay lên + trái tim 3D lơ lửng ----
+  const wishN=220;
+  const wpos=new Float32Array(wishN*3),wishVel=[];
+  for(let i=0;i<wishN;i++){
+    wpos[i*3]=(Math.random()-.5)*1.8;
+    wpos[i*3+1]=.55+Math.random()*.5;
+    wpos[i*3+2]=(Math.random()-.5)*1.2;
+    wishVel.push(.22+Math.random()*.5);
+  }
+  const wishGeo=new THREE.BufferGeometry();
+  wishGeo.setAttribute('position',new THREE.BufferAttribute(wpos,3));
+  const wishDot=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');
+    const g=x.createRadialGradient(16,16,1,16,16,16);
+    g.addColorStop(0,'rgba(255,240,190,1)');g.addColorStop(.5,'rgba(255,205,120,.55)');g.addColorStop(1,'rgba(255,190,100,0)');
+    x.fillStyle=g;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c);})();
+  const wishPts=new THREE.Points(wishGeo,new THREE.PointsMaterial({color:0xffd98a,size:.055,map:wishDot,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+  wishPts.visible=false;scene.add(wishPts);
 
-  let phase='ready',cutT=0,lit=false,ignited=false,blowT=-1,buildT=0,building=false,buildStartAt=0;
+  const hs=new THREE.Shape();
+  hs.moveTo(0,.26);
+  hs.bezierCurveTo(0,.06,-.34,.04,-.34,-.18);
+  hs.bezierCurveTo(-.34,-.44,0,-.56,0,-.78);
+  hs.bezierCurveTo(0,-.56,.34,-.44,.34,-.18);
+  hs.bezierCurveTo(.34,.04,0,.06,0,.26);
+  const heartGeo=new THREE.ExtrudeGeometry(hs,{depth:.18,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:3});
+  heartGeo.center();
+  const wishHeart=new THREE.Mesh(heartGeo,new THREE.MeshStandardMaterial({color:0xff9fc4,metalness:.25,roughness:.25,emissive:0xd85a8c,emissiveIntensity:.85,transparent:true,opacity:0}));
+  wishHeart.position.y=2.45;wishHeart.visible=false;scene.add(wishHeart);
+
+  let lit=false,ignited=false,blowT=-1,buildT=0,building=false,buildStartAt=0;
+  let wishActive=false,wishT=0;
   const clamp01=v=>Math.max(0,Math.min(1,v));
   const easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   const elastic=t=>t<=0?0:t>=1?1:Math.pow(2,-10*t)*Math.sin((t*10-.75)*(2*Math.PI/3))+1;
   const lerp=(a,b,t)=>a+(b-a)*t;
 
+  function setFlame(f,p,now,i){
+    f.g.visible=p>0.02;
+    const flick=1+.14*Math.sin(now*.013+i*1.7);
+    f.g.scale.set(1,flick,1);
+    f.g.rotation.z=Math.sin(now*.009+i*1.3)*.12;
+    f.outerMat.opacity=.92*p;
+    f.coreMat.opacity=.95*p;
+    f.haloMat.opacity=.55*p;
+  }
   function reset(){
-    phase='ready';cutT=0;lit=false;ignited=false;blowT=-1;buildT=0;building=false;
-    wedge.position.set(0,.16,0);wedge.rotation.set(0,0,0);
-    knife.visible=false;
+    lit=false;ignited=false;blowT=-1;buildT=0;building=false;wishActive=false;wishT=0;
     build.forEach(o=>{const k=o.userData.b.kind;if(k==='y')o.scale.set(1,.001,1);else o.scale.setScalar(.001);});
-    flameItems.forEach(f=>{f.mat.opacity=0;f.mesh.scale.set(1,1,1);f.mesh.visible=false;});
+    flameItems.forEach(f=>{f._p=1;setFlame(f,0,0,0);f.g.visible=false;});
     candleLight.intensity=0;
     smokes.forEach(s=>{s.m.visible=false;s.mat.opacity=0;});
+    wishPts.visible=false;wishPts.material.opacity=0;
+    wishHeart.visible=false;wishHeart.material.opacity=0;
   }
   function startBuild(){building=true;buildStartAt=performance.now();buildT=0;}
   function blowOut(){if(ignited&&lit){lit=false;blowT=0;}}
-  function cut(){if(phase!=='ready')return;phase='cut';cutT=0;knife.visible=true;}
+  function wish(){wishActive=true;wishT=0;}
 
   function pose(dt){
-    cake.rotation.y=Math.sin(performance.now()*.00028)*.09;
-    cakeGlow.intensity=.95+.18*Math.sin(performance.now()*.0022);
+    const now=performance.now();
+    cake.rotation.y=Math.sin(now*.00028)*.09;
+    cakeGlow.intensity=.95+.18*Math.sin(now*.0022);
     if(building){
-      buildT=(performance.now()-buildStartAt)/1000;
+      buildT=(now-buildStartAt)/1000;
       build.forEach(o=>{const b=o.userData.b,p=clamp01((buildT-b.start)/b.dur),e=elastic(p);
         if(b.kind==='y')o.scale.y=Math.max(.001,e);else o.scale.setScalar(Math.max(.001,e));});
       if(!ignited&&buildT>=4.7){ignited=true;lit=true;}
     }
     flameItems.forEach((f,i)=>{
-      if(!ignited){f.mesh.visible=false;return;}
-      if(!lit){f.mat.opacity=Math.max(0,f.mat.opacity-dt*1.8);f.mesh.scale.y=Math.max(.12,f.mesh.scale.y-dt*1.4);if(f.mat.opacity<=.02)f.mesh.visible=false;}
-      else{f.mesh.visible=true;f.mat.opacity=1;f.mesh.scale.y=1+.16*Math.sin(performance.now()*.013+i*1.7);f.mesh.scale.x=f.mesh.scale.z=1+.05*Math.cos(performance.now()*.011+i);}
+      if(!ignited){f.g.visible=false;return;}
+      if(lit){setFlame(f,1,now,i);}
+      else{
+        f._p=Math.max(0,(f._p==null?1:f._p)-dt*2.2);
+        setFlame(f,f._p,now,i);
+      }
     });
-    if(ignited&&lit)candleLight.intensity=1.05+.22*Math.sin(performance.now()*.0125);
+    if(ignited&&lit)candleLight.intensity=1.05+.22*Math.sin(now*.0125);
+    else if(wishActive)candleLight.intensity=.55+.12*Math.sin(now*.002);
     else candleLight.intensity=Math.max(0,candleLight.intensity-dt*1.6);
     if(blowT>=0){blowT+=dt;smokes.forEach(s=>{const u=clamp01(blowT*.85-s.ph*.22);if(u<=0)return;s.m.visible=true;s.m.position.set(Math.sin(s.ph*9+blowT*.8)*.18,1.95+u*.95,Math.cos(s.ph*7)*.12);s.mat.opacity=.34*(1-u);s.m.scale.setScalar(1+u*1.6);if(u>=1)s.m.visible=false;});}
-    if(phase==='cut'){
-      cutT+=dt;const c=cutT;
-      if(c<.7){const p=easeIO(clamp01(c/.7));knife.position.set(lerp(knifeHome.x,.42,p),lerp(knifeHome.y,1.44,p),lerp(knifeHome.z,.42,p));knife.rotation.z=lerp(knifeHome.rz,-.28,p);}
-      else if(c<1.5){const p=easeIO(clamp01((c-.7)/.8));knife.position.set(lerp(.42,.3,p),lerp(1.44,.98,p),.42);knife.rotation.z=-.28;}
-      else{const p=easeIO(clamp01((c-1.5)/.9));knife.position.set(lerp(.3,2.4,p),lerp(.98,.55,p),lerp(.42,1.18,p));knife.rotation.z=lerp(-.28,-.85,p);}
-      let wx=0,wy=0,wz=0,ry=0,rx=0,s=1;
-      if(c>.6&&c<1.5){const p=easeIO(clamp01((c-.6)/.9));wx=.18*p;}
-      else if(c>=1.5){const p=easeIO(clamp01((c-1.5)/1.1));wx=lerp(.18,1.95,p);wy=.1*p;wz=lerp(0,.92,p);ry=-.42*p;rx=.05*p;s=lerp(1,.74,p);}
-      wedge.position.set(wx,.16+wy,wz);wedge.rotation.set(rx,ry,0);wedge.scale.setScalar(s);
+    // pha điều ước: bụi sao vàng bay lên quanh bánh, trái tim 3D lơ lửng phát sáng
+    if(wishActive){
+      wishT+=dt;const p=clamp01(wishT/1.5);
+      wishPts.visible=p>0;wishPts.material.opacity=.85*p;
+      const arr=wishGeo.attributes.position.array;
+      for(let i=0;i<wishN;i++){
+        arr[i*3+1]+=wishVel[i]*dt;
+        arr[i*3]+=Math.sin(now*.0016+i)*.0018;
+        if(arr[i*3+1]>3.4){arr[i*3+1]=.55;arr[i*3]=(Math.random()-.5)*1.8;arr[i*3+2]=(Math.random()-.5)*1.2;}
+      }
+      wishGeo.attributes.position.needsUpdate=true;
+      wishHeart.visible=p>0.02;
+      wishHeart.material.opacity=.9*p;
+      wishHeart.scale.setScalar(.42*elastic(p));
+      wishHeart.position.y=2.45+Math.sin(now*.0013)*.12;
+      wishHeart.rotation.y=now*.0009;
     }
   }
   function resize(){camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth/innerHeight<.8?48:36;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setSize(innerWidth,innerHeight);}
@@ -2617,7 +2716,7 @@ function initCake3D(){
     pose(dt);renderer.render(scene,camera);
   }
   document.getElementById('birthday').classList.add('webgl-cake');
-  cake3D={reset,startBuild,blowOut,cut,renderer};
+  cake3D={reset,startBuild,blowOut,wish,renderer};
   requestAnimationFrame(frame);
 }
 /* ============================================================
@@ -2890,75 +2989,245 @@ function initMemory3D(){
   requestAnimationFrame(frame);
 }
 /* ============================================================
-   KẾT: BÓ HOA chạy trực tiếp code Python (Pyodide/WASM) sau khi
-   cắt bánh — code hoa gốc của người dùng, không dùng file video.
+   SCENE 4 — BOUQUET 3D: hoăc hồng layered, lily cánh uốn,
+   baby's-breath, giấy gói nơ, bướm bay, sao bụi, tim 3D và
+   chuỗi đèn vàng — dựng hoàn toàn bằng code Three.js (không video).
    ============================================================ */
-const FLOWER_PY = "from __future__ import annotations\n\nimport argparse\nimport math\nimport os\nimport time\nfrom concurrent.futures import ThreadPoolExecutor\nfrom pathlib import Path\n\nimport numpy as np\nimport pygame\n\n\nWIDTH, HEIGHT = 1080, 1920\nVIDEO_SCALE = 4 / 3\nFPS = 30\nVIDEO_FOLDER = \"assets\"\nLOOP_SECONDS = 11.0\nSTART_ANGLE = 30.0\nBACKGROUND = (5, 5, 5)\nSEED = 4\n\nINTRO_SECONDS = 4.0\nINTRO_FLIGHT = 0.22\nINTRO_DOTS = 40000\nINTRO_DOT_SIZE = 2.6\nINTRO_TURNS = 1.3\nINTRO_GLOW = 0.14\nBLOOM_START, BLOOM_END = 0.52, 1.0\n\nLILY_RINGS = ((3, 27.0, 30.0), (6, 70.0, 0.0))\nLILY_LENGTH = 1.22\nPETAL_WIDTH = 0.33\nSEPAL_WIDTH = 0.22\nDEW_PER_PETAL = 4\nROSE_SIZE = 0.43\nROSE_CREAM_RATIO = 0.40\nLEAF_COUNT = 26\nBREATH = 0.05\n\nBUTTERFLY = True\nBUTTERFLY_SPAN = 1.35\nBUTTERFLY_FLAPS = 30\n\nCLOSEUP_LILY = 1\nCLOSEUP_ZOOM = 2.3\nCLOSEUP_TIMES = (0.16, 0.42, 0.62, 0.88)\nCLOSEUP_SLOWDOWN = 0.62\n\nCAMERA_TILT = 30.0\nCAMERA_DISTANCE = 17.0\nVIEW_WIDTH = 6.7\nCENTER_HEIGHT = 1.05\n\nCHAR_SIZE = 10\nLINE_HEIGHT = 0.95\nBOLD = True\nCELL_FILL = 0.56\nBRIGHTNESS = 1.22\nOUTLINE = 0.55\nPREVIEW_DETAIL = 0.45\n\nLILY_WHITE, LILY_PINK, LILY_DEEP = (255, 242, 248), (250, 98, 168), (214, 14, 100)\nLILY_SPOT, LILY_THROAT = (122, 0, 44), (190, 216, 84)\nPETAL_SHADOW = (236, 128, 184)\nFILAMENT_COLOR, ANTHER_COLOR, STIGMA_COLOR = (224, 226, 172), (164, 60, 16), (150, 70, 110)\nROSE_PINK, ROSE_PINK_DARK = (244, 150, 150), (128, 34, 52)\nROSE_CREAM, ROSE_CREAM_DARK = (250, 230, 188), (146, 98, 56)\nLEAF_LIGHT, LEAF_DARK = (104, 158, 74), (16, 46, 26)\nPAPER_LIGHT, PAPER_DARK = (246, 164, 184), (150, 62, 92)\nRIBBON_LIGHT, RIBBON_DARK = (255, 236, 226), (176, 120, 124)\nMORPHO_LIGHT, MORPHO_BLUE, MORPHO_EDGE = (120, 222, 255), (26, 120, 246), (22, 34, 84)\nDUST_COLOR = (150, 226, 255)\n\nUSERNAME = \"halilcolak.dev\"\nHUD_SIZE = 25\nHUD_MARGIN = 56\nHUD_COLOR = (190, 190, 190)\nHUD_DIM = (130, 130, 130)\nFONT_NAMES = \"consolas,jetbrainsmono,couriernew,dejavusansmono,menlo,monospace\"\n\n\nEMPTY_M, LILY_M, STAMEN_M, ROSE_M, LEAF_M, PAPER_M, RIBBON_M, WING_M, DEW_M = range(9)\nTOKENS = (\n    (\" \", \" \", \" \"),\n    (\"~;\", \"lily()\", \"bloom{}lily()\"),\n    (\"i;\", \"ij\", \"01\"),\n    (\"(;)\", \"rose()\", \"rose(){}\"),\n    (\";,\", \"leaf;\", \"leaf()\"),\n    (\":;\", \"wrap=\", \"paper[]=\"),\n    (\"=-\", \"bow()\", \"ribbon[]\"),\n    (\"\\\\/\", \"fly()\", \"morpho{}\"),\n    (\"o\", \"o\", \"@\"),\n)\n\nTAU = math.tau\nWORKERS = min(5, os.cpu_count() or 1)\nPOINTS_PER_WORKER = 30000\nPAPER_GRAIN = 1.5\nGOLDEN = math.pi * (3.0 - math.sqrt(5.0))\nDOME_CENTER = np.array([0.0, -0.45, 0.0])\nKEY_LIGHT = np.array([-0.50, 0.68, 0.54]) / np.linalg.norm([-0.50, 0.68, 0.54])\nRIM_LIGHT = np.array([0.80, 0.35, 0.10]) / np.linalg.norm([0.80, 0.35, 0.10])\n\n\ndef rgb(color) -> np.ndarray:\n    return np.array(color, dtype=np.float32)\n\n\ndef normalize(v: np.ndarray) -> np.ndarray:\n    return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)\n\n\ndef smoothstep(lo, hi, x):\n    x = np.clip((x - lo) / (hi - lo), 0.0, 1.0)\n    return x * x * (3.0 - 2.0 * x)\n\n\ndef mix(a, b, t):\n    return a + (b - a) * np.asarray(t)[..., None]\n\n\ndef direction(polar: float, azimuth: float) -> np.ndarray:\n    return np.array([math.sin(polar) * math.sin(azimuth), math.cos(polar), math.sin(polar) * math.cos(azimuth)])\n\n\ndef flower_frame(axis: np.ndarray, spin: float) -> np.ndarray:\n    ref = np.array([0.0, 0.0, 1.0]) if abs(axis[1]) > 0.9 else np.array([0.0, 1.0, 0.0])\n    side = normalize(np.cross(ref, axis))\n    other = np.cross(side, axis)\n    c, s = math.cos(spin), math.sin(spin)\n    return np.stack([c * side + s * other, axis, c * other - s * side])\n\n\ndef bezier(points, n: int) -> np.ndarray:\n    p = np.asarray(points, float)\n    t = np.linspace(0, 1, n)[:, None]\n    return ((1 - t) ** 3 * p[0] + 3 * t * (1 - t) ** 2 * p[1]\n            + 3 * t ** 2 * (1 - t) * p[2] + t ** 3 * p[3])\n\n\ndef resample(path: np.ndarray, n: int) -> np.ndarray:\n    old = np.linspace(0, 1, len(path))\n    return np.stack([np.interp(np.linspace(0, 1, n), old, path[:, k]) for k in range(3)], axis=1)\n\n\ndef path_length(path: np.ndarray) -> float:\n    return float(np.linalg.norm(np.diff(path, axis=0), axis=1).sum())\n\n\ndef sheet_normals(grid: np.ndarray) -> np.ndarray:\n    return normalize(np.cross(np.gradient(grid, axis=0), np.gradient(grid, axis=1)))\n\n\ndef spread_order(rows: int, cols: int) -> np.ndarray:\n    return (np.arange(rows)[:, None] * 0.7548776662 + np.arange(cols)[None] * 0.5698402910) % 1.0\n\n\nclass Points:\n    def __init__(self):\n        self.parts: list[tuple[np.ndarray, ...]] = []\n        self.done: list[tuple[np.ndarray, ...]] = []\n        self.chunks: list[tuple] = []\n        self.raw: list[np.ndarray] = []\n        self.total = 0\n\n    def add(self, pos, nrm, color, material, order=None):\n        pos = np.asarray(pos, np.float32)\n        if order is None:\n            order = spread_order(*pos.shape[:2]) if pos.ndim == 3 else np.arange(len(pos)) * 0.6180339887 % 1.0\n        pos = pos.reshape(-1, 3)\n        nrm = np.asarray(nrm, np.float32).reshape(-1, 3)\n        color = np.broadcast_to(np.asarray(color, np.float32).reshape(-1, 3), pos.shape)\n        self.parts.append((pos, nrm, color, np.full(len(pos), material, np.int8), order.ravel()))\n\n    def close(self, axis=(0.0, 0.0, 0.0), hidden: float = -1.0) -> None:\n        self.raw = [part[0] for part in self.parts]\n        pos, nrm, color, material, order = (np.concatenate(c) for c in zip(*self.parts))\n        self.parts = []\n        rank = np.argsort(order, kind=\"stable\")\n        center = 0.5 * (pos.min(axis=0) + pos.max(axis=0))\n        radius = float(np.linalg.norm(pos - center, axis=1).max())\n        self.done.append((pos[rank], nrm[rank], color[rank], material[rank]))\n        self.chunks.append((self.total, len(pos), center, radius, axis, hidden))\n        self.total += len(pos)\n\n    def build(self):\n        return (*(np.concatenate(c) for c in zip(*self.done)), self.chunks)\n\n\ndef tube(path: np.ndarray, radius, spacing: float):\n    n = max(3, int(path_length(path) / spacing))\n    center = resample(path, n)\n    profile = np.atleast_1d(radius)\n    r = np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(profile)), profile)\n    m = max(6, int(TAU * r.max() / spacing))\n    tangent = normalize(np.gradient(center, axis=0))\n    side = normalize(np.cross(tangent, [0.31, 0.22, 0.92]))\n    up = np.cross(side, tangent)\n    a = np.linspace(0, TAU, m, endpoint=False)[None, :, None]\n    nrm = side[:, None] * np.cos(a) + up[:, None] * np.sin(a)\n    return center[:, None] + nrm * r[:, None, None], nrm\n\n\ndef arrange() -> tuple[list[np.ndarray], list[np.ndarray]]:\n    rng = np.random.default_rng(SEED)\n    lilies = []\n    for count, polar, turn in LILY_RINGS:\n        for k in range(count):\n            lilies.append(direction(math.radians(polar + rng.uniform(-3, 3)),\n                                    TAU * k / count + math.radians(turn + rng.uniform(-4, 4))))\n    spots = normalize(rng.normal(0, 1, (9000, 3)))\n    spots = spots[spots[:, 1] > math.cos(math.radians(93.0))]\n    clear = (spots @ np.array(lilies).T).max(axis=1) < math.cos(0.30)\n    roses: list[np.ndarray] = []\n    for spot in spots[clear]:\n        if all(spot @ other < math.cos(0.42) for other in roses):\n            roses.append(spot)\n    return lilies, roses\n\n\ndef visible_from_outside(pos: np.ndarray, size: float) -> np.ndarray:\n    seen = np.zeros(len(pos), bool)\n    views = [(0.0, 0.0)] + [(polar, TAU * k / 10) for polar in (0.45, 0.90, 1.35) for k in range(10)]\n    for polar, azimuth in views:\n        axis = direction(polar, azimuth)\n        frame = flower_frame(axis, 0.0)\n        x, depth, y = (pos @ frame.T).T\n        col = np.floor((x - x.min()) / size).astype(np.int64)\n        row = np.floor((y - y.min()) / size).astype(np.int64)\n        cell = row * (col.max() + 1) + col\n        top = np.full(cell.max() + 1, -np.inf)\n        np.maximum.at(top, cell, depth)\n        seen |= depth >= top[cell] - 0.04\n    return seen\n\n\ndef build_rose(points: Points, axis, light, dark, spin, spacing, lily_dirs, kept: list[np.ndarray]) -> None:\n    frame = flower_frame(axis, spin)\n    origin = DOME_CENTER + axis * 1.60\n    petals = 17\n    for k in range(petals):\n        q = k / (petals - 1)\n        reach = ROSE_SIZE * (0.95 + 0.22 * q)\n        span = 1.35 - 0.50 * q\n        ns = max(6, int(0.75 * reach / spacing))\n        nu = max(6, int(2 * span * ROSE_SIZE * (0.25 + 0.75 * q) / spacing))\n        s = np.linspace(0.25, 1.0, ns)[:, None]\n        u = np.linspace(-1, 1, nu)[None]\n        lean = math.radians(3 + 62 * q ** 1.15)\n        curl = 0.55 * q * smoothstep(0.62, 1.0, s)\n        edge = 1.0 - 0.20 * np.abs(u) ** 2.6\n        radius = 0.035 + 0.11 * q + reach * s * edge * math.sin(lean) * 0.80 + 0.11 * curl\n        radius = radius + 0.03 * u * (1 - 0.4 * q)\n        height = reach * s * edge * math.cos(lean) * (1.0 - 0.12 * q) - 0.09 * curl + 0.06 * (1 - q)\n        angle = GOLDEN * k + u * span\n        local = np.stack([radius * np.cos(angle), height, radius * np.sin(angle)], axis=-1)\n        pos = origin + local @ frame\n        tone = smoothstep(0.62, 1.0, s) * (0.85 + 0.15 * q) + 0.08 * math.sin(k * 2.1)\n        color = mix(rgb(dark), rgb(light), np.clip(tone, 0, 1))\n        cover = (normalize(pos - DOME_CENTER) @ lily_dirs.T).max(axis=-1)\n        color = color * (1.0 - 0.28 * smoothstep(math.cos(0.50), math.cos(0.18), cover))[..., None]\n        color = color * (1.0 - 0.45 * smoothstep(0.70, 1.22, radius / ROSE_SIZE))[..., None]\n        keep = kept[k].reshape(pos.shape[:2]) if kept else np.ones(pos.shape[:2], bool)\n        points.add(pos[keep], sheet_normals(pos)[keep], color[keep], ROSE_M, spread_order(*pos.shape[:2])[keep])\n    points.close(axis, -0.60)\n\n\ndef rose_visibility(spacing: float) -> list[np.ndarray]:\n    sample = Points()\n    up = np.array([0.0, 1.0, 0.0])\n    build_rose(sample, up, ROSE_PINK, ROSE_PINK_DARK, 0.0, spacing, up[None], [])\n    seen = visible_from_outside(np.concatenate(sample.raw), spacing * 2.0)\n    return np.split(seen, np.cumsum([len(part) for part in sample.raw])[:-1])\n\n\ndef build_leaves(points: Points, rng, spacing: float, rose_dirs: np.ndarray, lily_dirs: np.ndarray) -> None:\n    count = int(TAU * 2 * 1.56 ** 2 / (1.3 * spacing) ** 2)\n    index = np.arange(count)\n    height = 1.0 - 2.0 * (index + 0.5) / count\n    turn, ring = GOLDEN * index, np.sqrt(1.0 - height ** 2)\n    d = np.stack([ring * np.sin(turn), height, ring * np.cos(turn)], axis=1)\n    d, turn = d[height > -0.37], np.arctan2(d[:, 0], d[:, 2])[height > -0.37]\n    polar = np.arccos(d[:, 1])\n    tone = 0.28 + 0.22 * np.sin(9 * turn + 14 * polar) * np.sin(17 * polar - 4 * turn)\n    color = mix(rgb(LEAF_DARK), rgb(LEAF_LIGHT), tone) * 0.6\n    nearest = (d @ rose_dirs.T).argmax(axis=1)\n    for k, axis in enumerate(rose_dirs):\n        mine = (nearest == k) & (d @ axis < math.cos(0.20))\n        points.add(DOME_CENTER + d[mine] * 1.56, d[mine], color[mine], LEAF_M)\n        points.close(axis, -0.45)\n    for k in range(LEAF_COUNT):\n        azimuth = TAU * (k + rng.uniform(-0.3, 0.3)) / LEAF_COUNT\n        axis = direction(math.radians(rng.uniform(58, 86)), azimuth)\n        if (lily_dirs @ axis).max() > math.cos(0.36):\n            continue\n        side = normalize(np.cross(axis, [0.0, 1.0, 0.0]))\n        side = normalize(side + rng.uniform(-0.5, 0.5) * np.cross(axis, side))\n        back = np.cross(side, axis)\n        length, width = rng.uniform(0.95, 1.25), rng.uniform(0.13, 0.19)\n        s = np.linspace(0, 1, max(8, int(length / spacing)))[:, None]\n        v = np.linspace(-1, 1, max(5, int(2 * width / spacing)))[None]\n        w = width * np.sin(math.pi * s ** 0.8) ** 0.8\n        grid = (DOME_CENTER + axis * (1.45 + length * s)[..., None] + side * (w * v)[..., None]\n                + back * (0.22 * s ** 2 + 0.05 * np.abs(v))[..., None])\n        tone = np.clip(0.35 + 0.45 * s - 0.35 * np.exp(-(v / 0.22) ** 2) + rng.uniform(-0.1, 0.1), 0, 1)\n        points.add(grid, sheet_normals(grid), mix(rgb(LEAF_DARK), rgb(LEAF_LIGHT), tone), LEAF_M)\n        points.close()\n\n\ndef build_paper(points: Points, spacing: float) -> None:\n    stops = (0.0, 0.10, 0.16, 0.50, 0.78, 1.0, 1.2)\n    radii = (0.95, 0.42, 0.36, 1.34, 2.16, 2.76, 3.18)\n    heights = (-5.15, -4.42, -4.10, -2.10, -0.80, 0.02, 0.52)\n    for layer, (corners, turn, gap) in enumerate(((5, 0.2, 0.0), (6, 0.75, 0.09))):\n        a = np.linspace(0, TAU, int(TAU * 2.5 / spacing), endpoint=False)[None]\n        s = np.linspace(0, 1, int(6.4 / spacing))[:, None]\n        wedge = np.abs(((a / TAU * corners + turn) % 1.0) * 2 - 1)\n        q = s * (0.84 + (0.25 - 0.05 * layer) * wedge ** 1.2)\n        fold = np.sin(a * corners * 3 + 1.4 * layer) + 0.5 * np.sin(a * corners * 5 + 2.0)\n        r = np.interp(q, stops, radii) + gap * smoothstep(0.2, 0.8, q)\n        r = r * (1 + 0.040 * fold * smoothstep(0.02, 0.35, q) * (1 - 0.45 * q) + 0.05 * fold * smoothstep(0.12, 0.0, q))\n        y = np.interp(q, stops, heights) - 0.10 * layer * smoothstep(0.3, 0.9, q)\n        grid = np.stack([r * np.sin(a), y, r * np.cos(a)], axis=-1)\n        tone = 0.62 + 0.10 * fold + 0.22 * smoothstep(0.35, 1.0, s) - 0.45 * np.exp(-((q - 0.14) / 0.06) ** 2)\n        color = mix(rgb(PAPER_DARK), rgb(PAPER_LIGHT), np.clip(tone, 0, 1))\n        color = mix(color, rgb((255, 226, 232)), 0.75 * smoothstep(0.975, 0.99, s))\n        nrm = sheet_normals(grid)\n        order = spread_order(*grid.shape[:2])\n        keep = (order * 7.0) % 1.0 < 1.15 * r / 2.9\n        for rows in np.array_split(np.arange(grid.shape[0]), 14):\n            for cols in np.array_split(np.arange(grid.shape[1]), 24):\n                part = np.ix_(rows, cols)\n                mask = keep[part]\n                points.add(grid[part][mask], nrm[part][mask], color[part][mask], PAPER_M, order[part][mask])\n                middle = a[0, cols].mean()\n                inner = q[part].mean() < 0.70\n                points.close((math.sin(middle), 0.0, math.cos(middle)) if inner else (0.0, 0.0, 0.0), -0.15)\n\n\ndef build_ribbon(points: Points, spacing: float) -> None:\n    a = np.linspace(0, TAU, int(TAU * 0.5 / spacing), endpoint=False)[None]\n    h = np.linspace(-1, 1, max(6, int(0.34 / spacing)))[:, None]\n    r = 0.44 + 0.03 * np.cos(h * 2.5)\n    band = np.stack([r * np.sin(a), -4.22 + 0.17 * h * np.ones_like(a), r * np.cos(a)], axis=-1)\n    tone = 0.80 + 0.2 * np.sin(h * 9) * np.ones_like(a)\n    points.add(band, sheet_normals(band), mix(rgb(RIBBON_DARK), rgb(RIBBON_LIGHT), tone), RIBBON_M)\n\n    front = np.array([0.0, -4.20, 0.52])\n    for sign in (-1, 1):\n        loop = bezier([(0, 0, 0), (sign * 0.85, 0.80, 0.16), (sign * 1.45, -0.25, 0.20), (0, 0, 0.10)], 60)\n        tail = bezier([(0, 0, 0.05), (sign * 0.20, -0.35, 0.22), (sign * 0.28, -0.75, 0.20),\n                       (sign * 0.62, -1.22, 0.30)], 40)\n        for path, width, is_loop in ((loop, 0.17, True), (tail, 0.13, False)):\n            n = int(path_length(path) / spacing)\n            t = np.linspace(0, 1, n)\n            center = resample(path, n)\n            flat = normalize(np.cross(np.gradient(center, axis=0), [0.0, 0.0, 1.0]))\n            across = normalize(0.75 * flat + [0.0, 0.0, 0.66])\n            v = np.linspace(-1, 1, max(6, int(2 * width / spacing)))\n            pinch = smoothstep(1.0, 0.7, t) if is_loop else 1.0\n            w = width * (0.35 + 0.65 * smoothstep(0, 0.3, t) * pinch)\n            grid = front + center[:, None] + across[:, None] * (w[:, None] * v[None])[..., None]\n            tone = np.clip(0.55 + 0.45 * np.abs(v)[None] + 0.2 * np.sin(5 * t)[:, None], 0, 1)\n            points.add(grid, sheet_normals(grid), mix(rgb(RIBBON_DARK), rgb(RIBBON_LIGHT), tone), RIBBON_M)\n    ball = normalize(np.random.default_rng(1).normal(0, 1, (900, 3)))\n    points.add(front + (0, 0, 0.08) + ball * (0.13, 0.15, 0.11), ball, rgb(RIBBON_LIGHT), RIBBON_M)\n    points.close()\n\n\nclass Lilies:\n    STEPS = 320\n\n    def __init__(self, axes: list[np.ndarray], spacing: float):\n        rng = np.random.default_rng(SEED + 2)\n        self.count = len(axes)\n        self.frames = np.stack([flower_frame(a, rng.uniform(0, TAU)) for a in axes]).astype(np.float32)\n        self.origins = np.stack([DOME_CENTER + a * 1.80 for a in axes]).astype(np.float32)\n        self.size = rng.uniform(0.95, 1.06, self.count).astype(np.float32)\n        self.offset = rng.uniform(0, TAU, self.count)\n        fields, self.chunks = [], []\n        start = 0\n        for lily, axis in enumerate(axes):\n            parts = []\n            for k in range(6):\n                petal = self._petal(lily, k, rng, spacing)\n                parts += [petal, self._dew(lily, k, rng, spacing)]\n            joined = [np.concatenate(f) for f in zip(*parts)]\n            rank = np.argsort(joined[-1], kind=\"stable\")\n            fields.append([f[rank] for f in joined[:-1]])\n            self.chunks.append((start, len(rank), self.origins[lily] + axis * 0.45, 1.30, axis, -0.75))\n            start += len(rank)\n        (self.lily, self.row, self.step, phi, self.across, self.lift,\n         self.tilt_v, self.tilt_s, color, material) = (np.concatenate(f) for f in zip(*fields))\n        self.petals = start\n        self.cos_phi, self.sin_phi = np.cos(phi), np.sin(phi)\n\n        stamen_pos, stamen_nrm, stamen_color, stamen_material, _ = self._stamens(spacing * 1.35)\n        self.stamen_pos, self.stamen_nrm = stamen_pos, stamen_nrm\n        for lily, axis in enumerate(axes):\n            self.chunks.append((start, len(stamen_pos), self.origins[lily] + axis * 0.45, 0.70, axis, -0.75))\n            start += len(stamen_pos)\n        self.color = np.concatenate([color, np.tile(stamen_color, (self.count, 1))]).astype(np.float32)\n        self.material = np.concatenate([material, np.tile(stamen_material, self.count)])\n        self.owner = np.concatenate([self.lily, np.repeat(np.arange(self.count), len(stamen_pos))])\n\n    def _surface(self, s, v, width, wave_phase):\n        shape = np.maximum(np.sin(math.pi * (0.07 + 0.93 * s) ** 0.95), 0.0) ** 0.80\n        wave = 17 * s + wave_phase + 1.2 * np.sign(v)\n        lift = (0.17 * v ** 2 - 0.055 * np.exp(-(v / 0.16) ** 2)) * shape * width / 0.29\n        lift = lift + 0.050 * np.sin(wave) * np.abs(v) ** 2.5 * shape\n        tilt_v = -(0.80 * v + 0.55 * np.sign(v) * np.exp(-((np.abs(v) - 0.12) / 0.14) ** 2)\n                   + 0.10 * np.sin(v * 30.0) * (1 - v ** 2))\n        tilt_s = -0.48 * np.cos(wave) * np.abs(v) ** 2.5\n        return shape, lift, tilt_v, tilt_s\n\n    def _petal_color(self, s, v):\n        edge = 0.80 + 0.06 * np.sin(23 * s + 2.0 * np.sign(v)) - 0.22 * smoothstep(0.55, 1.0, s)\n        blush = smoothstep(edge + 0.14, edge - 0.40, np.abs(v)) * (0.25 + 0.75 * smoothstep(1.04, 0.62, s))\n        color = mix(rgb(LILY_WHITE), rgb(LILY_PINK), blush)\n        heart = np.exp(-(v / (0.46 - 0.22 * s)) ** 2) * smoothstep(1.02, 0.50, s)\n        color = mix(color, rgb(LILY_DEEP), 0.80 * heart)\n        vein = 0.5 + 0.5 * np.cos(v * 30.0 * (1.0 - 0.15 * s))\n        color = mix(color, rgb(LILY_DEEP), 0.20 * vein ** 3 * blush)\n        rib = np.exp(-(v / 0.055) ** 2) * smoothstep(0.95, 0.60, s)\n        color = mix(color, rgb(LILY_WHITE), 0.28 * rib)\n        nectar = smoothstep(0.30, 0.12, s) * np.exp(-(v / 0.30) ** 2)\n        color = mix(color, rgb(LILY_WHITE), 0.55 * smoothstep(0.26, 0.10, s))\n        color = mix(color, rgb(LILY_THROAT), nectar)\n        return color * (0.60 + 0.40 * smoothstep(0.0, 0.20, s))[..., None]\n\n    def _petal(self, lily: int, k: int, rng, spacing: float):\n        kind = k % 2\n        width = SEPAL_WIDTH if kind else PETAL_WIDTH\n        self.wave_phase = rng.uniform(0, TAU)\n        ns, nv = int(LILY_LENGTH / spacing), max(7, int(2 * width / spacing))\n        grids = np.meshgrid(np.linspace(0, 1, ns), np.linspace(-1, 1, nv), indexing=\"ij\")\n        order = spread_order(ns, nv).ravel()\n        s, v = (g.ravel() for g in grids)\n        shape, lift, tilt_v, tilt_s = self._surface(s, v, width, self.wave_phase)\n        color = self._petal_color(s, v)\n        freckles = 30 if kind else 46\n        fs = 0.16 + 0.48 * rng.random(freckles) ** 0.9\n        fv = rng.uniform(-0.70, 0.70, freckles)\n        size = rng.uniform(0.010, 0.018, freckles)\n        ds = (s[:, None] - fs) * LILY_LENGTH / 1.5\n        dv = (v[:, None] - fv) * width\n        bump = np.exp(-(ds ** 2 + dv ** 2) / size ** 2)\n        strongest = bump.argmax(axis=1)\n        rows = np.arange(len(s))\n        peak = bump[rows, strongest]\n        lift = lift + 0.014 * peak\n        tilt_v = tilt_v + 0.9 * peak * dv[rows, strongest] / size[strongest]\n        tilt_s = tilt_s + 0.9 * peak * ds[rows, strongest] / size[strongest]\n        color = mix(color, rgb(LILY_SPOT), 0.92 * np.minimum(1.25 * peak, 1.0))\n        return self._fields(lily, k, s, v * shape * width, lift, tilt_v, tilt_s, color, LILY_M, order)\n\n    def _dew(self, lily: int, k: int, rng, spacing: float):\n        width = SEPAL_WIDTH if k % 2 else PETAL_WIDTH\n        at_s, at_v = rng.uniform(0.34, 0.90, DEW_PER_PETAL), rng.uniform(-0.75, 0.75, DEW_PER_PETAL)\n        radius = rng.uniform(0.016, 0.034, DEW_PER_PETAL)\n        n = max(5, int(2 * 0.034 / (spacing * 0.8)))\n        a, b = (g.ravel() for g in np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, n), indexing=\"ij\"))\n        inside = np.hypot(a, b) <= 1.0\n        a, b = a[inside], b[inside]\n        drop = np.repeat(np.arange(DEW_PER_PETAL), len(a))\n        a, b = np.tile(a, DEW_PER_PETAL), np.tile(b, DEW_PER_PETAL)\n        s = np.clip(at_s[drop] + a * radius[drop] / LILY_LENGTH, 0, 1)\n        shape, lift, _, _ = self._surface(at_s[drop], at_v[drop], width, self.wave_phase)\n        dome = np.sqrt(np.maximum(1.0 - a ** 2 - b ** 2, 0.0))\n        across = at_v[drop] * shape * width + b * radius[drop]\n        color = mix(self._petal_color(at_s[drop], at_v[drop]), rgb((255, 250, 255)), 0.12 + 0.50 * smoothstep(0.2, 1.0, -a))\n        color = color * (0.74 + 0.26 * dome)[:, None]\n        order = np.linspace(0, 1, len(s), endpoint=False)\n        return self._fields(lily, k, s, across, lift + 0.008 + 0.75 * radius[drop] * dome,\n                            1.1 * b, 1.1 * a, color, DEW_M, order)\n\n    def _fields(self, lily, k, s, across, lift, tilt_v, tilt_s, color, material, order):\n        n = len(s)\n        small = [f.astype(np.float32) for f in (np.full(n, TAU * k / 6), across, lift, tilt_v, tilt_s, color)]\n        return (np.full(n, lily), np.full(n, lily * 2 + k % 2), np.rint(s * self.STEPS).astype(np.int64),\n                *small, np.full(n, material, np.int8), order)\n\n    def _stamens(self, spacing: float):\n        points = Points()\n        up = np.array([0.0, 1.0, 0.0])\n        for k in range(7):\n            angle = TAU * (k + 0.5) / 6\n            is_pistil = k == 6\n            out = np.array([math.cos(angle), 0, math.sin(angle)])\n            reach = 0.90 if is_pistil else 0.72\n            spread = 0.14 if is_pistil else 0.46\n            path = bezier([up * 0.05, up * reach * 0.4 + out * 0.17 * spread,\n                           up * reach * 0.8 + out * 0.38 * spread, up * reach + out * spread], 24)\n            radius = (0.022, 0.018, 0.020) if is_pistil else (0.018, 0.013, 0.009)\n            points.add(*tube(path, radius, spacing * 0.8), rgb(FILAMENT_COLOR), STAMEN_M)\n            if is_pistil:\n                ball = normalize(np.random.default_rng(2).normal(0, 1, (900, 3)))\n                lobes = 1.0 + 0.22 * np.cos(3 * np.arctan2(ball[:, 2], ball[:, 0]))\n                points.add(path[-1] + ball * (0.058, 0.035, 0.058) * lobes[:, None], ball, rgb(STIGMA_COLOR), STAMEN_M)\n            else:\n                along = np.linspace(-1, 1, 14)[:, None]\n                tangent = np.cross(up, out)\n                bar = path[-1] + 0.100 * along * tangent - 0.030 * along ** 2 * up\n                points.add(*tube(bar, (0.016, 0.036, 0.040, 0.036, 0.016), spacing * 0.7), rgb(ANTHER_COLOR), STAMEN_M)\n        points.close()\n        return points.build()\n\n    def curves(self, bloom: np.ndarray):\n        s = np.linspace(0, 1, self.STEPS + 1)\n        knots = np.array((0, 0.2, 0.4, 0.6, 0.8, 1.0))\n        closed = np.interp(s, knots, (24, 14, 4, -4, -10, -15))\n        opened = np.stack([np.interp(s, knots, (22, 38, 56, 76, 108, 158)),\n                           np.interp(s, knots, (26, 43, 64, 88, 124, 176))])\n        theta = np.radians(closed + (opened[None] - closed) * bloom[:, None, None]).reshape(-1, self.STEPS + 1)\n        step = LILY_LENGTH / self.STEPS\n        r = np.maximum(0.05 + np.cumsum(np.sin(theta), axis=1) * step, 0.01)\n        h = np.cumsum(np.cos(theta), axis=1) * step\n        return tuple(a.astype(np.float32) for a in (np.sin(theta), np.cos(theta), r, h, bloom))\n\n    def petal_positions(self, ids: np.ndarray, curves, turn: np.ndarray) -> np.ndarray:\n        sin, cos, r, h, bloom = curves\n        lily, key = self.lily[ids], self.row[ids] * (self.STEPS + 1) + self.step[ids]\n        lift = self.lift[ids]\n        radial = r.ravel()[key] - lift * cos.ravel()[key]\n        height = h.ravel()[key] + lift * sin.ravel()[key]\n        across = self.across[ids] * (0.55 + 0.45 * bloom)[lily]\n        c, s = self.cos_phi[ids], self.sin_phi[ids]\n        local = np.stack([radial * c - across * s, height, radial * s + across * c], axis=1)\n        return self._place(local * self.size[lily][:, None], lily, turn, True)\n\n    def petal_normals(self, ids: np.ndarray, curves, turn: np.ndarray) -> np.ndarray:\n        sin, cos, _, _, _ = curves\n        key = self.row[ids] * (self.STEPS + 1) + self.step[ids]\n        sn, cs, along, side = sin.ravel()[key], cos.ravel()[key], self.tilt_s[ids], self.tilt_v[ids]\n        radial, height = along * sn - cs, sn + along * cs\n        c, s = self.cos_phi[ids], self.sin_phi[ids]\n        local = np.stack([radial * c - side * s, height, radial * s + side * c], axis=1)\n        return normalize(self._place(local, self.lily[ids], turn, False))\n\n    def stamen_positions(self, ids: np.ndarray, curves, turn: np.ndarray) -> np.ndarray:\n        lily, point = np.divmod(ids, len(self.stamen_pos))\n        grow = (0.35 + 0.65 * curves[4])[lily]\n        local = self.stamen_pos[point] * np.stack([grow ** 2, grow, grow ** 2], axis=1)\n        return self._place(local * self.size[lily][:, None], lily, turn, True)\n\n    def stamen_normals(self, ids: np.ndarray, curves, turn: np.ndarray) -> np.ndarray:\n        lily, point = np.divmod(ids, len(self.stamen_pos))\n        return self._place(self.stamen_nrm[point], lily, turn, False)\n\n    def _place(self, local: np.ndarray, lily: np.ndarray, turn: np.ndarray, moved: bool) -> np.ndarray:\n        world = np.einsum(\"ij,ijk->ik\", local, (self.frames @ turn)[lily])\n        return world + (self.origins @ turn)[lily] if moved else world\n\n\nclass Butterfly:\n    def __init__(self, spacing: float):\n        half = BUTTERFLY_SPAN / 2\n        g = np.arange(-1.1, 1.1, spacing * 0.75 / half)\n        x, z = (a.ravel() for a in np.meshgrid(g[g > 0], g))\n        r, a = np.hypot(x, z), np.degrees(np.arctan2(z, x))\n        fore = np.interp(a, (-12, 2, 22, 42, 58, 72), (0.40, 0.74, 0.96, 1.08, 0.80, 0.0))\n        hind = np.interp(a, (-84, -70, -48, -28, -8, 6), (0.0, 0.55, 0.80, 0.80, 0.66, 0.0))\n        limit = np.maximum(fore, hind)\n        ok = r < limit\n        x, z, a, q = x[ok], z[ok], a[ok], r[ok] / limit[ok]\n        color = mix(rgb(MORPHO_LIGHT), rgb(MORPHO_BLUE), smoothstep(0.10, 0.62, q))\n        color = mix(color, rgb(MORPHO_EDGE), smoothstep(0.80, 0.88, q))\n        color = mix(color, rgb((230, 240, 255)), smoothstep(0.90, 0.93, q) * (np.sin(a * 0.42) > 0.75))\n        self.wing = np.stack([x, z], axis=1) * half\n        parts = [tube(np.array([(0, 0, -0.52), (0, 0.02, 0), (0, 0.02, 0.46)]) * half,\n                      np.array([0.02, 0.06, 0.07, 0.10, 0.07, 0.05]) * half, spacing * 0.6)]\n        for sign in (-1, 1):\n            parts.append(tube(np.array([(0, 0.03, 0.42), (sign * 0.12, 0.12, 0.62), (sign * 0.24, 0.16, 0.80)]) * half,\n                              0.012, spacing * 0.6))\n        self.body, self.body_n = (np.concatenate([p[i].reshape(-1, 3) for p in parts]) for i in (0, 1))\n        body_color = np.tile(rgb((92, 70, 62)), (len(self.body), 1))\n        self.color = np.concatenate([color, color, body_color]).astype(np.float32)\n        self.material = np.full(len(self.color), WING_M, np.int8)\n\n    @staticmethod\n    def path(seconds: float) -> np.ndarray:\n        phase = TAU * seconds / LOOP_SECONDS\n        early = max(0.0, -seconds / INTRO_SECONDS) if INTRO_SECONDS > 0 else 0.0\n        orbit = phase - TAU * INTRO_TURNS * early ** 1.6\n        height = 2.15 + 0.28 * math.sin(2 * phase + 0.6) + 0.10 * math.sin(5 * phase)\n        return np.array([2.30 * math.sin(orbit) - 5.0 * early ** 7, height - 6.6 * early ** 1.4,\n                         (1.9 + 0.5 * early) * math.cos(orbit)])\n\n    def pose(self, seconds: float) -> tuple[np.ndarray, np.ndarray]:\n        phase = TAU * seconds / LOOP_SECONDS\n        beat = math.sin(BUTTERFLY_FLAPS * phase)\n        flap = math.radians(24 + 40 * beat)\n        c, s = math.cos(flap), math.sin(flap)\n        x, z = self.wing.T\n        right = np.stack([x * c, x * s, z], axis=1)\n        pos = np.concatenate([right, right * (-1, 1, 1), self.body])\n        nrm = np.concatenate([np.tile([-s, c, 0.0], (len(x), 1)), np.tile([s, c, 0.0], (len(x), 1)), self.body_n])\n        ahead = normalize((self.path(seconds + 0.04) - self.path(seconds - 0.04)) * (1.0, 0.6, 1.0))\n        side = normalize(np.cross([-0.15, 1.0, 0.75], ahead))\n        frame = np.stack([side, np.cross(ahead, side), ahead])\n        where = self.path(seconds) + (0, -0.05 * beat, 0)\n        return pos @ frame + where, nrm @ frame\n\n\nclass Intro:\n    def __init__(self, size: tuple[int, int], arrive: np.ndarray, weight: np.ndarray, trail: np.ndarray, dots: int):\n        rng = np.random.default_rng(5)\n        self.size = size\n        jitter = rng.uniform(-0.03, 0.03, len(arrive))\n        self.arrive = INTRO_FLIGHT + np.clip(arrive + jitter, 0.0, 1.0) * (0.98 - INTRO_FLIGHT)\n        dots = int(dots * min(1.0, 1.2 * size[0] / WIDTH))\n        self.pick = np.argsort(rng.random(len(arrive)) / weight)[:dots]\n        launch = self.arrive[self.pick] - INTRO_FLIGHT\n        moments = np.linspace(0, 1, len(trail))\n        self.start = np.stack([np.interp(launch, moments, trail[:, k]) for k in (0, 1)], axis=1)\n        self.start += rng.normal(0, 0.022 * size[0], self.start.shape)\n        self.drift = np.stack([rng.normal(0, 0.10, len(self.pick)), rng.uniform(0.02, 0.16, len(self.pick))], axis=1)\n        self.drift *= size[0]\n\n    def age(self, t: float) -> np.ndarray:\n        return (t - self.arrive) * INTRO_SECONDS\n\n    def flying(self, t: float) -> tuple[np.ndarray, np.ndarray]:\n        p = 1.0 + (t - self.arrive[self.pick]) / INTRO_FLIGHT\n        fly = np.flatnonzero((p > 0) & (p < 1))\n        return fly, p[fly]\n\n    def draw(self, canvas: pygame.Surface, fly: np.ndarray, progress: np.ndarray,\n             target: np.ndarray, color: np.ndarray) -> None:\n        p = progress[:, None]\n        ease = smoothstep(0.0, 1.0, p)\n        xy = self.start[fly] * (1 - ease) + target * ease + self.drift[fly] * np.sin(math.pi * p)\n        x, y = np.rint(xy).astype(np.int64).T\n        shade = mix(color, rgb(DUST_COLOR), 0.85 * (1.0 - p[:, 0]) ** 1.5)\n        shade = np.clip(shade, 0, 255).astype(np.uint32)\n        packed = (shade[:, 0] << 16) | (shade[:, 1] << 8) | shade[:, 2]\n        dot = max(1, round(INTRO_DOT_SIZE * self.size[0] / WIDTH))\n        ok = (x >= 0) & (y >= 0) & (x < self.size[0] - dot) & (y < self.size[1] - dot)\n        x, y, packed = x[ok], y[ok], packed[ok]\n        pixels = pygame.surfarray.pixels2d(canvas)\n        for dx in range(dot):\n            for dy in range(dot):\n                pixels[x + dx, y + dy] = packed\n        del pixels\n\n\nclass Scene:\n    def __init__(self, width: int, height: int, cell_w: int, cell_h: int):\n        self.cell_w, self.cell_h = cell_w, cell_h\n        self.cols, self.rows = math.ceil(width / cell_w), math.ceil(height / cell_h)\n        self.cx, self.cy = width / 2, height / 2\n        self.focal = width * CAMERA_DISTANCE / VIEW_WIDTH\n        coarse = 0.80 * cell_w / self.focal * CAMERA_DISTANCE\n        spacing = coarse / CLOSEUP_ZOOM\n\n        lily_dirs, rose_dirs = arrange()\n        rng = np.random.default_rng(SEED + 1)\n        points = Points()\n        build_paper(points, spacing * PAPER_GRAIN)\n        build_ribbon(points, coarse / 1.5)\n        build_leaves(points, rng, spacing, np.array(rose_dirs), np.array(lily_dirs))\n        kept = rose_visibility(spacing * 1.1)\n        for axis in rose_dirs:\n            cream = rng.random() < ROSE_CREAM_RATIO\n            light, dark = (ROSE_CREAM, ROSE_CREAM_DARK) if cream else (ROSE_PINK, ROSE_PINK_DARK)\n            build_rose(points, axis, light, dark, rng.uniform(0, TAU), spacing * 1.1, np.array(lily_dirs), kept)\n        self.pos, self.nrm, color, material, chunks = points.build()\n        self.lilies = Lilies(lily_dirs, spacing)\n        self.butterfly = Butterfly(coarse / 2.0) if BUTTERFLY else None\n        moving = [self.lilies] + ([self.butterfly] if BUTTERFLY else [])\n        self.color = np.concatenate([color] + [m.color for m in moving])\n        self.material = np.concatenate([material] + [m.material for m in moving])\n        self.fixed = len(self.pos)\n        self.petal_end = self.fixed + self.lilies.petals\n        self.bouquet = self.fixed + len(self.lilies.color)\n        chunks = chunks + [(self.fixed + c[0], *c[1:]) for c in self.lilies.chunks]\n        self.chunk_start, self.chunk_count, centers, radii, axes, hidden = zip(*chunks)\n        self.chunk_center, self.chunk_axis = (np.array(a, np.float32) for a in (centers, axes))\n        self.chunk_radius, self.chunk_hidden = np.array(radii), np.array(hidden)\n        self.chunk_paper = self.material[np.array(self.chunk_start)] == PAPER_M\n        self.pool = ThreadPoolExecutor(WORKERS)\n        self.detail = 1.0\n        self.hero = self.lilies.origins[CLOSEUP_LILY] + self.lilies.frames[CLOSEUP_LILY, 1] * 0.45\n        self.intro = Intro((width, height), *self._intro_plan(), self._trail(), INTRO_DOTS)\n\n    def _trail(self) -> np.ndarray:\n        tilt = math.radians(CAMERA_TILT)\n        x, y, z = np.array([Butterfly.path((t - 1.0) * INTRO_SECONDS) for t in np.linspace(0, 1, 240)]).T\n        zoom = self.focal / (CAMERA_DISTANCE - y * math.sin(tilt) - z * math.cos(tilt))\n        lifted = y * math.cos(tilt) - z * math.sin(tilt) + CENTER_HEIGHT\n        return np.stack([self.cx + zoom * x, self.cy - zoom * lifted], axis=1)\n\n    def _intro_plan(self) -> tuple[np.ndarray, np.ndarray]:\n        height = np.concatenate([self.pos[:, 1], self.lilies.origins[self.lilies.owner, 1]])\n        climb = np.clip((height + 5.2) / 7.0, 0, 1)\n        material = self.material[:self.bouquet]\n        is_wrap = np.isin(material, (PAPER_M, RIBBON_M))\n        is_lily = np.isin(material, (LILY_M, STAMEN_M, DEW_M))\n        arrive = np.where(is_wrap, 0.70 * climb, np.where(is_lily, 0.02 + 0.80 * climb, 0.05 + 0.80 * climb))\n        return arrive, np.where(is_lily, 2.0, 1.0)\n\n    def bloom(self, phase: float, t: float) -> np.ndarray:\n        order = np.linspace(0.30, 0, self.lilies.count)\n        opened = smoothstep(0, 1, (t - BLOOM_START) / (BLOOM_END - BLOOM_START) * 1.30 - order)\n        return opened * (1.0 - BREATH * (0.5 + 0.5 * np.sin(2 * phase + self.lilies.offset)))\n\n    def adapt(self, elapsed: float) -> None:\n        change = 0.90 if elapsed > 0.85 / FPS else 1.02\n        self.detail = min(1.0, max(PREVIEW_DETAIL, self.detail * change))\n\n    def closeness(self, phase: float, t: float) -> float:\n        if t < 1:\n            return 0.0\n        begin, full, leave, end = CLOSEUP_TIMES\n        u = phase / TAU\n        return float(smoothstep(begin, full, u) * smoothstep(end, leave, u))\n\n    def _select(self, turn: np.ndarray, zoom: float, pan: np.ndarray, forming: bool) -> np.ndarray:\n        center = self.chunk_center @ turn\n        scale = self.focal * zoom / (CAMERA_DISTANCE - center[:, 2])\n        reach = self.chunk_radius * scale * 1.15\n        seen = np.abs(scale * (center[:, 0] - pan[0])) < self.cx + reach\n        seen &= np.abs(scale * (center[:, 1] - pan[1])) < self.cy + reach\n        seen &= ((self.chunk_axis @ turn)[:, 2] > self.chunk_hidden) | (forming & self.chunk_paper)\n        grain = np.where(self.chunk_paper, PAPER_GRAIN ** 2, 1.0)\n        share = np.minimum(1.0, 0.85 * self.detail * grain * (zoom / CLOSEUP_ZOOM) ** 2)\n        ranges = [np.arange(self.chunk_start[i], self.chunk_start[i] + math.ceil(self.chunk_count[i] * share[i]))\n                  for i in np.flatnonzero(seen)]\n        return np.concatenate(ranges)\n\n    def _gather(self, ids: np.ndarray, fixed: np.ndarray, petals, stamens, fly: np.ndarray | None,\n                curves, turn: np.ndarray) -> np.ndarray:\n        a, b, c = np.searchsorted(ids, (self.fixed, self.petal_end, self.bouquet))\n        parts = [fixed[ids[:a]] @ turn, petals(ids[a:b] - self.fixed, curves, turn),\n                 stamens(ids[b:c] - self.petal_end, curves, turn)]\n        if fly is not None:\n            parts.append(fly[ids[c:] - self.bouquet])\n        return np.concatenate(parts).astype(np.float32)\n\n    def _spread(self, work, *arrays: np.ndarray) -> tuple[np.ndarray, ...]:\n        workers = min(WORKERS, len(arrays[0]) // POINTS_PER_WORKER)\n        if workers < 2:\n            return work(*arrays)\n        parts = zip(*(np.array_split(a, workers) for a in arrays))\n        return tuple(np.concatenate(c) for c in zip(*self.pool.map(lambda part: work(*part), parts)))\n\n    def _project(self, pos: np.ndarray, zoom: float, pan: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:\n        depth = CAMERA_DISTANCE - pos[:, 2]\n        scale = self.focal * zoom / depth\n        return self.cx + scale * (pos[:, 0] - pan[0]), self.cy - scale * (pos[:, 1] - pan[1]), depth\n\n    def render(self, phase: float, t: float):\n        seconds = (t - 1.0) * INTRO_SECONDS if t < 1 else phase * LOOP_SECONDS / TAU\n        yaw = phase + CLOSEUP_SLOWDOWN * math.sin(phase) + math.radians(START_ANGLE)\n        tilt = math.radians(CAMERA_TILT)\n        cy, sy, cx, sx = math.cos(yaw), math.sin(yaw), math.cos(tilt), math.sin(tilt)\n        view = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])\n        turn = (view @ np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])).T.astype(np.float32)\n        close = self.closeness(phase, t)\n        zoom = CLOSEUP_ZOOM ** close\n        shift = (1.0 - 1.0 / zoom) / (1.0 - 1.0 / CLOSEUP_ZOOM)\n        hero = self.hero @ turn\n        pan = np.array([0.0, -CENTER_HEIGHT]) * (1.0 - shift) + hero[:2] * shift\n        bloom = self.bloom(phase, t)\n        curves = self.lilies.curves(bloom)\n\n        ids = self._select(turn, zoom, pan, t < 1)\n        age = self.intro.age(t) if t < 1 else None\n        if age is not None:\n            ids = ids[age[ids] >= 0]\n        fly_pos = fly_nrm = None\n        if self.butterfly:\n            fly_pos, fly_nrm = (a @ view.T for a in self.butterfly.pose(seconds))\n            ids = np.concatenate([ids, np.arange(self.bouquet, len(self.color))])\n        lilies = self.lilies\n\n        def place(part: np.ndarray):\n            pos = self._gather(part, self.pos, lilies.petal_positions, lilies.stamen_positions, fly_pos, curves, turn)\n            screen_x, screen_y, depth = self._project(pos, zoom, pan)\n            col = np.floor(screen_x / self.cell_w).astype(np.int64)\n            row = np.floor(screen_y / self.cell_h).astype(np.int64)\n            shown = np.flatnonzero((col >= 0) & (col < self.cols) & (row >= 0) & (row < self.rows))\n            return part[shown], pos[shown], row[shown] * self.cols + col[shown], depth[shown]\n\n        def light(part: np.ndarray, pos: np.ndarray):\n            nrm = self._gather(part, self.nrm, lilies.petal_normals, lilies.stamen_normals, fly_nrm, curves, turn)\n            return self._shade(part, pos, nrm)\n\n        ids, pos, cell, d = self._spread(place, ids)\n        total = self.rows * self.cols\n        near = np.full(total, np.inf, np.float32)\n        np.minimum.at(near, cell, d)\n        front = d <= near[cell] + 0.040 / math.sqrt(zoom)\n        ids, pos, cell, d = ids[front], pos[front], cell[front], d[front]\n        shade, glint = self._spread(light, ids, pos)\n        if age is not None:\n            fresh = np.zeros(len(ids))\n            part = ids < self.bouquet\n            fresh[part] = np.exp(-age[ids[part]] / INTRO_GLOW)\n            shade = mix(shade, rgb((255, 244, 248)), 0.7 * fresh)\n        count = np.maximum(np.bincount(cell.astype(np.int32), minlength=total), 1)\n        color = np.stack([np.bincount(cell.astype(np.int32), shade[:, k], minlength=total) / count for k in range(3)], axis=1)\n        sparkle = np.zeros(total)\n        np.maximum.at(sparkle, cell[glint > 0.2], glint[glint > 0.2])\n        material = np.zeros(total, np.int64)\n        first = d == near[cell]\n        material[cell[first]] = self.material[ids[first]]\n        material[sparkle > 0.45] = DEW_M\n        shape = (self.rows, self.cols)\n        color = color.reshape(*shape, 3) * self._contact(near.reshape(shape))[..., None] * BRIGHTNESS\n        color = mix(color, rgb((255, 255, 255)), np.minimum(sparkle, 1.0).reshape(shape))\n        material = material.reshape(shape)\n        self._close_gaps(near.reshape(shape), color, material)\n        height = (np.arange(self.rows) + 0.5) / self.rows\n        color *= (1.0 - 0.92 * close * smoothstep(0.76, 0.93, height))[:, None, None]\n\n        dots = None\n        if age is not None:\n            fly, progress = self.intro.flying(t)\n            order = np.argsort(self.intro.pick[fly])\n            fly, progress = fly[order], progress[order]\n            pick = self.intro.pick[fly]\n            target = self._gather(pick, self.pos, lilies.petal_positions, lilies.stamen_positions, None, curves, turn)\n            tint = self.color[pick]\n            peak = np.maximum(tint.max(axis=1, keepdims=True), 1.0)\n            target = np.stack(self._project(target, zoom, pan)[:2], axis=1)\n            dots = fly, progress, target, tint * np.maximum(1.0, 185.0 / peak)\n        return np.clip(color, 0, 255), material, math.degrees(yaw), float(bloom.mean()), dots\n\n    def _shade(self, ids: np.ndarray, pos: np.ndarray, nrm: np.ndarray) -> tuple[np.ndarray, np.ndarray]:\n        view = normalize(np.array([0.0, 0.0, CAMERA_DISTANCE], np.float32) - pos)\n        facing = np.einsum(\"ij,ij->i\", nrm, view)\n        nrm = nrm * np.where(facing < 0, -1.0, 1.0)[:, None]\n        key = nrm @ KEY_LIGHT\n        diffuse = np.maximum((key + 0.35) / 1.35, 0.0)\n        rim = np.maximum(nrm @ RIM_LIGHT, 0.0) * (1.0 - np.abs(facing)) ** 2\n        mirror = np.maximum(np.einsum(\"ij,ij->i\", nrm, normalize(KEY_LIGHT + view)), 0.0)\n        material = self.material[ids]\n        shine = np.array([0, 0.13, 0.25, 0.04, 0.12, 0.10, 0.38, 0.30, 0.20])[material]\n        ambient = np.array([0, 0.50, 0.54, 0.46, 0.38, 0.60, 0.58, 0.66, 0.62])[material]\n        light = ambient + (1.10 - ambient) * diffuse + 0.30 * rim\n        color = self.color[ids] * light[:, None]\n        petal = (material == LILY_M) | (material == DEW_M)\n        shadow = np.clip(1.05 - light[petal], 0.0, 0.5) * 2.0\n        color[petal] *= 1.0 + shadow[:, None] * (rgb(PETAL_SHADOW) / 255.0 - 1.0)\n        color += (255.0 * shine * mirror ** 24)[:, None]\n        glint = np.where(material == DEW_M, smoothstep(0.90, 0.985, mirror), 0.0)\n        return color, glint\n\n    def _close_gaps(self, near: np.ndarray, color: np.ndarray, material: np.ndarray) -> None:\n        near = np.where(np.isfinite(near), near, 99.0)\n        for _ in range(2):\n            for axis in (1, 0):\n                before, after = np.roll(near, 1, axis), np.roll(near, -1, axis)\n                gap = (near > np.maximum(before, after) + 0.09) & (np.abs(before - after) < 0.16)\n                gap &= np.maximum(before, after) < 99.0\n                rows, cols = np.nonzero(gap)\n                dr, dc = (0, 1) if axis else (1, 0)\n                after_row, after_col = (rows + dr) % self.rows, (cols + dc) % self.cols\n                color[rows, cols] = 0.5 * (color[rows - dr, cols - dc] + color[after_row, after_col])\n                material[rows, cols] = material[rows - dr, cols - dc]\n                near[rows, cols] = np.maximum(before, after)[rows, cols]\n\n    def _contact(self, near: np.ndarray) -> np.ndarray:\n        filled = np.where(np.isfinite(near), near, 99.0)\n        padded = np.pad(filled, 1, constant_values=99.0)\n        closest = np.minimum.reduce([padded[:-2, 1:-1], padded[2:, 1:-1], padded[1:-1, :-2], padded[1:-1, 2:]])\n        return 1.0 - OUTLINE * smoothstep(0.10, 0.50, filled - closest)\n\n\ndef load_font(size: int, bold: bool = False) -> pygame.font.Font:\n    return pygame.font.Font(pygame.font.match_font(FONT_NAMES, bold=bold), size)\n\n\nclass Painter:\n    def __init__(self, width: int, height: int):\n        self.k = width / WIDTH\n        self.size = (width, height)\n        self.canvas = pygame.Surface(self.size, 0, 32)\n        size = max(8, round(CHAR_SIZE * self.k))\n        font = load_font(size, BOLD)\n        self.cell_w = font.size(\"0\")[0]\n        self.cell_h = max(1, round(size * LINE_HEIGHT))\n        self.hud_font = load_font(max(11, round(HUD_SIZE * self.k)))\n        self.scene = Scene(width, height, self.cell_w, self.cell_h)\n        self.grid_size = (self.scene.cols * self.cell_w, self.scene.rows * self.cell_h)\n        self.mask = pygame.Surface(self.grid_size, 0, 32)\n        self._build_atlas(font)\n\n    def _build_atlas(self, font: pygame.font.Font) -> None:\n        chars = sorted(set(\"\".join(t for group in TOKENS for t in group)))\n        self.blank = chars.index(\" \")\n        self.atlas = np.zeros((len(chars), self.cell_w, self.cell_h), np.uint32)\n        for i, ch in enumerate(chars):\n            cell = pygame.Surface((self.cell_w, self.cell_h), 0, 32)\n            glyph = font.render(ch, True, (255, 255, 255))\n            cell.blit(glyph, (0, (self.cell_h - glyph.get_height()) // 2))\n            ink = pygame.surfarray.array3d(cell)[:, :, 0] / 255.0\n            gray = np.rint(255 * (CELL_FILL + (1 - CELL_FILL) * ink)).astype(np.uint32)\n            self.atlas[i] = gray * 0x010101\n        flat = [t for group in TOKENS for t in group]\n        self.token_len = np.array([len(t) for t in flat])\n        self.tokens = np.zeros((len(flat), max(self.token_len)), np.int64)\n        for i, text in enumerate(flat):\n            self.tokens[i, :len(text)] = [chars.index(c) for c in text]\n\n    def draw(self, seconds: float) -> pygame.Surface:\n        phase = TAU * ((seconds - INTRO_SECONDS) / LOOP_SECONDS % 1.0)\n        t = seconds / INTRO_SECONDS if INTRO_SECONDS > 0 else 1.0\n        color, material, angle, bloom, dots = self.scene.render(phase, t)\n        rows, cols = np.indices(material.shape)\n        light = color @ np.array([0.30, 0.59, 0.11])\n        token = material * 3 + (light > 52).astype(int) + (light > 118)\n        char = self.tokens[token, (cols + 5 * rows) % self.token_len[token]]\n        char[light < 6] = self.blank\n\n        pixels = self.atlas[char.T].transpose(0, 2, 1, 3).reshape(self.grid_size)\n        pygame.surfarray.blit_array(self.mask, pixels)\n        tint = pygame.surfarray.make_surface(color.astype(np.uint8).transpose(1, 0, 2))\n        tint = pygame.transform.scale(tint, self.grid_size).convert(self.mask)\n        self.mask.blit(tint, (0, 0), special_flags=pygame.BLEND_RGB_MULT)\n        self.canvas.fill(BACKGROUND)\n        self.canvas.blit(self.mask, (0, 0), special_flags=pygame.BLEND_RGB_MAX)\n        if dots is not None:\n            self.scene.intro.draw(self.canvas, *dots)\n        # HUD g\u1ee1 b\u1ecf khi nh\u00fang v\u00e0o trang qu\u00e0\n        return self.canvas\n\n    def _draw_hud(self, angle: float, bloom: float, letters: int) -> None:\n        font, margin = self.hud_font, round(HUD_MARGIN * self.k)\n        line = round(font.get_linesize() * 1.25)\n        lines = ((USERNAME, HUD_COLOR),\n                 (f\"rotation {angle % 360:06.2f}\u00b0   bloom {bloom:4.0%}\", HUD_DIM),\n                 (f\"letters {letters:,}\", HUD_DIM))\n        top = self.size[1] - margin - line * len(lines)\n        for i, (s, color) in enumerate(lines):\n            self.canvas.blit(font.render(s, True, color), (margin, top + i * line))\n\n\nclass Exporter:\n    MODES = {\n        \"lossless\": (\"libx264rgb\", \"rgb24\", [\"-qp\", \"0\", \"-preset\", \"veryfast\"]),\n        \"social\": (\"libx264\", \"yuv420p\",\n                   [\"-crf\", \"14\", \"-preset\", \"medium\", \"-movflags\", \"+faststart\"]),\n    }\n\n    def __init__(self, mode: str):\n        import imageio.v2 as imageio\n        codec, pixfmt, params = self.MODES[mode]\n        self.total = round((INTRO_SECONDS + LOOP_SECONDS) * FPS)\n        self.index = 0\n        script = Path(__file__).resolve()\n        suffix = \"\" if mode == \"social\" else f\"_{mode}\"\n        folder = script.parents[1] / VIDEO_FOLDER\n        folder.mkdir(exist_ok=True)\n        self.path = folder / f\"{script.stem}{suffix}.mp4\"\n        self.temp = self.path.with_suffix(\".part.mp4\")\n        self.writer = imageio.get_writer(str(self.temp), fps=FPS, codec=codec, quality=None,\n                                         pixelformat=pixfmt, macro_block_size=2,\n                                         ffmpeg_params=params)\n\n    def step(self, painter: Painter) -> bool:\n        canvas = painter.draw(self.index / FPS)\n        self.writer.append_data(pygame.surfarray.array3d(canvas).swapaxes(0, 1).copy())\n        self.index += 1\n        if self.index < self.total:\n            return False\n        self.writer.close()\n        self.temp.replace(self.path)\n        return True\n\n    def cancel(self) -> None:\n        self.writer.close()\n        self.temp.unlink(missing_ok=True)\n\n\ndef start_export(mode: str) -> Exporter | None:\n    try:\n        return Exporter(mode)\n    except ImportError:\n        print('Video kayd\u0131 i\u00e7in: py -m pip install \"imageio[ffmpeg]\"')\n    except (OSError, RuntimeError) as err:\n        print(f\"Kay\u0131t ba\u015flat\u0131lamad\u0131: {err}\")\n    return None\n\n\ndef open_window(width: int, height: int) -> pygame.Surface:\n    desk_w, desk_h = pygame.display.get_desktop_sizes()[0]\n    fit = min(1.0, desk_w * 0.95 / width, desk_h * 0.88 / height)\n    return pygame.display.set_mode((round(width * fit), round(height * fit)), pygame.RESIZABLE)\n\n\ndef fit_size(window: pygame.Surface, width: int, height: int) -> tuple[int, int]:\n    w, h = window.get_size()\n    fit = min(w / width, h / height)\n    return max(160, round(width * fit)), max(284, round(height * fit))\n\n\ndef present(window: pygame.Surface, canvas: pygame.Surface, size: tuple[int, int]) -> None:\n    if canvas.get_size() != size:\n        canvas = pygame.transform.smoothscale(canvas, size)\n    w, h = window.get_size()\n    window.fill(BACKGROUND)\n    window.blit(canvas, ((w - size[0]) // 2, (h - size[1]) // 2))\n    pygame.display.flip()\n\n\ndef run_interactive(width: int, height: int) -> None:\n    window = open_window(width, height)\n    title = Path(__file__).name\n    pygame.display.set_caption(title)\n    painter = Painter(*fit_size(window, width, height))\n    export_painter: Painter | None = None\n    clock = pygame.time.Clock()\n    seconds, paused = 0.0, False\n    exporter: Exporter | None = None\n    clock.tick()\n\n    while True:\n        for event in pygame.event.get():\n            escape = event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE\n            if event.type == pygame.QUIT or (escape and exporter is None):\n                if exporter:\n                    exporter.cancel()\n                return\n            if event.type != pygame.KEYDOWN:\n                continue\n            if escape:\n                exporter.cancel()\n                exporter = None\n                pygame.display.set_caption(f\"{title} - kay\u0131t iptal edildi\")\n            elif exporter is None:\n                if event.key == pygame.K_SPACE:\n                    paused = not paused\n                elif event.key == pygame.K_r:\n                    seconds = 0.0\n                elif event.key == pygame.K_s:\n                    exporter = start_export(\"social\" if event.mod & pygame.KMOD_SHIFT else \"lossless\")\n                    if exporter is None:\n                        pygame.display.set_caption(f\"{title} - kay\u0131t ba\u015flat\u0131lamad\u0131 (terminale bak\u0131n)\")\n\n        size = fit_size(window, width, height)\n        if exporter:\n            export_painter = export_painter or Painter(width, height)\n            done = exporter.step(export_painter)\n            pygame.display.set_caption(f\"{title} - kay\u0131t {exporter.index}/{exporter.total}\")\n            if done:\n                print(f\"Kaydedildi: {exporter.path}\")\n                pygame.display.set_caption(f\"{title} - kaydedildi: {exporter.path.name}\")\n                exporter = None\n            present(window, export_painter.canvas, size)\n            clock.tick()\n            continue\n\n        dt = min(clock.tick(FPS) / 1000.0, 0.1)\n        if not paused:\n            seconds += dt\n        if painter.size != size:\n            painter = Painter(*size)\n        started = time.perf_counter()\n        canvas = painter.draw(seconds)\n        painter.scene.adapt(time.perf_counter() - started)\n        present(window, canvas, size)\n\n\ndef run_export(width: int, height: int, mode: str) -> None:\n    pygame.display.set_mode((1, 1), pygame.HIDDEN)\n    exporter = start_export(mode)\n    if exporter is None:\n        raise SystemExit(1)\n    try:\n        painter = Painter(width, height)\n        while not exporter.step(painter):\n            print(f\"\\rkare {exporter.index}/{exporter.total}\", end=\"\", flush=True)\n    except BaseException:\n        exporter.cancel()\n        raise\n    print(f\"\\nKaydedildi: {exporter.path}\")\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"D\u00f6nen lilyum buketi ve mavi kelebek\")\n    parser.add_argument(\"--scale\", type=float, default=VIDEO_SCALE, help=\"tuval \u00f6l\u00e7e\u011fi (2 = 4K)\")\n    parser.add_argument(\"--export\", choices=tuple(Exporter.MODES), help=\"tam d\u00f6ng\u00fcy\u00fc kaydet ve \u00e7\u0131k\")\n    args = parser.parse_args()\n    if not 0.2 <= args.scale <= 4.0:\n        parser.error(\"--scale 0.2 ile 4 aras\u0131nda olmal\u0131\")\n    width, height = (2 * round(v * args.scale / 2) for v in (WIDTH, HEIGHT))\n\n    os.environ.setdefault(\"SDL_WINDOWS_DPI_AWARENESS\", \"permonitorv2\")\n    pygame.init()\n    try:\n        if args.export:\n            run_export(width, height, args.export)\n        else:\n            run_interactive(width, height)\n    finally:\n        pygame.quit()\n\n\nif __name__ == \"__main__\":\n    main()\n";
-const FLOWER_RUN = "\nimport sys, types, numpy as np\nclass _Surface:\n    def __init__(self,*a,**k): self.size=(1,1)\n    def fill(self,*a,**k): pass\n    def blit(self,*a,**k): pass\nclass _Surfarray:\n    @staticmethod\n    def pixels2d(surf): return np.zeros((8,8),dtype=np.uint32)\n_pg=types.ModuleType('pygame')\n_pg.Surface=_Surface\n_pg.surfarray=_Surfarray\n_pg.BLEND_RGB_MULT=1\n_pg.BLEND_RGB_MAX=2\nsys.modules['pygame']=_pg\n_ns={'__name__':'flower_embed'}\nexec(USER_CODE,_ns)\nScene=_ns['Scene']; TAU=_ns['TAU']\nINTRO_SECONDS=_ns['INTRO_SECONDS']; LOOP_SECONDS=_ns['LOOP_SECONDS']\nscene=Scene(360,640,4,4)\nscene.detail=0.55\ndef render_frame(seconds):\n    phase=TAU*(((seconds-INTRO_SECONDS)/LOOP_SECONDS)%1.0)\n    t=seconds/INTRO_SECONDS if INTRO_SECONDS>0 else 1.0\n    color,material,angle,bloom,dots=scene.render(phase,t)\n    c=np.clip(color,0,255).astype('uint8')\n    if dots is not None:\n        fly,progress,target,tint=dots\n        intro=scene.intro\n        start=intro.start[fly]\n        p=progress[:,None]\n        ease=p*p*(3.0-2.0*p)\n        xy=start*(1.0-ease)+target*ease\n        cx=np.clip((xy[:,0]/scene.cell_w).astype(np.int32),0,c.shape[1]-1)\n        ry=np.clip((xy[:,1]/scene.cell_h).astype(np.int32),0,c.shape[0]-1)\n        peak=np.maximum(tint.max(axis=1,keepdims=True),1.0)\n        shade=np.clip(tint*np.maximum(1.0,185.0/peak)*(0.35+0.65*p),0,255)\n        c[ry,cx]=shade.astype('uint8')\n    return (c, int(c.shape[0]), int(c.shape[1]))\n";
-let flowerPy=null,flowerReady=false,flowerError=null;
-const flowerState={running:false,t0:0};
-const fcv=document.getElementById('bouquetCanvas');
-const fctx=fcv?fcv.getContext('2d'):null;
-const fOff=document.createElement('canvas');const fOffCtx=fOff.getContext('2d');
-let flowerRows=0,flowerCols=0,flowerLast=0;
-function sizeFlowerCanvas(){if(!fcv)return;fcv.width=innerWidth;fcv.height=innerHeight;}
-addEventListener('resize',sizeFlowerCanvas,{passive:true});sizeFlowerCanvas();
-
-function startShatter(){
-  const layer=document.getElementById('shatterLayer');
-  if(layer)layer.classList.add('on');
-  flowerState.running=true;flowerState.t0=performance.now();
-}
+let bouquet3D=null;
 function initShatter3D(){
-  if(shatter3D)return;
-  shatter3D={
-    start(){flowerState.running=true;flowerState.t0=performance.now();},
-    reset(){flowerState.running=false;flowerState.t0=0;}
-  };
-  (async()=>{
-    try{
-      if(!window.loadPyodide){
-        await new Promise((res,rej)=>{
-          const s=document.createElement('script');
-          s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
-          s.onload=res;s.onerror=rej;document.head.appendChild(s);
-        });
-      }
-      const py=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'});
-      try{await py.loadPackage('numpy');}catch(e){}
-      py.globals.set('USER_CODE',FLOWER_PY);
-      await py.runPythonAsync(FLOWER_RUN);
-      flowerPy=py;flowerReady=true;flowerError=null;window.__flowerPy=py;
-    }catch(e){flowerError=String(e&&e.stack||e);console.error('flower engine skipped:',e);}
-  })();
+  if(bouquet3D)return;
+  const canvas=document.getElementById('bouquetCanvas');
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8));
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.12;
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);
+  camera.position.set(0,1.3,12.8);camera.lookAt(0,.9,0);
+
+  scene.add(new THREE.HemisphereLight(0xffe8f2,0x163325,1.9));
+  const key=new THREE.DirectionalLight(0xffd5e6,2.6);key.position.set(-4,8,7);scene.add(key);
+  const rim=new THREE.PointLight(0x83bfff,26,18);rim.position.set(4,4,-4);scene.add(rim);
+  const warm=new THREE.PointLight(0xff8eb9,16,15);warm.position.set(-4,2,4);scene.add(warm);
+
+  const bouquet=new THREE.Group();scene.add(bouquet);const flowerParts=[];
+  const mat=(color,roughness=.48,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness,side:THREE.DoubleSide});
+  const leafMat=mat(0x28583a,.43),leafHi=mat(0x78a36a,.38),stemMat=mat(0x315b3d,.55),white=mat(0xfff5f5,.3),pink=mat(0xf28caf,.34),deep=mat(0xc84979,.38),cream=mat(0xfff0cf,.38),gold=mat(0xd6a65c,.25,.55),paper1=mat(0xf1c6d2,.48),paper2=mat(0xffe9df,.58),ribbonMat=mat(0xe99bb8,.24),babyWhite=mat(0xfffbf4,.35);
+  function mesh(geo,material,parent=bouquet){const m=new THREE.Mesh(geo,material);parent.add(m);return m}
+  function tube(points,r,material,parent=bouquet){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));return mesh(new THREE.TubeGeometry(curve,40,r,8,false),material,parent)}
+  function makeLeaf(start,dir,len,width,material=leafMat){const g=new THREE.BufferGeometry(),v=[],idx=[],n=24,m=10;const d=new THREE.Vector3(...dir).normalize(),side=new THREE.Vector3().crossVectors(d,new THREE.Vector3(0,0,1)).normalize();if(side.length()<.1)side.set(1,0,0);for(let i=0;i<=n;i++){let t=i/n;for(let j=0;j<=m;j++){let u=j/m*2-1;let w=width*Math.pow(Math.sin(Math.PI*t),.8);let p=new THREE.Vector3(...start).addScaledVector(d,len*t).addScaledVector(side,u*w);p.y+=.15*Math.sin(Math.PI*t)+.08*(1-u*u)*Math.sin(Math.PI*t);v.push(p.x,p.y,p.z)}}for(let i=0;i<n;i++)for(let j=0;j<m;j++){let a=i*(m+1)+j,b=a+m+1;idx.push(a,b,a+1,b,b+1,a+1)}g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();return mesh(g,material)}
+
+  // hoa lily: 6 cánh uốn cong với gân giữa
+  function lilyPetalGeometry(){const g=new THREE.BufferGeometry(),v=[],idx=[],n=26,m=14;for(let i=0;i<=n;i++){let t=i/n;for(let j=0;j<=m;j++){let u=j/m*2-1;let w=.035+.38*Math.pow(Math.sin(Math.PI*t),.82)*(1-.18*t);let x=u*w;let z=1.05*t;let y=.12*Math.sin(Math.PI*t)+.12*u*u*Math.sin(Math.PI*t)-.06*Math.pow(Math.abs(u),2);v.push(x,y,z)}}for(let i=0;i<n;i++)for(let j=0;j<m;j++){let a=i*(m+1)+j,b=a+m+1;idx.push(a,a+1,b,b,a+1,b+1)}g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();return g}
+  const lilyGeo=lilyPetalGeometry();
+  function createLily(pos,scale,tilt=0){const root=new THREE.Group();root.position.set(...pos);root.scale.setScalar(scale);root.rotation.x=tilt;bouquet.add(root);for(let k=0;k<6;k++){const pet=mesh(lilyGeo,k%2?white:pink,root);pet.rotation.y=k*Math.PI/3;pet.rotation.x=-.16+(k%2)*.1;pet.material=pet.material.clone();pet.material.color.set(k%2?0xfff3f6:0xf6a0bd);flowerParts.push({obj:pet,delay:.7+k*.045});const vein=tube([[0,.025,0],[0,.12,.3],[0,.18,.68],[0,.12,1.0]],.009,k%2?white:deep,root);vein.rotation.y=k*Math.PI/3;}
+  const center=mesh(new THREE.SphereGeometry(.16,20,14),mat(0x9c9b4d,.5),root);center.scale.set(.8,.55,.8);for(let k=0;k<6;k++){let a=k*Math.PI/3;const p0=[Math.cos(a)*.05,.04,Math.sin(a)*.05],p1=[Math.cos(a)*.24,.48,Math.sin(a)*.24];tube([p0,[Math.cos(a)*.12,.2,Math.sin(a)*.12],p1],.018,mat(0xe6dca2,.32),root);const an=mesh(new THREE.SphereGeometry(.055,12,10),mat(0x9d482f,.5),root);an.position.set(...p1);an.scale.set(1,.7,1)}return root}
+
+  // hoa hồng layered rosettes
+  function rosePetalGeo(){
+   const g=new THREE.BufferGeometry(),v=[],ix=[],n=22,m=14;
+   for(let i=0;i<=n;i++){const t=i/n;for(let j=0;j<=m;j++){
+    const u=j/m*2-1,width=(.10+.36*Math.sin(Math.PI*t*.72))*(1-.12*t);
+    const x=u*width,y=.68*t,z=.19*Math.sin(Math.PI*t)+.12*u*u*t+.045*Math.sin(t*Math.PI*2);
+    v.push(x,y,z);
+   }}
+   for(let i=0;i<n;i++)for(let j=0;j<m;j++){const q=i*(m+1)+j,r=q+m+1;ix.push(q,q+1,r,r,q+1,r+1)}
+   g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();return g
+  }
+  const roseGeo=rosePetalGeo();
+  function createRose(pos,s,creamRose=false){
+   const root=new THREE.Group();root.position.set(...pos);root.scale.setScalar(s);bouquet.add(root);
+   const palette=creamRose?[cream,mat(0xffe2d5,.38),mat(0xfff8e9,.32)]:[pink,mat(0xe96f9c,.36),mat(0xffb4c9,.34)];
+   for(let layer=0;layer<5;layer++){
+    const count=layer===0?5:(layer===1?7:9),rad=.025+layer*.105;
+    for(let k=0;k<count;k++){
+     const angle=k/count*Math.PI*2+layer*.43;
+     const pet=mesh(roseGeo,palette[(k+layer)%palette.length],root);
+     pet.rotation.y=angle;pet.rotation.x=-.20+layer*.11;
+     pet.position.set(Math.cos(angle)*rad,layer*.012,Math.sin(angle)*rad);
+     const sc=layer===0?.58:(1-layer*.105);pet.scale.set(sc,sc,sc);
+     pet.rotation.z=(Math.random()-.5)*.12;
+     flowerParts.push({obj:pet,delay:.70+layer*.035});
+    }
+   }
+   const heart=mesh(new THREE.SphereGeometry(.09,16,12),creamRose?mat(0xffd9c8,.4):deep,root);
+   heart.position.y=.025;heart.scale.set(.9,.55,.9);
+   return root
+  }
+
+  // vòm lá phía sau
+  for(let i=0;i<38;i++){let a=i*2.399,y=-.1+(i%7)*.15,r=.55+(i%5)*.12;let start=[Math.cos(a)*.28,-1.1,Math.sin(a)*.25];let dir=[Math.cos(a)*.45,.75+(i%4)*.08,Math.sin(a)*.45];makeLeaf(start,dir,1.55+(i%4)*.20,.19+(i%3)*.025,i%4===0?leafHi:leafMat);tube([start,[start[0]*1.3,-.4,start[2]*1.3],[Math.cos(a)*r,y,Math.sin(a)*r]],.018,stemMat)}
+  // cụm hồng tròn đầy
+  const roses=[
+  [-1.72,1.55,.68],[-1.38,1.28,.95],[-1.02,1.48,1.08],[-.64,1.30,1.18],[-.22,1.42,1.25],[.22,1.38,1.24],[.66,1.32,1.16],[1.05,1.48,1.02],[1.42,1.38,.82],[1.72,1.58,.55],
+  [-1.48,2.00,-.35],[-1.04,2.18,-.50],[-.55,2.28,-.58],[0,2.32,-.66],[.55,2.25,-.58],[1.05,2.16,-.48],[1.48,2.02,-.32],
+  [-1.72,.98,.18],[-1.20,.92,.72],[-.66,.88,.98],[-.10,.92,1.12],[.48,.90,1.02],[1.02,.96,.78],[1.60,1.04,.25],
+  [-.88,1.82,.94],[.82,1.84,.92]
+  ];roses.forEach((p,i)=>createRose(p,.49+(i%4)*.035,i%6===0));
+  // baby's-breath + filler xanh nhạt
+  const fillerGroup=new THREE.Group();bouquet.add(fillerGroup);
+  for(let c=0;c<34;c++){const x=(Math.random()-.5)*3.45,y=.95+Math.random()*1.55,z=.45+Math.random()*.5;const branch=new THREE.Vector3(x,y-.45,z);for(let k=0;k<4;k++){const a=k*Math.PI*2/4+Math.random()*.35;const end=new THREE.Vector3(x+Math.cos(a)*(.16+Math.random()*.1),y+.12+Math.random()*.18,z+Math.sin(a)*.13);tube([[branch.x,branch.y,branch.z],[x+Math.cos(a)*.08,y-.05,z+Math.sin(a)*.07],[end.x,end.y,end.z]],.008,leafHi,fillerGroup);const bloom=mesh(new THREE.SphereGeometry(.045+Math.random()*.018,10,8),babyWhite,fillerGroup);bloom.position.copy(end);bloom.scale.set(1,.72,1)}}
+  for(let c=0;c<22;c++){const x=(Math.random()-.5)*3.25,y=1.0+Math.random()*1.35,z=.9+Math.random()*.42;const center=new THREE.Vector3(x,y,z);for(let k=0;k<5;k++){const a=k*Math.PI*2/5;const pet=mesh(new THREE.SphereGeometry(.052,10,8),babyWhite,fillerGroup);pet.position.set(x+Math.cos(a)*.075,y+Math.sin(a)*.075,z);pet.scale.set(1,.72,.55)}const dot=mesh(new THREE.SphereGeometry(.027,8,8),gold,fillerGroup);dot.position.copy(center)}
+
+  // giấy gói hoa: hai lớp vỏ chéo cánh
+  function fullWrapShell(radiusTop,radiusBottom,yBottom,material,phase,layer){
+   const g=new THREE.BufferGeometry(),v=[],ix=[],around=112,rows=32;
+   for(let j=0;j<=rows;j++){const t=j/rows;for(let i=0;i<=around;i++){
+    const a=i/around*Math.PI*2;
+    const back=Math.max(0,-Math.sin(a));
+    const side=Math.abs(Math.cos(a));
+    const lip=.48+1.95*Math.pow(back,.9)+.78*Math.pow(side,2.2);
+    const y=yBottom+(lip-yBottom)*t;
+    const base=radiusBottom+(radiusTop-radiusBottom)*t;
+    const pleat=1+.035*Math.cos(a*10+phase)+.018*Math.cos(a*19-phase);
+    const r=base*pleat+layer*.035;
+    const ripple=.045*Math.sin(a*10+phase)*t;
+    v.push(Math.cos(a)*r,y+ripple,Math.sin(a)*r);
+   }}
+   for(let j=0;j<rows;j++)for(let i=0;i<around;i++){const q=j*(around+1)+i,r=q+around+1;ix.push(q,q+1,r,q+1,r+1,r)}
+   g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();
+   const m=mesh(g,material);m.material=material.clone();m.material.side=THREE.DoubleSide;
+  }
+  fullWrapShell(2.26,.43,-2.46,paper1,.35,0);
+  fullWrapShell(2.12,.40,-2.43,paper2,1.1,1);
+  function tallPaperWing(angle,width,height,material,phase){
+   const g=new THREE.BufferGeometry(),v=[],ix=[],rows=30,cols=22;
+   for(let j=0;j<=rows;j++){const t=j/rows;for(let i=0;i<=cols;i++){
+    const u=i/cols*2-1,a=angle+u*width*.5;
+    const topY=height-.30*Math.abs(u)+.10*Math.cos(u*Math.PI);
+    const y=-2.38+(topY+2.38)*t;
+    const r=.48+(2.42-.48)*t+.10*Math.cos(u*Math.PI*2+phase)*t;
+    const fold=1+.045*Math.cos(u*9+phase)+.018*Math.cos(u*17);
+    v.push(Math.cos(a)*r*fold,y,Math.sin(a)*r*fold);
+   }}
+   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const q=j*(cols+1)+i,r=q+cols+1;ix.push(q,q+1,r,q+1,r+1,r)}
+   g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();
+   const wing=mesh(g,material);wing.material=material.clone();wing.material.side=THREE.DoubleSide;
+  }
+  tallPaperWing(0,.98,2.72,paper1,.3);
+  tallPaperWing(Math.PI,.98,2.85,paper1,1.1);
+  tallPaperWing(Math.PI*1.5,1.65,2.42,paper2,2.1);
+  tallPaperWing(.42,.72,2.35,paper2,2.8);
+  tallPaperWing(Math.PI-.42,.72,2.35,paper2,3.4);
+  // viền vàng kim tuyến
+  for(const side of [-1,1]){tube([[side*.42,-2.3,.08],[side*1.05,-.8,.12],[side*1.75,1.1,.05],[side*2.15,2.55,-.02]],.018,gold)}
+  // cuống dưới giấy
+  for(let i=0;i<9;i++){let x=(i-4)*.12;tube([[x*.4,-1.1,.1],[x*.7,-2.1,.08],[x,-3.15,.12]],.025,stemMat)}
+  // nơ satin
+  const band=mesh(new THREE.TorusGeometry(.53,.075,16,80),ribbonMat);band.position.set(0,-2.03,.05);band.rotation.x=Math.PI/2;
+  function ribbonLoop(sign){const pts=[[0,0,0],[sign*.42,.38,.12],[sign*.85,.42,.18],[sign*.72,.08,.28],[sign*.28,-.06,.2],[0,0,0]];tube(pts,.095,ribbonMat);const tail=tube([[0,0,0],[sign*.18,-.42,.18],[sign*.32,-.95,.24],[sign*.5,-1.35,.28]],.085,ribbonMat);return tail}
+  ribbonLoop(-1);ribbonLoop(1);
+  const knot=mesh(new THREE.SphereGeometry(.16,18,14),ribbonMat);knot.position.set(0,-2.02,.5);knot.scale.set(1.2,.75,.7);
+
+  // bướm cánh xanh bay lượn
+  const butterfly=new THREE.Group();scene.add(butterfly);
+  const wingMat=new THREE.MeshPhysicalMaterial({color:0x238ee8,metalness:.2,roughness:.25,side:THREE.DoubleSide,clearcoat:1,clearcoatRoughness:.18});
+  function wingShape(){const s=new THREE.Shape();s.moveTo(0,0);s.bezierCurveTo(.12,.48,.52,.82,.88,.62);s.bezierCurveTo(.98,.22,.52,.02,0,0);return new THREE.ShapeGeometry(s,24)}
+  const wg=wingShape();
+  for(const sign of [-1,1]){const w=mesh(wg,wingMat,butterfly);w.scale.set(sign*.78,.72,1);w.position.set(0,0,0);w.rotation.y=sign*.15;}
+  const bBody=mesh(new THREE.CylinderGeometry(.045,.045,.42,8),mat(0x44352e,.6),butterfly);bBody.rotation.x=Math.PI/2;bBody.position.z=.05;
+  const bTail=mesh(new THREE.SphereGeometry(.045,8,6),mat(0x44352e,.6),butterfly);bTail.position.z=.26;
+  butterfly.scale.setScalar(.62);
+  const butterflies=[butterfly];
+  for(let i=1;i<3;i++){const b=butterfly.clone(true);b.scale.setScalar(i===1?.39:.32);scene.add(b);butterflies.push(b)}
+
+  // bụi sáng 1900 hạt bay vào tạo hình bó
+  const dustN=1900,dpositions=new Float32Array(dustN*3),dtargets=new Float32Array(dustN*3),dspeeds=new Float32Array(dustN);
+  for(let i=0;i<dustN;i++){let a=Math.random()*Math.PI*2,r=.2+Math.random()*2.4;dtargets[i*3]=Math.cos(a)*r;dtargets[i*3+1]=-2.8+Math.random()*6.2;dtargets[i*3+2]=Math.sin(a)*r;dpositions[i*3]=(Math.random()-.5)*13;dpositions[i*3+1]=-4+Math.random()*9;dpositions[i*3+2]=(Math.random()-.5)*8;dspeeds[i]=.35+Math.random()*.8}
+  const dustGeo=new THREE.BufferGeometry();dustGeo.setAttribute('position',new THREE.BufferAttribute(dpositions,3));
+  const dustMat=new THREE.PointsMaterial({color:0xffd8e8,size:.027,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+  const dust=new THREE.Points(dustGeo,dustMat);scene.add(dust);
+
+  // sao nền ấm nhấp nháy
+  const starCount=260,starPositions=new Float32Array(starCount*3),starPhases=new Float32Array(starCount);
+  for(let i=0;i<starCount;i++){const a=Math.random()*Math.PI*2,r=3.0+Math.random()*5.8;starPositions[i*3]=Math.cos(a)*r;starPositions[i*3+1]=Math.random()*7.4-1.8;starPositions[i*3+2]=-2.8-Math.random()*4.5;starPhases[i]=Math.random()*Math.PI*2}
+  const starGeo=new THREE.BufferGeometry();starGeo.setAttribute('position',new THREE.BufferAttribute(starPositions,3));
+  const starMat=new THREE.PointsMaterial({color:0xffe8bd,size:.045,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true});
+  const stars=new THREE.Points(starGeo,starMat);scene.add(stars);
+
+  // lấp lánh 4 cánh kim cương
+  const glints=[];const glintMat=new THREE.MeshBasicMaterial({color:0xffe6bd,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false});
+  for(let i=0;i<24;i++){const g=new THREE.Group();const v=mesh(new THREE.OctahedronGeometry(.055+Math.random()*.045,0),glintMat,g);v.scale.set(.48,2.8,.48);const h=mesh(new THREE.OctahedronGeometry(.055+Math.random()*.045,0),glintMat,g);h.scale.set(2.8,.48,.48);g.position.set((Math.random()-.5)*8,Math.random()*6-1.2,-2.4-Math.random()*3);scene.add(g);glints.push({obj:g,phase:Math.random()*6.28,speed:.8+Math.random()*1.4})}
+
+  // ==== Nâng cấp thêm 3D: tim hồng bay lên, chuỗi đèn vàng, quầng sáng, sàn sáng ====
+  const heartShape=new THREE.Shape();
+  heartShape.moveTo(0,.24);
+  heartShape.bezierCurveTo(0,.06,-.32,.04,-.32,-.16);
+  heartShape.bezierCurveTo(-.32,-.40,0,-.52,0,-.72);
+  heartShape.bezierCurveTo(0,-.52,.32,-.40,.32,-.16);
+  heartShape.bezierCurveTo(.32,.04,0,.06,0,.24);
+  const heartGeo=new THREE.ExtrudeGeometry(heartShape,{depth:.12,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:2});
+  heartGeo.center();
+  const heartMat=new THREE.MeshStandardMaterial({color:0xff9fc4,emissive:0xd85a8c,emissiveIntensity:.55,roughness:.5,transparent:true,opacity:.92});
+  const hearts=[];
+  for(let i=0;i<9;i++){
+    const h=new THREE.Mesh(heartGeo,heartMat);
+    h.userData={r:1.7+Math.random()*1.7,a:Math.random()*6.28,sp:.25+Math.random()*.35,vy:.22+Math.random()*.25,phase:Math.random()*6.28};
+    h.scale.setScalar(.15+Math.random()*.13);
+    scene.add(h);hearts.push(h);
+  }
+  // chuỗi đèn vòng trên đầu bó hoa
+  const beadGroup=new THREE.Group();beadGroup.position.set(0,3.05,0);scene.add(beadGroup);
+  const beadMat=new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:.88});
+  for(let i=0;i<26;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.045,8,6),beadMat);const a=i/26*Math.PI*2;b.position.set(Math.cos(a)*2.35,Math.sin(i*1.7)*.09,Math.sin(a)*2.35*.62);beadGroup.add(b)}
+  // quầng sáng sau bó
+  const haloTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,4,64,64,64);g.addColorStop(0,'rgba(255,214,190,.55)');g.addColorStop(.5,'rgba(240,150,190,.18)');g.addColorStop(1,'rgba(240,150,190,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,transparent:true,opacity:.34,blending:THREE.AdditiveBlending,depthWrite:false}));
+  halo.position.set(0,1.0,-1.6);halo.scale.set(11,8.5,1);scene.add(halo);
+  const glowTex=(()=>{const c=document.createElement('canvas');c.width=128;c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(64,32,4,64,32,60);g.addColorStop(0,'rgba(255,225,190,.4)');g.addColorStop(1,'rgba(255,225,190,0)');x.fillStyle=g;x.fillRect(0,0,128,64);return new THREE.CanvasTexture(c);})();
+  const floorGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:.3,blending:THREE.AdditiveBlending,depthWrite:false}));
+  floorGlow.position.set(0,-2.6,.2);floorGlow.scale.set(8,2.2,1);scene.add(floorGlow);
+
+  const introObjects=[...bouquet.children];
+  introObjects.forEach(o=>{o.userData.baseScale=o.scale.clone();o.scale.multiplyScalar(.001)});
+
+  let running=false,elapsed=0;const clock=new THREE.Clock();
+  function reset(){
+    elapsed=0;
+    introObjects.forEach(o=>o.scale.copy(o.userData.baseScale).multiplyScalar(.001));
+    flowerParts.forEach(f=>{f.obj.scale.y=.001});
+    dustMat.opacity=0;
+  }
+  function start(){running=true;elapsed=0;clock.getDelta();}
+  let targetX=0,targetY=0;
+  addEventListener('pointermove',e=>{targetX=(e.clientX/innerWidth-.5)*.55;targetY=(e.clientY/innerHeight-.5)*.22},{passive:true});
+  addEventListener('touchmove',e=>{if(e.touches[0]){targetX=(e.touches[0].clientX/innerWidth-.5)*.45;targetY=(e.touches[0].clientY/innerHeight-.5)*.18}},{passive:true});
+  function frame(){
+    requestAnimationFrame(frame);
+    if(!document.getElementById('birthday').classList.contains('active')||!running)return;
+    const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;const t=elapsed;
+    const intro=Math.min(1,elapsed/4);
+    bouquet.rotation.y=Math.sin(t*.18)*.13;
+    bouquet.rotation.x=Math.sin(t*.22)*.025;
+    bouquet.position.y=-.12+Math.sin(t*.8)*.045;
+    camera.position.x+=(targetX-camera.position.x*.035)*.035;
+    camera.position.y+=(1.3+targetY-camera.position.y)*.025;
+    camera.lookAt(0,.9,0);
+    introObjects.forEach((o,i)=>{const d=o.userData.baseScale||new THREE.Vector3(1,1,1);const delay=(i%13)*.025;let p=THREE.MathUtils.clamp((elapsed-delay)/3.6,0,1);let k=1-Math.pow(1-p,3);o.scale.set(d.x*k,d.y*k,d.z*k)});
+    flowerParts.forEach(f=>{const p=THREE.MathUtils.clamp((elapsed-f.delay)/1.5,0,1);f.obj.scale.y=Math.max(.001,p)});
+    butterflies.forEach((b,i)=>{const ph=i*2.15,rad=i===0?2.15:(i===1?2.75:1.75);b.position.set(rad*Math.sin(t*(.48+i*.09)+ph),2.25+(i-1)*.72+.42*Math.sin(t*(1.05+i*.13)+ph),.65*Math.cos(t*(.48+i*.09)+ph));b.rotation.y=-.4+Math.sin(t*.55+ph)*.7;b.rotation.z=.12*Math.sin(t*.9+ph);b.children.forEach((w,j)=>{if(j<2)w.rotation.y=(j===0?1:-1)*(.18+.58*Math.abs(Math.sin(t*(16+i*2)+ph)))})});
+    starMat.opacity=.55+.28*(.5+.5*Math.sin(t*1.7));
+    glints.forEach(g=>{const tw=.25+.75*(.5+.5*Math.sin(t*g.speed+g.phase));g.obj.scale.setScalar(tw);g.obj.rotation.z=t*.18});
+    const arr=dustGeo.attributes.position.array;
+    for(let i=0;i<dustN;i++){let p=Math.min(1,Math.max(0,(elapsed*dspeeds[i]-.2)/3.8));let e=p*p*(3-2*p);arr[i*3]+=(dtargets[i*3]-arr[i*3])*.012*e;arr[i*3+1]+=(dtargets[i*3+1]-arr[i*3+1])*.012*e;arr[i*3+2]+=(dtargets[i*3+2]-arr[i*3+2])*.012*e;arr[i*3+1]+=Math.sin(elapsed*1.4+i)*.0008}
+    dustGeo.attributes.position.needsUpdate=true;
+    dustMat.opacity=Math.max(0,.8*(1-intro*.82));
+    hearts.forEach(h=>{const u=h.userData;u.a+=dt*u.sp*.4;h.position.set(Math.cos(u.a)*u.r,.3+((elapsed*u.vy+u.phase)%3.4),Math.sin(u.a)*u.r*.55+.2);h.rotation.y=elapsed*.6+u.phase;h.rotation.z=Math.sin(elapsed+u.phase)*.2});
+    beadGroup.rotation.y=elapsed*.18;beadGroup.position.y=3.05+Math.sin(elapsed*.8)*.06;
+    halo.material.opacity=.30+.1*Math.sin(elapsed*.9);
+    renderer.render(scene,camera);
+  }
+  function resize(){camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth/innerHeight<.8?46:34;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8))}
+  addEventListener('resize',resize,{passive:true});resize();
+  reset();
+  requestAnimationFrame(frame);
+  bouquet3D={start,reset,renderer};shatter3D=bouquet3D;
 }
-async function flowerFrame(now){
-  requestAnimationFrame(flowerFrame);
-  if(!document.getElementById('birthday').classList.contains('active'))return;
-  if(!flowerState.running||!flowerReady||!flowerPy)return;
-  if(now-flowerLast<120)return;flowerLast=now;
-  const seconds=(now-flowerState.t0)/1000;
-  try{
-    const renderFrame=flowerPy.globals.get('render_frame');
-    const out=renderFrame(seconds);
-    const arrProxy=out.get(0);
-    const bytesProxy=arrProxy.tobytes();
-    const rgb=new Uint8Array(bytesProxy);
-    const rows=Number(out.get(1)),cols=Number(out.get(2));
-    bytesProxy.destroy();arrProxy.destroy();out.destroy();
-    if(cols!==flowerCols||rows!==flowerRows){flowerCols=cols;flowerRows=rows;fOff.width=cols;fOff.height=rows;}
-    const rgba=new Uint8ClampedArray(cols*rows*4);
-    for(let i=0,j=0;i<rgb.length;i+=3,j+=4){rgba[j]=rgb[i];rgba[j+1]=rgb[i+1];rgba[j+2]=rgb[i+2];rgba[j+3]=255;}
-    fOffCtx.putImageData(new ImageData(rgba,cols,rows),0,0);
-    fctx.imageSmoothingEnabled=false;
-    fctx.clearRect(0,0,fcv.width,fcv.height);
-    const fit=Math.min(fcv.width/cols,fcv.height/rows);
-    const dw=cols*fit,dh=rows*fit;
-    fctx.drawImage(fOff,(fcv.width-dw)/2,(fcv.height-dh)/2,dw,dh);
-    flowerError=null;
-  }catch(e){flowerError=String(e&&e.stack||e);}
+function startShatter(){
+  const layer=document.getElementById('shatterLayer');if(layer)layer.classList.add('on');
+  try{if(!bouquet3D)initShatter3D();}catch(e){console.warn('bouquet 3D skipped:',e);}
+  if(bouquet3D)bouquet3D.start();
 }
-requestAnimationFrame(flowerFrame);
 
 
 function loadThree(){if(window.THREE){initDongSon3D();return;}const script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';script.onload=initDongSon3D;script.onerror=()=>{document.getElementById('drumCanvas').style.display='none';document.getElementById('drumFallback').style.display='block';};document.head.appendChild(script);}
