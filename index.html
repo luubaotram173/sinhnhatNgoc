@@ -1348,14 +1348,14 @@ body{background:#04160f}
   </div>
   <button class="gold-button final-replay" id="replay">↺ XEM LẠI MÓN QUÀ</button>
 </section>
-<!-- Nhạc nền: đặt ./audio/photograph.mp3 (hoặc nhac.mp3) cùng thư mục với file HTML; nhạc bắt đầu khi đĩa nhạc xoay ở cảnh sau mở màn (sau đếm ngược 5→1 và sau khi hoa nở xong) -->
+<!-- Nhạc nền: đặt ./audio/photograph.mp3 (hoặc nhac.mp3) cùng thư mục với file HTML; nhạc TỰ bật khi đĩa nhạc xoay ở cảnh sau mở màn (sau đếm ngược 5→1 và sau khi hoa nở), không cần bấm nút -->
 <audio id="bgmMain" src="./audio/photograph.mp3" preload="auto" loop></audio>
 <script>
 'use strict';
 const photoFiles=['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg','8.JPG','9.JPG','10.JPG','11.JPG','12.JPG','13.jpg','14.JPG','15.jpg','16.JPG'];
 /* ============================================================
    NHẠC NỀN: dùng cố định thư mục ./audio/ cạnh file HTML.
-   Chỉ cần đặt file tên đúng: nhac.mp3 vào thư mục audio/; nhạc bắt đầu khi đĩa nhạc xoay, sau đếm ngược và sau khi hoa nở.
+   Chỉ cần đặt file tên đúng: nhac.mp3 vào thư mục audio/; nhạc tự bật khi đĩa nhạc xoay (sau đếm ngược và sau khi hoa nở), chạy lặp liên tục.
 
    ẢNH: nếu muốn lấy ảnh từ GitHub, dán URL thư mục (repo Public, có dấu / cuối)
    vào PHOTO_BASE; để trống '' thì lấy ảnh trong ./anh_Ngoc/ cạnh file HTML.
@@ -1405,23 +1405,37 @@ if(bgm){bgm.loop=true;}
 const bgmVol={opening:.1,intro:.5,piano:.16,wishes:.32,garland:.34,memory:.3,finale:.26,birthday:.22};
 // Dò vài vị trí/tên thư mục thường gặp nếu file nhạc chưa đặt đúng chỗ
 const bgmSrcs=['./audio/photograph.mp3','./audio/Photograph.mp3','./audio/PHOTOGRAPH.MP3','./audio/nhac.mp3','./audio/thanh-xuan-da-lad.mp3','./Audio/thanh-xuan-da-lad.mp3','./thanh-xuan-da-lad.mp3'];
-let bgmTry=0,bgmMissing=false,bgmStarted=false,bgmRamp=null,bgmAllowed=false;
+let bgmTry=0,bgmMissing=false,bgmStarted=false,bgmRamp=null,bgmAllowed=false,bgmUnlocked=false,currentBgmVol=.5;
 function bgmToast(show,msg){let t=document.getElementById('bgmStatus');if(!t){t=document.createElement('div');t.id='bgmStatus';t.className='bgm-status';document.body.appendChild(t);}t.textContent=msg||'';t.classList.toggle('show',!!show);}
 // Phát nhạc ĐÚNG MỘT LẦN rồi giữ nguyên vòng lặp: không gọi load()/pause() khi đổi cảnh để nhạc không bị đứt, lặp lại từ đầu.
-// Cổng bgmAllowed: nhạc CHỈ bật khi đĩa nhạc xoay ở cảnh sau mở màn (sau đếm ngược 5→1 và sau khi hoa nở).
+// Trình duyệt chặn autoplay có tiếng: thao tác CHẠM ĐẦU TIÊN mở khóa thẻ nhạc ở chế độ MUTED (im lặng);
+// tới khi đĩa nhạc xoay (sau đếm ngược + hoa nở) mới gỡ mute và ramp âm lượng — nhạc tự chạy, không cần bấm nút.
+function unlockBgm(){
+  if(!bgm||bgmMissing||bgmUnlocked)return;
+  bgmUnlocked=true;
+  try{
+    bgm.muted=true;bgm.volume=0.0001;
+    const p=bgm.play();
+    if(p&&p.then)p.then(()=>{bgmStarted=true;}).catch(()=>{bgmUnlocked=false;try{bgm.pause();}catch(e){}});
+  }catch(e){bgmUnlocked=false;}
+}
 function ensureBgm(){
   if(!bgm||bgmMissing)return;
   if(bgmAllowed!==true)return;
+  bgm.muted=false;
   if(bgmStarted&&!bgm.paused)return;
-  bgmStarted=true;
-  try{const p=bgm.play();if(p&&p.catch)p.catch(()=>{bgmStarted=false;});}catch(e){bgmStarted=false;}
+  try{
+    const p=bgm.play();
+    if(p&&p.then)p.then(()=>{bgmStarted=true;bgmSet(currentBgmVol,900);}).catch(()=>{bgmStarted=false;});
+  }catch(e){bgmStarted=false;}
 }
 function bgmNextSource(){bgmTry++;if(bgmTry<bgmSrcs.length){bgm.src=bgmSrcs[bgmTry];bgm.load();ensureBgm();}else{bgmMissing=true;if(location.protocol==='file:'){bgmToast(true,'Chưa tìm thấy nhạc nền: hãy đặt photograph.mp3 (hoặc nhac.mp3) trong thư mục audio/ cùng chỗ file HTML, rồi tải lại trang.');}}}
 if(bgm){bgm.addEventListener('error',bgmNextSource);bgm.addEventListener('loadeddata',()=>{bgmMissing=false;bgmToast(false);ensureBgm();});}
 function bgmSet(v,ms=900){
   if(!bgm)return;
+  if(typeof v==='number')currentBgmVol=v;
   ensureBgm();
-  const target=Math.max(v,.06); // sàn âm lượng nhỏ: nhạc không bao giờ bị tắt hẳn giữa chừng
+  const target=Math.max(currentBgmVol,.06); // sàn âm lượng nhỏ: nhạc không bao giờ bị tắt hẳn giữa chừng
   if(bgmRamp)clearInterval(bgmRamp);
   const from=bgm.volume||0,steps=Math.max(1,Math.round(ms/110));let i=0;
   bgmRamp=setInterval(()=>{i++;bgm.volume=+(from+(target-from)*i/steps).toFixed(3);if(i>=steps){clearInterval(bgmRamp);bgmRamp=null;}},110);
@@ -1434,7 +1448,7 @@ function showScene(id){
   const v=bgmVol[id];if(typeof v==='number')bgmSet(v,900);
 }
 // Nút nhỏ phát lại nhạc nền bất cứ lúc nào
-(function(){const b=document.createElement('button');b.className='bgm-replay';b.title='Phát lại nhạc nền';b.textContent='♪';b.addEventListener('click',()=>{bgmAllowed=true;ensureBgm();bgmSet(.45,600);});document.body.appendChild(b);})();
+(function(){const b=document.createElement('button');b.className='bgm-replay';b.title='Phát lại nhạc nền';b.textContent='♪';b.addEventListener('click',()=>{unlockBgm();bgmAllowed=true;ensureBgm();bgmSet(.45,600);});document.body.appendChild(b);})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ensureBgm();});
 // Tim + cánh hoa nhỏ bay lên đều đặn trên mọi cảnh: sợi cảm xúc chung xuyên suốt món quà.
 (function(){
@@ -1498,6 +1512,7 @@ document.getElementById('opening').addEventListener('pointerdown',startOpeningOn
 function startOpeningOnce(){
   if(openedOnce)return;openedOnce=true;
   initAudio();
+  unlockBgm();           // chạm đầu tiên mở khóa thẻ nhạc (im lặng); tiếng sẽ bật khi đĩa xoay
   const hint=document.getElementById('openHint');if(hint)hint.classList.add('gone');
   runOpeningCinematic();
 }
@@ -1894,7 +1909,7 @@ document.getElementById('replay').addEventListener('click',()=>{
   document.querySelectorAll('.hang-item').forEach(x=>x.classList.remove('lit','spotlit'));
   document.querySelectorAll('.hang-item').forEach(x=>x.classList.add('waiting'));
   document.getElementById('garlandWall').classList.remove('all-lit');document.getElementById('photoFocus').classList.remove('show');
-  document.getElementById('birthdayReveal').classList.remove('show');document.getElementById('finaleSparkles').classList.remove('burst');openedOnce=true;openFinished=true;bgmAllowed=true;showScene('intro');resetPiano();resetWishes();introAutoTimer=later(enterPiano,5600);
+  document.getElementById('birthdayReveal').classList.remove('show');document.getElementById('finaleSparkles').classList.remove('burst');openedOnce=true;openFinished=true;unlockBgm();bgmAllowed=true;showScene('intro');resetPiano();resetWishes();introAutoTimer=later(enterPiano,5600);
 });
 buildGarland();
 // Memory-photo cake: all 16 photos baked onto three frosting tiers.
