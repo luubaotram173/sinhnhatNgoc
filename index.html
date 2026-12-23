@@ -900,6 +900,8 @@
 .bgm-status.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
 .bgm-replay{position:fixed;right:18px;bottom:18px;z-index:9998;width:46px;height:46px;border-radius:50%;border:1px solid rgba(233,206,140,.55);background:rgba(38,24,14,.72);color:#f2d48f;font-size:19px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .bgm-replay:hover{background:rgba(74,48,24,.88)}
+body.audio-needs-tap .bgm-replay{animation:bgmPulse 1.3s ease-in-out infinite;border-color:#ffd97a}
+@keyframes bgmPulse{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.35);transform:scale(1)}50%{box-shadow:0 0 0 8px rgba(255,217,122,.25),0 10px 26px rgba(0,0,0,.45);transform:scale(1.12)}}
 .bgm-picker{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(18px);width:min(92vw,430px);padding:14px 16px;border-radius:16px;background:rgba(34,22,14,.92);border:1px solid rgba(233,206,140,.5);color:#ffe8bd;box-shadow:0 14px 36px rgba(0,0,0,.5);z-index:9999;opacity:0;pointer-events:none;transition:all .35s ease;text-align:center}
 .bgm-picker.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
 .bgm-picker-t{font-weight:700;font-size:13px;margin-bottom:6px}
@@ -1424,12 +1426,13 @@ function bgmToast(show,msg){let t=document.getElementById('bgmStatus');if(!t){t=
 // Trình duyệt chặn autoplay có tiếng: thao tác CHẠM ĐẦU TIÊN mở khóa thẻ nhạc ở chế độ MUTED (im lặng);
 // tới khi đĩa nhạc xoay (sau đếm ngược + hoa nở) mới gỡ mute và ramp âm lượng — nhạc tự chạy, không cần bấm nút.
 function unlockBgm(){
-  if(!bgm||bgmMissing||bgmUnlocked)return;
-  bgmUnlocked=true;
+  if(!bgm||bgmMissing)return;
+  if(bgmUnlocked&&!bgm.paused)return;
   try{
-    bgm.muted=true;bgm.volume=0.0001;
+    bgm.muted=true;
+    if(bgm.volume<0.02)bgm.volume=0.0001;
     const p=bgm.play();
-    if(p&&p.then)p.then(()=>{bgmStarted=true;}).catch(()=>{bgmUnlocked=false;try{bgm.pause();}catch(e){}});
+    if(p&&p.then)p.then(()=>{bgmStarted=true;bgmUnlocked=true;}).catch(()=>{bgmUnlocked=false;try{bgm.pause();}catch(e){}});
   }catch(e){bgmUnlocked=false;}
 }
 function ensureBgm(){
@@ -1439,8 +1442,8 @@ function ensureBgm(){
   if(bgmStarted&&!bgm.paused)return;
   try{
     const p=bgm.play();
-    if(p&&p.then)p.then(()=>{bgmStarted=true;bgmSet(currentBgmVol,900);}).catch(()=>{bgmStarted=false;});
-  }catch(e){bgmStarted=false;}
+    if(p&&p.then)p.then(()=>{bgmStarted=true;document.body.classList.remove('audio-needs-tap');bgmSet(currentBgmVol,900);}).catch(()=>{bgmStarted=false;if(bgmAllowed)document.body.classList.add('audio-needs-tap');});
+  }catch(e){bgmStarted=false;if(bgmAllowed)document.body.classList.add('audio-needs-tap');}
 }
 function bgmNextSource(){
   bgmTry++;
@@ -1473,8 +1476,10 @@ function showBgmPicker(){
   });
   requestAnimationFrame(()=>box.classList.add('show'));
 }
-// Mọi thao tác chạm trên trang đều mở khóa thẻ nhạc (không chỉ riêng nút mở màn), hợp với chế độ tự động của GitHub Pages.
-document.addEventListener('pointerdown',()=>unlockBgm(),{passive:true});
+// Mọi thao tác chạm trên điện thoại đều thử mở khóa thẻ nhạc (pointerdown/click/touchstart),
+// vì trình duyệt mobile chặn autoplay chặt hơn laptop; nút vàng nào bấm cũng tạo cơ hội phát lại.
+['pointerdown','click','touchstart'].forEach(ev=>document.addEventListener(ev,()=>unlockBgm(),{passive:true}));
+document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('.gold-button')){unlockBgm();if(bgmAllowed){ensureBgm();bgmSet(currentBgmVol,700);}}},{passive:true});
 function bgmSet(v,ms=900){
   if(!bgm)return;
   if(typeof v==='number')currentBgmVol=v;
@@ -1492,7 +1497,7 @@ function showScene(id){
   const v=bgmVol[id];if(typeof v==='number')bgmSet(v,900);
 }
 // Nút nhỏ phát lại nhạc nền bất cứ lúc nào
-(function(){const b=document.createElement('button');b.className='bgm-replay';b.title='Phát lại nhạc nền';b.textContent='♪';b.addEventListener('click',()=>{unlockBgm();bgmAllowed=true;ensureBgm();bgmSet(.45,600);});document.body.appendChild(b);})();
+(function(){const b=document.createElement('button');b.className='bgm-replay';b.title='Bấm để bật nhạc (nếu điện thoại chưa tự chạy)';b.textContent='♪';b.addEventListener('click',()=>{unlockBgm();bgmAllowed=true;ensureBgm();bgmSet(.45,600);});document.body.appendChild(b);})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ensureBgm();});
 // Tim + cánh hoa nhỏ bay lên đều đặn trên mọi cảnh: sợi cảm xúc chung xuyên suốt món quà.
 (function(){
@@ -1564,6 +1569,8 @@ function finishOpening(){
   if(openFinished)return;openFinished=true;
   bgmAllowed=true;          // đếm ngược xong, hoa đã nở: tới lúc đĩa nhạc xoay thì nhạc cất tiếng
   showScene('intro');
+  // Mobile có thể chặn lần play đầu: thử lại ở nhịp kế tiếp; nếu vẫn bị, nút ♪ sẽ nhấp nháy để bấm một cái.
+  setTimeout(()=>{unlockBgm();ensureBgm();},420);
   introAutoTimer=later(enterPiano,6300);
 }
 
