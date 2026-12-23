@@ -900,6 +900,13 @@
 .bgm-status.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
 .bgm-replay{position:fixed;right:18px;bottom:18px;z-index:9998;width:46px;height:46px;border-radius:50%;border:1px solid rgba(233,206,140,.55);background:rgba(38,24,14,.72);color:#f2d48f;font-size:19px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .bgm-replay:hover{background:rgba(74,48,24,.88)}
+.bgm-picker{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(18px);width:min(92vw,430px);padding:14px 16px;border-radius:16px;background:rgba(34,22,14,.92);border:1px solid rgba(233,206,140,.5);color:#ffe8bd;box-shadow:0 14px 36px rgba(0,0,0,.5);z-index:9999;opacity:0;pointer-events:none;transition:all .35s ease;text-align:center}
+.bgm-picker.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.bgm-picker-t{font-weight:700;font-size:13px;margin-bottom:6px}
+.bgm-picker-s{font-size:11px;line-height:1.55;color:#f3d9a2;margin-bottom:10px}
+.bgm-picker-s b{color:#fff1c9}
+.bgm-picker-btn{border:1px solid #f8e7b9;background:linear-gradient(135deg,#fff2ce,#d8b36c);color:#183e30;border-radius:999px;padding:10px 18px;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer}
+.bgm-picker-btn:hover{filter:brightness(1.06)}
 /* Lớp sáng ấm thở nhẹ khi đổi cảnh: hai cảnh chìm trong cùng một tông ánh sáng nên liền mạch, bớt rời rạc */
 #sceneVeil{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;
   background:radial-gradient(ellipse at 50% 46%,#fbeecb 0%,#efd9a8 52%,#c8a267 100%);
@@ -1404,7 +1411,13 @@ const bgm=document.getElementById('bgmMain');
 if(bgm){bgm.loop=true;}
 const bgmVol={opening:.1,intro:.5,piano:.16,wishes:.32,garland:.34,memory:.3,finale:.26,birthday:.22};
 // Dò vài vị trí/tên thư mục thường gặp nếu file nhạc chưa đặt đúng chỗ
-const bgmSrcs=['./audio/photograph.mp3','./audio/Photograph.mp3','./audio/PHOTOGRAPH.MP3','./audio/nhac.mp3','./audio/thanh-xuan-da-lad.mp3','./Audio/thanh-xuan-da-lad.mp3','./thanh-xuan-da-lad.mp3'];
+const bgmSrcs=[
+ './audio/photograph.mp3','./audio/Photograph.mp3','./audio/PHOTOGRAPH.MP3',
+ './audio/nhac.mp3','./audio/Nhac.mp3','./audio/NHAC.MP3','./audio/nhac.MP3',
+ './audio/thanh-xuan-da-lad.mp3','./Audio/thanh-xuan-da-lad.mp3','./thanh-xuan-da-lad.mp3',
+ './audio/thanh-xuan.mp3','./audio/thanhxuan.mp3','./audio/background.mp3','./audio/birthday.mp3','./audio/happy-birthday.mp3','./audio/music.mp3',
+ './photograph.mp3','./nhac.mp3','./music.mp3','./thanh-xuan-da-lad.mp3'
+];
 let bgmTry=0,bgmMissing=false,bgmStarted=false,bgmRamp=null,bgmAllowed=false,bgmUnlocked=false,currentBgmVol=.5;
 function bgmToast(show,msg){let t=document.getElementById('bgmStatus');if(!t){t=document.createElement('div');t.id='bgmStatus';t.className='bgm-status';document.body.appendChild(t);}t.textContent=msg||'';t.classList.toggle('show',!!show);}
 // Phát nhạc ĐÚNG MỘT LẦN rồi giữ nguyên vòng lặp: không gọi load()/pause() khi đổi cảnh để nhạc không bị đứt, lặp lại từ đầu.
@@ -1429,8 +1442,39 @@ function ensureBgm(){
     if(p&&p.then)p.then(()=>{bgmStarted=true;bgmSet(currentBgmVol,900);}).catch(()=>{bgmStarted=false;});
   }catch(e){bgmStarted=false;}
 }
-function bgmNextSource(){bgmTry++;if(bgmTry<bgmSrcs.length){bgm.src=bgmSrcs[bgmTry];bgm.load();ensureBgm();}else{bgmMissing=true;if(location.protocol==='file:'){bgmToast(true,'Chưa tìm thấy nhạc nền: hãy đặt photograph.mp3 (hoặc nhac.mp3) trong thư mục audio/ cùng chỗ file HTML, rồi tải lại trang.');}}}
-if(bgm){bgm.addEventListener('error',bgmNextSource);bgm.addEventListener('loadeddata',()=>{bgmMissing=false;bgmToast(false);ensureBgm();});}
+function bgmNextSource(){
+  bgmTry++;
+  if(bgmTry<bgmSrcs.length){bgm.src=bgmSrcs[bgmTry];bgm.load();ensureBgm();}
+  else{bgmMissing=true;setTimeout(showBgmPicker,1300);}
+}
+if(bgm){
+  bgm.addEventListener('error',bgmNextSource);
+  bgm.addEventListener('loadeddata',()=>{bgmMissing=false;bgmToast(false);const p=document.getElementById('bgmPicker');if(p)p.classList.remove('show');ensureBgm();});
+  bgm.addEventListener('canplay',()=>{if(!bgmMissing)ensureBgm();});
+}
+// Khi không tìm thấy file nhạc (ví dụ trang lên GitHub nhưng thư mục audio/ chưa được push),
+// hiện nút để chị tự chọn file MP3 từ máy: nhạc vẫn phát được ngay, không phụ thuộc đường dẫn.
+let bgmPickerUI=null;
+function showBgmPicker(){
+  if(bgmPickerUI)return;
+  const box=document.createElement('div');box.id='bgmPicker';box.className='bgm-picker';
+  box.innerHTML='<div class="bgm-picker-t">Chưa thấy file nhạc nền</div><div class="bgm-picker-s">Nếu đăng lên GitHub: kiểm tra thư mục <b>audio/</b> chứa file mp3 đã được push cùng <b>index.html</b>, và mở bằng link <b>github.io</b> (GitHub Pages), không phải trang xem file trên github.com. Hoặc chọn file MP3 ngay bên dưới:</div><button type="button" class="bgm-picker-btn">♪ Chọn file MP3 để phát</button><input type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav" hidden>';
+  document.body.appendChild(box);bgmPickerUI=box;
+  const inp=box.querySelector('input');
+  box.querySelector('.bgm-picker-btn').addEventListener('click',()=>inp.click());
+  inp.addEventListener('change',()=>{
+    const f=inp.files&&inp.files[0];if(!f)return;
+    bgmMissing=false;bgmTry=999;
+    try{if(bgm._objUrl)URL.revokeObjectURL(bgm._objUrl);}catch(e){}
+    const url=URL.createObjectURL(f);bgm._objUrl=url;
+    bgm.src=url;bgm.loop=true;bgm.muted=false;bgmAllowed=true;
+    const p=bgm.play();if(p&&p.then)p.then(()=>{bgmStarted=true;bgmSet(currentBgmVol,800);}).catch(()=>{});
+    box.classList.remove('show');
+  });
+  requestAnimationFrame(()=>box.classList.add('show'));
+}
+// Mọi thao tác chạm trên trang đều mở khóa thẻ nhạc (không chỉ riêng nút mở màn), hợp với chế độ tự động của GitHub Pages.
+document.addEventListener('pointerdown',()=>unlockBgm(),{passive:true});
 function bgmSet(v,ms=900){
   if(!bgm)return;
   if(typeof v==='number')currentBgmVol=v;
